@@ -1,5 +1,5 @@
 // Elenco da parte 9 do Davi, no boneco de papel recortado (../microondas/paper.ts).
-import type { PaperLook } from "../microondas/paper";
+import type { PaperLook } from "../../base/boneco";
 
 /** o Davi antes da quebra (é também o visual do androide): cachos castanhos, olho castanho, bermuda e chinelo verde */
 export const DAVI_ANTES: PaperLook = {

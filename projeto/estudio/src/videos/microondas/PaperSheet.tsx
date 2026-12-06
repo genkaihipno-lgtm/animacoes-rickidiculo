@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AbsoluteFill, continueRender, delayRender } from "remotion";
 import { Pen } from "../pisa/toon";
-import { paperHuman, paperHead, PaperPose, PaperLook, PExpr, RAPAZ_P, MENINA_P, MENINO_P, MOCA_P } from "./paper";
+import { paperHuman, paperHead, PaperPose, PaperLook, PExpr, RAPAZ_P, MENINA_P, MENINO_P, MOCA_P } from "../../base/boneco";
 
 const BODIES: [string, PaperLook, PaperPose][] = [
   ["frente", RAPAZ_P, { expr: "neutral" }],

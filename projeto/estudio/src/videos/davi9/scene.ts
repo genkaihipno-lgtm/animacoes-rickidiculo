@@ -1,6 +1,6 @@
 // Quem está em cada plano, onde e em que pose (boneco de papel), e os cartões de efeito.
 // Tamanhos reais: Davi 1,75 m, amigo 1,78 m, garota 1,62 m, professor 1,72 m; mosca-robô 5 mm.
-import type { PaperLook, PaperPose, PExpr } from "../microondas/paper";
+import type { PaperLook, PaperPose, PExpr } from "../../base/boneco";
 import { Pen, INK, fxBurst } from "../pisa/toon";
 import { DAVI_ANTES, DAVI_SEM_LIMITE, DAVI_CIBER, ANDROIDE, PROFESSOR, AMIGO, GAROTA } from "./cast";
 import { FPS, S, T, V3, clamp01, smooth, lerp, lerp3, DAVI_RUN, DAVI_RUN3, SEAT, POD, shotById } from "./story";

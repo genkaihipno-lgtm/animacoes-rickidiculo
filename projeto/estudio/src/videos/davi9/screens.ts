@@ -1,6 +1,6 @@
 // O que aparece nas telas do subsolo: câmeras de segurança da casa (desenhadas com os mesmos bonecos de papel).
 import { Pen } from "../pisa/toon";
-import { paperHuman, PaperLook, PaperPose } from "../microondas/paper";
+import { paperHuman, PaperLook, PaperPose } from "../../base/boneco";
 import { ANDROIDE, AMIGO, GAROTA, PROFESSOR } from "./cast";
 import { bagDraw } from "./scene";
 

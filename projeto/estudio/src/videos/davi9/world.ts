@@ -8,7 +8,7 @@ import { twoTone, TONE, CHAR } from "../pisa/shade";
 import { NOINK } from "../pisa/ink";
 import { Pool, Actor, Fx } from "../pisa/cast";
 import { Pen } from "../pisa/toon";
-import { paperHuman } from "../microondas/paper";
+import { paperHuman } from "../../base/boneco";
 import BBOX from "./bbox.json";
 import { FPS, SetId, SET_X, shotAt, camAt, doorAt, shutterAt, cloakAt, panelAt, podAt, T, POD, smooth, clamp01 } from "./story";
 import { castAt, fxAt, bagBehind, CONTACT } from "./scene";

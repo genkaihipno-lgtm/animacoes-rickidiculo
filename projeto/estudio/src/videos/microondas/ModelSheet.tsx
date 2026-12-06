@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AbsoluteFill, continueRender, delayRender } from "remotion";
 import { Pen } from "../pisa/toon";
-import { human, HumanPose, RAPAZ_H } from "./human";
+import { human, HumanPose, RAPAZ_H } from "../../base/boneco";
 
 const POSES: [string, HumanPose][] = [
   ["frente", { expr: "neutral" }],

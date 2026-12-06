@@ -7,7 +7,7 @@ import { twoTone, TONE, CHAR } from "../pisa/shade";
 import { NOINK } from "../pisa/ink";
 import { Pool, Actor, Fx } from "../pisa/cast";
 import { Pen, fxContact, INK } from "../pisa/toon";
-import { paperHuman, PaperPose, RAPAZ_P } from "./paper";
+import { paperHuman, PaperPose, RAPAZ_P } from "../../base/boneco";
 import { FPS, T, BOY, PILE, PILE_H, PILE_W, camAt, pileAt, clamp01, smooth } from "./story";
 
 export type Kit = Record<string, THREE.Object3D>;
@@ -129,27 +129,27 @@ const lidAt = (f: number, swaps: number[]) => {
 const F = (s: number) => Math.round(s * FPS);
 /** pose do rapaz por quadro: a banana fica sempre na mão do lado direito da tela */
 const rapazAt = (id: number, f: number): { pose: PaperPose; swaps: number[]; hop: number } => {
-  const B = (bite = false) => ({ side: 1 as const, bite });
+  const B = (mordido = false) => ({ side: 1 as const, item: "banana" as const, mordido });
   if (id === 1 || id === 2) {
     // banana na boca, e congela de boca aberta em "radioativa"; olhos arregalados em "Sério"
     const shock = f >= F(T.serio);
-    return { pose: { armR: [15, -155], handR: "fist", banana: B(), armL: [10, -8], expr: shock ? "shock" : f >= F(T.radio) ? "surprise" : "grin", look: [0.35, -0.1], turn: 0.12 }, swaps: [F(T.radio), F(T.serio)], hop: 0 };
+    return { pose: { armR: [15, -155], handR: "fist", segura: B(), armL: [10, -8], expr: shock ? "shock" : f >= F(T.radio) ? "surprise" : "grin", look: [0.35, -0.1], turn: 0.12 }, swaps: [F(T.radio), F(T.serio)], hop: 0 };
   }
   if (id === 3) {
     // "dentro do seu corpo": olha o próprio corpo de braços abertos; quando as bananas caem, vira para o monte
     const pile = f >= 238;
-    if (!pile) return { pose: { armR: [38, -24], handR: "fist", banana: B(), armL: [38, -24], handL: "open", expr: "surprise", look: [0, 1], headTilt: -6 }, swaps: [F(T.corpo)], hop: 0 };
-    return { pose: { armR: [14, 10], handR: "fist", banana: B(), armL: [12, 0], handL: "open", expr: "shock", look: [-1, 0.2], turn: -0.25 }, swaps: [238], hop: 0 };
+    if (!pile) return { pose: { armR: [38, -24], handR: "fist", segura: B(), armL: [38, -24], handL: "open", expr: "surprise", look: [0, 1], headTilt: -6 }, swaps: [F(T.corpo)], hop: 0 };
+    return { pose: { armR: [14, 10], handR: "fist", segura: B(), armL: [12, 0], handL: "open", expr: "shock", look: [-1, 0.2], turn: -0.25 }, swaps: [238], hop: 0 };
   }
   // 4: olha a banana ("medo da banana"), olha a câmera ("ou de você?"), dá de ombros e morde
   const ou = F(T.ou), shrug = F(T.voce) + 4, bite = F(T.fim) + 4;
-  if (f < ou) return { pose: { armR: [15, -150], handR: "fist", banana: B(), armL: [8, -6], expr: "worried", look: [0.4, 0.7], turn: 0.15 }, swaps: [318], hop: 0 };
-  if (f < shrug) return { pose: { armR: [15, -150], handR: "fist", banana: B(), armL: [8, -6], expr: "smug", look: [0, 0], turn: 0 }, swaps: [ou], hop: 0 };
+  if (f < ou) return { pose: { armR: [15, -150], handR: "fist", segura: B(), armL: [8, -6], expr: "worried", look: [0.4, 0.7], turn: 0.15 }, swaps: [318], hop: 0 };
+  if (f < shrug) return { pose: { armR: [15, -150], handR: "fist", segura: B(), armL: [8, -6], expr: "smug", look: [0, 0], turn: 0 }, swaps: [ou], hop: 0 };
   if (f < bite) {
     const u = smooth((f - shrug) / 5);
-    return { pose: { armR: [15 - 5 * u, -150 + 305 * u], handR: "fist", banana: B(), armL: [8 + 2 * u, -6 + 161 * u], handL: "open", expr: "smug", look: [0, 0], headTilt: 6 * u }, swaps: [], hop: 0.012 * Math.sin(clamp01((f - shrug) / 8) * Math.PI) };
+    return { pose: { armR: [15 - 5 * u, -150 + 305 * u], handR: "fist", segura: B(), armL: [8 + 2 * u, -6 + 161 * u], handL: "open", expr: "smug", look: [0, 0], headTilt: 6 * u }, swaps: [], hop: 0.012 * Math.sin(clamp01((f - shrug) / 8) * Math.PI) };
   }
-  return { pose: { armR: [15, -155], handR: "fist", banana: B(true), armL: [8, -6], expr: "laugh", look: [0, 0], headTilt: -5 }, swaps: [bite], hop: 0 };
+  return { pose: { armR: [15, -155], handR: "fist", segura: B(true), armL: [8, -6], expr: "laugh", look: [0, 0], headTilt: -5 }, swaps: [bite], hop: 0 };
 };
 
 export class World {

@@ -8,7 +8,7 @@ import { twoTone, TONE, CHAR } from "../pisa/shade";
 import { NOINK } from "../pisa/ink";
 import { Pool, Actor, Fx } from "../pisa/cast";
 import { getInputProps } from "remotion";
-import { paperHuman, PaperPose, RAPAZ_P } from "./paper";
+import { paperHuman, PaperPose, RAPAZ_P } from "../../base/boneco";
 /** boneco de papel recortado (padrão) ou o antigo do toon.ts com --props='{"boneco":"antigo"}' */
 const PAPEL = (getInputProps() as { boneco?: string }).boneco !== "antigo";
 import { Pen, bodyFront, fxSplash, fxBurst, fxContact, Outfit, Expr, INK } from "../pisa/toon";

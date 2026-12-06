@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AbsoluteFill, continueRender, delayRender } from "remotion";
 import { Pen } from "../pisa/toon";
-import { paperHuman, paperHead, PaperLook, PaperPose } from "../microondas/paper";
+import { paperHuman, paperHead, PaperLook, PaperPose } from "../../base/boneco";
 import { DAVI_ANTES, DAVI_SEM_LIMITE, DAVI_CIBER, ANDROIDE, PROFESSOR, AMIGO, GAROTA } from "./cast";
 
 const ROW: [string, PaperLook, PaperPose][] = [
