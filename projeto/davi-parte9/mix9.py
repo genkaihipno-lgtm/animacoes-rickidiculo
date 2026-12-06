@@ -1,19 +1,23 @@
+# (no kit, os sons do Freesound vêm em .mp3 no pacote sons-parte9)
 # Mixagem da parte 9: voz (Mário) + trilha Incompetech por trecho (com ducking) + efeitos (Freesound CC0 e sfx9.py).
 # Rodar em projeto/davi-parte9:  python mix9.py  -> mix.wav (48 kHz, 241 s, -14 LUFS, -1,5 dBTP)
 import subprocess, os
+# voice.wav = narracao.mp3 convertida para 48 kHz (o kit traz só o mp3)
+import os as _os, subprocess as _sp
+if not _os.path.exists("voice.wav"): _sp.run(["ffmpeg", "-y", "-v", "error", "-i", "narracao.mp3", "-ar", "48000", "voice.wav"], check=True)
 B = os.path.join("..", "biblioteca")
 FS = os.path.join(B, "freesound")
 MU = os.path.join(B, "musica", "incompetech")
 DUR = 7230 / 30
 sx = lambda n: os.path.join("sfx", n + ".wav")
-WH = os.path.join(FS, "whoosh", "449996__djt4nn3r__whoosh_short_mid.wav")
-WH2 = os.path.join(FS, "whoosh", "486234__bennettfilmteacher__whoosh-for-whip-zoom.wav")
-STEPS = os.path.join(FS, "passos", "642956__filippopolverini__indoor-footsteps-foley.wav")
-NIGHT = os.path.join(FS, "ambiente-quarto-noite", "379925__the_sound_side__room-tone-night-ambience-rumble-cricket.wav")
-LAB = os.path.join(FS, "ambiente-laboratorio", "688249__saangosu__lab_ambience.wav")
-CLASS = os.path.join(FS, "ambiente-sala-de-aula", "258094__joedeshon__classroom_ambiance.wav")
-DOOR = os.path.join(FS, "porta", "333249__barnface__door-openclose-weather-stripping.wav")
-MAGIC = os.path.join(FS, "magica-brilho", "877981__qvantor__whoosh-magic-sparkle.wav")
+WH = os.path.join(FS, "whoosh", "449996__djt4nn3r__whoosh_short_mid.mp3")
+WH2 = os.path.join(FS, "whoosh", "486234__bennettfilmteacher__whoosh-for-whip-zoom.mp3")
+STEPS = os.path.join(FS, "passos", "642956__filippopolverini__indoor-footsteps-foley.mp3")
+NIGHT = os.path.join(FS, "ambiente-quarto-noite", "379925__the_sound_side__room-tone-night-ambience-rumble-cricket.mp3")
+LAB = os.path.join(FS, "ambiente-laboratorio", "688249__saangosu__lab_ambience.mp3")
+CLASS = os.path.join(FS, "ambiente-sala-de-aula", "258094__joedeshon__classroom_ambiance.mp3")
+DOOR = os.path.join(FS, "porta", "333249__barnface__door-openclose-weather-stripping.mp3")
+MAGIC = os.path.join(FS, "magica-brilho", "877981__qvantor__whoosh-magic-sparkle.mp3")
 
 # trilha: (arquivo, início no vídeo, fim no vídeo, início no arquivo, ganho dB)
 MUSIC = [
