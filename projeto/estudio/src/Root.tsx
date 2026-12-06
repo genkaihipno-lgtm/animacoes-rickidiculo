@@ -4,6 +4,7 @@ import { PisaShort, PISA_FRAMES } from "./videos/pisa/Pisa";
 import { BridgeShort, BRIDGE_FRAMES } from "./videos/bridge/Bridge";
 import { DumontShort, DUMONT_FRAMES } from "./videos/dumont3d/Dumont";
 import { Microondas, MICRO_FRAMES } from "./videos/microondas/Micro";
+import { BananaShort, BANANA_FRAMES } from "./videos/banana/Banana";
 import { ModelSheet, SHEET_W, SHEET_H } from "./videos/microondas/ModelSheet";
 import { PaperSheet, PSHEET_W, PSHEET_H } from "./videos/microondas/PaperSheet";
 import { CastSheet, CAST_W, CAST_H } from "./videos/davi9/CastSheet";
@@ -19,5 +20,6 @@ export const Root: React.FC = () => (
     <Composition id="Davi9Elenco" component={CastSheet} durationInFrames={1} fps={30} width={CAST_W} height={CAST_H} />
     <Composition id="Davi9" component={Davi9} durationInFrames={DAVI9_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Microondas"component={Microondas} durationInFrames={MICRO_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="Banana"component={BananaShort} durationInFrames={BANANA_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );
