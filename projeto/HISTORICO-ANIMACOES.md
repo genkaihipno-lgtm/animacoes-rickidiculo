@@ -17,7 +17,7 @@ Os roteiros, a decupagem, a ciência com fontes e o que é ficção de cada víd
 | Parte 6 (versão 2) | https://claude.ai/artifact/VwNnm4SJQaacY73mk7XXu7 |
 | Parte 7: o raio que congela | https://claude.ai/artifact/7LNqfzSpyee5F7jgGUJvMH |
 | Parte 8: a mosca espiã | https://claude.ai/artifact/U9sp52b3aKLKSnFmoTVUyU |
-| Parte 9: sem limite | `projeto/davi-parte9/ROTEIRO.md` (código, som e LEIAME na mesma pasta) |
+| Parte 9: sem limite | `projeto/davi-parte9/ROTEIRO.md` (código, som e LEIAME na mesma pasta); vídeo, capa e descrição no Release `davi-parte9` do GitHub |
 
 ## Ivou
 | Vídeo | Roteiro |
