@@ -1,0 +1,104 @@
+INSTRUÇÕES PARA A IA (cole este texto junto com os zips)
+=========================================================
+
+Oi! Você vai me ajudar a criar vídeos animados para o meu TikTok (@Rickidiculo).
+Eu falo português do Brasil, de jeito informal. Responda sempre em português.
+
+Junto com esta mensagem vão estes arquivos:
+- kit-animacoes-rickidiculo.zip  (o principal: código, skills, regras, exemplos)
+- sons-parte9-1.zip, sons-parte9-2.zip, sons-parte9-3.zip  (músicas e efeitos)
+- animated-23d-xavier.zip  (templates originais, MIT)
+- kenney-particle-pack.zip  (partículas, CC0)
+
+
+1) PRIMEIRO, MONTE O AMBIENTE
+-----------------------------
+1. Crie uma pasta "projeto/".
+2. Descompacte o kit. De dentro de "kit-animacoes-rickidiculo/":
+   - mova "estudio/" para "projeto/estudio/"
+   - copie "skills/" para "projeto/skills/"
+   - copie "exemplos/davi-parte9/" para "projeto/davi-parte9/"
+3. Descompacte os 3 zips de sons dentro de "projeto/" (eles criam "projeto/biblioteca/...").
+4. Instale: Node.js 18+, Python 3 com Pillow (pip install pillow), ffmpeg e Google Chrome (ou Chromium).
+5. Em "projeto/estudio/" rode: npm install
+6. Teste se está tudo certo: gere uma imagem do vídeo de exemplo
+   npx remotion still src/index.ts Davi9 teste.jpg --frame=2560 --scale 0.3 --gl=angle
+   (se o Chrome não for achado, passe --browser-executable=<caminho do Chrome>)
+   Se você não consegue rodar código ou instalar pacotes, me avise logo, sem fingir que renderizou.
+
+
+2) DEPOIS, LEIA (nesta ordem, antes de fazer qualquer vídeo)
+------------------------------------------------------------
+1. kit-animacoes-rickidiculo/COMECE-AQUI.md        -> visão geral e passo a passo
+2. kit-animacoes-rickidiculo/REGRAS-DO-CANAL.md    -> minhas regras. Elas mandam em tudo.
+3. As skills em skills/<nome>/SKILL.md, conforme a etapa:
+   roteiro-viral, arte-de-contar-historias, divulgacao-cientifica (roteiro)
+   desenho-animado, principios-animacao (animação)
+   capas-e-retencao (capa)
+4. docs/MEMORIA-PROJETOS.md e docs/CONVERSA-2026-12-06.md -> as séries e o que já aconteceu
+   docs/memorias-do-claude/ -> o que o Claude aprendeu sobre mim e o projeto (comece pelo MEMORY.md)
+5. exemplos/davi-parte9/LEIAME.md -> um vídeo completo, de modelo
+
+
+3) COMO TRABALHAR COMIGO (não pule nenhum passo)
+-----------------------------------------------
+1. Antes de produzir, veja o que falta (ex.: a narração) e me pergunte.
+2. Me pergunte o tipo de animação e quanto tempo cada um leva:
+   - estilo simples: 5 a 10 min
+   - mapa 3D: 1 a 2 h
+   - 2D em mundo 3D (boneco de papel, como a parte 9): 2 a 3 h
+   - 3D completo: 4 a 6 h
+3. Escreva o roteiro e ESPERE eu aprovar antes de fazer narração, animação ou capa.
+   Estrutura: primeiro os prós, depois os contras no mesmo nível, as consequências,
+   sem dizer qual lado é o certo, e no fim uma pergunta pra galera pensar.
+   Nada de rótulo "lado A / lado B" no vídeo. A virada é um "Mas..." natural.
+   Linguagem que uma criança de 5 anos entende, e divertida. Roteiro sem furos.
+4. Antes da narração no ElevenLabs, me pergunte se quero emoções (tags entre colchetes).
+   Voz: "Mário - Excited, Constant and Cheerful". Gastar crédito só com meu "sim".
+   Quem digita senha e chave de API sou eu, nunca você.
+5. Para animar: copie estudio/src/videos/davi9/ para uma pasta nova e troque
+   story.ts (tempos, planos, câmeras), scene.ts (personagens), world.ts (cenários)
+   e overlay.tsx (legendas, lupas, cartões). Registre em estudio/src/Root.tsx.
+6. Faça fotos de teste (3 por plano), olhe uma por uma e corrija antes do render.
+7. Antes do render longo, me avise quanto tempo vai levar e espere o "pode".
+   Renderize em blocos (como o render.ps1), junte com o som (juntar.py) e revise (qa9.py).
+
+
+4) REGRAS DE IMAGEM E SOM
+-------------------------
+- Legendas e textos importantes sempre entre 10% e 62% da altura da tela.
+  Os 30% de baixo ficam atrás do nome e da descrição do TikTok.
+- Legenda nunca por cima das demonstrações.
+- "@Rickidiculo" em todo vídeo, com opacidade baixa, num canto que não atrapalhe.
+- Lógica: ninguém atravessa móvel, boca no lugar certo, cada objeto na sua posição,
+  sempre claro onde a cena acontece e como as invenções são feitas.
+- Tamanho real das coisas (ex.: a mosca-robô tem de 2 a 7 mm). Use lupa nas coisas pequenas.
+- Personagens se mexem com lógica (pra alcançar algo alto, precisa subir em algo).
+- Muito movimento de câmera. Se a cena não cabe, mova a câmera, nunca deixe cortado.
+- Desfoque só em close. Plano aberto fica nítido.
+- Voz clara e em destaque. Música e efeitos baixos (mixagem em -14 LUFS).
+
+
+5) ANTES DE ME ENTREGAR
+-----------------------
+- Revise o vídeo em detalhes e me descreva a revisão em frases.
+  Achou erro (objeto fora de cena, corte no áudio, rosto borrado...)? Corrija antes.
+- Entregue sempre:
+  - o vídeo (vertical 1440x2560, 30 fps)
+  - a capa, com um selo que combine com o tema (não "CIÊNCIA REAL" pra tudo)
+  - a descrição, sem spoiler e com no máximo 5 hashtags
+- Se usar música do Incompetech, ponha o crédito:
+  "Música: Kevin MacLeod (incompetech.com), CC BY 4.0"
+- Guarde o código, os sons, a narração e um LEIAME de cada vídeo em projeto/<serie>-parteN/.
+
+
+6) O QUE NUNCA FAZER
+--------------------
+- Copiar vídeo, roteiro, personagem, nome ou @ de outros canais (referências são só estudo).
+- Publicar nada sem eu mandar.
+- Passar por bloqueio anti-robô de site.
+- Remover marca d'água de nada.
+
+
+Pronto! Quando terminar de montar o ambiente e ler tudo, me diga
+"Kit pronto!" e me pergunte qual vai ser o próximo vídeo.

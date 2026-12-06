@@ -1,0 +1,19 @@
+---
+name: kit-para-compartilhar
+description: Em 06/12/2026 o dono pediu um pacote com tudo para outras IAs (e o celular) fazerem as animações; onde fica e como remontar
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: 8fc68c37-36da-4add-9f1f-f06811d8afb3
+  modified: 2026-12-06T16:50:37.899Z
+---
+
+O dono quer que outras IAs também façam as animações e quer trabalhar pelo celular (06/12/2026). Em `projeto/kit-para-compartilhar/` ficam:
+- `kit-animacoes-rickidiculo.zip`: estúdio sem node_modules, skills, regras, memórias, conversa, exemplos e ferramentas;
+- `sons-parte9-1/2/3.zip` e os dois zips de componentes;
+- `INSTRUCOES-PARA-A-IA.txt`: o que mandar junto para a outra IA.
+
+A pasta-fonte do kit foi montada no scratchpad, que pode sumir. Para refazer, use `ferramentas/montar_zips_do_kit.py` e `ferramentas/sons_usados_para_mp3.py`, que estão dentro do próprio kit.
+
+**Why:** o envio para o celular aceita no máximo 30 MB por arquivo; por isso o kit é dividido e a biblioteca (2,6 GB) vai só como script de download.
+**How to apply:** depois de cada vídeo novo ou mudança de regra/skill, oferecer atualizar o kit (cada zip < 30 MB) e reenviar. Nada de vídeos ou quadros das referências dentro dele. Ver [[estilo-papel-recortado]].

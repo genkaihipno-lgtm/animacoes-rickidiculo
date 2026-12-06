@@ -1,0 +1,34 @@
+# Programas baixados de novo com "npm install"
+node_modules/
+
+# Arquivos gerados (saem de novo rodando os scripts)
+projeto/estudio/out/
+**/blocos/
+**/qa/
+video_mudo.mp4
+mix.wav
+voice.wav
+
+# Vídeos prontos: grandes demais para o repositório (vão para os Releases do GitHub quando precisar enviar)
+*.mp4
+*.mov
+
+# Biblioteca de 2,6 GB: baixar de novo com projeto/scripts/baixar_biblioteca.py
+projeto/biblioteca/
+
+# Referências de outros canais: só estudo, nunca sobem (as notas em texto sobem)
+projeto/referencias/videos/
+projeto/referencias/ref*/**/*.jpg
+projeto/referencias/ref*/**/*.png
+projeto/referencias/ref*/**/*.wav
+projeto/referencias/ref*/**/*.mp3
+
+# Zips do kit (são montados a partir deste repositório)
+projeto/kit-para-compartilhar/*.zip
+
+# Sistema e segredos
+.env
+*.env
+Thumbs.db
+desktop.ini
+__pycache__/

@@ -1,0 +1,43 @@
+# Animações do @Rickidiculo: leia isto primeiro
+
+Esta pasta guarda os projetos de vídeos animados do TikTok (perfil **@Rickidiculo**). O dono fala português do Brasil, de forma informal, e chama o Claude de "claudinho". Responda sempre em português.
+
+## Onde está cada coisa
+- `projeto/MEMORIA-PROJETOS.md`: o que se sabe de cada série (Davi, Ivou, novela de frutas).
+- `projeto/HISTORICO-ANIMACOES.md`: todos os vídeos já feitos, com os links dos roteiros.
+- `projeto/CONVERSA-2026-12-05.md`: o que foi combinado na conversa de 05/12/2026.
+- `projeto/COMO-INSTALAR.md`: o que instalar no notebook e como montar o kit.
+- `projeto/componentes/`: o kit de animação (templates three.js + Remotion) e as partículas do Kenney, em .zip.
+- `projeto/skills/` (e `.claude/skills/`, se existir): as skills de animação, roteiro, capa e ciência. Siga-as.
+- `projeto/<serie>-parteN/`: **a partir do próximo vídeo**, o código, os personagens, os sons, a narração e um LEIAME de como renderizar de novo cada vídeo ficam aqui.
+- `projeto/CONVERSA-2026-12-06.md`: estilo papel recortado, teste do micro-ondas, Davi parte 9 e o kit.
+- `projeto/memoria-claude/`: cópia da memória do Claude (a original fica em `~/.claude/projects/.../memory/`).
+- `projeto/kit-para-compartilhar/`: `INSTRUCOES-PARA-A-IA.txt` e o guia do kit para outras IAs; `projeto/scripts/kit/` monta os zips.
+
+## GitHub (repositório privado do dono)
+- Esta pasta é um repositório Git ligado ao GitHub. O Git fica em `C:\Program Files\Git\cmd` e o GitHub CLI em `C:\Program Files\GitHub CLI` (se não estiverem no PATH, acrescente).
+- Ao terminar cada etapa (roteiro aprovado, vídeo entregue, regra nova, memória nova): copiar a memória para `projeto/memoria-claude/`, fazer commit em português e `git push`.
+- O que não sobe está no `.gitignore` (node_modules, renders, vídeos .mp4, biblioteca, material das referências). Vídeo pronto para mandar ao dono: anexar num Release do GitHub (`gh release create`), que aceita arquivos grandes.
+- Nunca subir senha, chave de API ou `.env`.
+
+## Regras fixas do dono (valem para todo vídeo)
+1. Antes de produzir, analisar o que falta (ex.: a narração do ElevenLabs) e perguntar quando for necessário.
+2. Antes de cada vídeo animado, perguntar o tipo de animação e dizer quanto tempo cada um leva: estilo simples (o das partes 1-5 do Davi, 5 a 10 min), mapa 3D, 2D em mundo 3D e 3D completo.
+3. Mostrar o roteiro primeiro e esperar a aprovação antes de fazer narração, animação ou capa.
+4. Antes de gerar a narração no ElevenLabs, perguntar se ele quer emoções no áudio (audio tags entre colchetes). Voz: "Mário - Excited, Constant and Cheerful".
+5. Estrutura de cada vídeo: primeiro os prós (lado A), depois os contras (lado B) no mesmo nível, e as consequências, sem dizer qual lado é o certo. Termina com uma pergunta para o público pensar. Os lados são só estrutura interna: nada de rótulos ou placar no vídeo. A virada é um "Mas..." natural.
+6. Linguagem simples: explicar a ciência de um jeito que uma criança de 5 anos entenda, e divertido.
+7. Roteiro sem furos: cuidar dos pequenos detalhes (ex.: como um personagem descobriu algo).
+8. Legendas e textos importantes nunca muito embaixo (ficam entre 10% e 62% da altura). Os 30% de baixo ficam atrás do nome e da descrição do TikTok.
+9. Legendas nunca por cima das demonstrações.
+10. Assinatura "@Rickidiculo" em todo vídeo, com opacidade baixa, num lugar que não atrapalhe.
+11. Lógica: nenhum personagem atravessando móvel, boca no lugar certo, cada objeto na sua posição e cada cena deixando claro onde acontece (casa, faculdade etc.) e onde/como as invenções são feitas.
+12. Cena que não cabe na tela: resolver com movimento de câmera, nunca deixar cortado.
+13. Antes de enviar, revisar o vídeo em detalhes e descrever a revisão em frases. Achou erro (objeto fora de cena, corte de áudio etc.)? Corrigir antes.
+14. Sempre entregar: capa (thumbnail) com selo de tema condizente com o vídeo (não "CIÊNCIA REAL" para tudo), descrição sem spoiler e no máximo 5 hashtags.
+15. Voz clara e em destaque, música e efeitos em volumes confortáveis.
+16. Ele autorizou baixar VFX, iluminação e outros recursos das referências. Também liberou Poly Haven, Kenney, Quaternius, ambientCG, OpenGameArt, Freesound, Incompetech e Google Drive.
+17. Pedido mais recente (05/12/2026): mais realismo e detalhe. Os objetos no tamanho certo (a mosca-robô tem de 2 a 7 mm). Os personagens se mexem mais e com lógica (para alcançar um copo no alto, o professor precisa subir em algo). Abusar do movimento de câmera, principalmente com coisas pequenas, e usar lupa nas demonstrações.
+
+## Notebook
+Windows, GPU integrada Intel UHD Graphics (o render 3D é lento: prefira renderizar em blocos).

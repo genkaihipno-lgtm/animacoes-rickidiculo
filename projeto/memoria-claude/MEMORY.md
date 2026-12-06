@@ -1,0 +1,5 @@
+- [Estúdio Videos 3D (espaco-em-codigo)](estudio-videos-3d-espaco.md) — kit de vídeos 3D de espaço em Documentos\Videos 3D: onde ler as regras e o que já roda no Windows
+- [Nuvem x notebook](nuvem-vs-notebook.md) — a biblioteca de 811 MB e o teste do Davi ficaram na nuvem; aqui só o kit .zip e as skills, mas agora há terminal
+- [Estilo papel recortado (referências)](estilo-papel-recortado.md) — boneco paper.ts aprovado; padrão do 2D em mundo 3D (micro-ondas, Davi parte 9)
+- [Kit para compartilhar](kit-para-compartilhar.md) — zips com tudo para outras IAs/celular em projeto/kit-para-compartilhar (máx. 30 MB cada)
+- [Usuário: criador de vídeos curtos](usuario-criador-de-videos.md) — brasileiro, faz Shorts/Reels animados no Windows, prefere explicação simples
