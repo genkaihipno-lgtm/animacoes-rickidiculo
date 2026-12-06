@@ -79,7 +79,7 @@ const CAMS: Record<number, Key[]> = {
   // aberto: recua para caber o rapaz e o monte inteiro, e sobe um pouco quando o monte cresce
   3: [
     { f: 178, s: (f) => creep([-0.92, 1.38, 2.7], [-0.84, 1.05, 0.4], f, 178, 0.0008, { fov: 44, roll: -0.008 }) },
-    { f: 198, dur: 40, s: (f) => creep([-1.16, 1.45, 3.95], [-1.16, 0.86, 0.4], f, 226, 0.0006, { fov: 44 }) },
+    { f: 198, dur: 40, s: (f) => creep([-1.1, 1.47, 4.2], [-1.1, 0.86, 0.4], f, 226, 0.0006, { fov: 44 }) },
   ],
   // médio: o rapaz e a beirada do monte; avança devagar até o rosto na pergunta
   4: [
