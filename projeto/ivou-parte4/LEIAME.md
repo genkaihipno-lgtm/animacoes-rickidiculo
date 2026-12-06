@@ -15,11 +15,11 @@ Pasta do vídeo da parte 4 da série do Ivou ("Evil Morty na vida real").
 3. Narração gerada (voz Mário, sem emoções, eleven_v4, 2.370 créditos): `narracao.mp3`, 164,8 s. `alinhar.py` marca o tempo de cada palavra (faster-whisper) e grava `estudio/src/videos/ivou4/words.json` com o texto do roteiro (`narracao_texto.txt`). `voice.wav` (48 kHz, não sobe pro GitHub) sai de `ffmpeg -i narracao.mp3 -ar 48000 voice.wav`.
 4. Animação feita e revisada em fotos de teste (37 quadros, um por plano): rostos acima da faixa do TikTok, textos dos quadros maiores, van fora do plano 14, chave na mão da Nara.
 5. Efeitos, música (Kevin MacLeod / Incompetech, CC BY 4.0) e mixagem a -14 LUFS.
-6. Render em blocos, revisão, capa e descrição.
+6. Render em blocos (06/12/2026, ~90 min), revisão com `qa4.py` (sem quadro preto/congelado, -15,1 LUFS, pico -1,9 dB; corrigido o letreiro "PARTE 5" que ficava atrás da legenda), capa e descrição. Vídeo, capa e descrição no Release `ivou-parte4` do GitHub.
 
 ## Como fazer de novo (Windows)
 1. `ffmpeg -i narracao.mp3 -ar 48000 voice.wav`
 2. `python sfx4.py` e depois `python mix4.py` -> `mix.wav` (precisa da `projeto/biblioteca`, que fica fora do GitHub).
 3. `powershell -ExecutionPolicy Bypass -File render.ps1` -> `blocos/` (40 blocos de 126 quadros, 1440x2560; se cair, rode de novo que ele pula os prontos; uns 3 h no notebook). Mudou o código? Apague `estudio/out/ivou4/bundle` antes.
-4. `python juntar.py` -> `ivou_parte4_cara_de_paisagem.mp4` (junta re-codificando, confere os quadros e põe o som).
+4. `python juntar.py` -> `ivou_parte4_cara_de_paisagem.mp4` (junta re-codificando, confere os quadros e põe o som). `python qa4.py` -> folhas de revisão em `qa/`.
 5. Fotos de teste: em `projeto/estudio`, `powershell -File out/ivou4/stills.ps1` (um quadro por plano, em `out/ivou4/`). Capa: quadro sem legendas com `PROPS={"clean":true}` no `bridge-stills.mjs`, depois `python capa.py`.
