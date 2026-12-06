@@ -29,6 +29,7 @@ Os roteiros, a decupagem, a ciência com fontes e o que é ficção de cada víd
 ## Outros
 | Item | Link |
 | --- | --- |
+| Teste "Banana é radioativa?" (06/12, 2D em mundo 3D, 14 s) | `projeto/teste-banana/` (roteiro, código, som, capa e LEIAME) |
 | E se você acordasse sem emoções? (Jimmy) | https://claude.ai/artifact/F8Dsu5p63AjhRayLpwv5MS |
 | Biblioteca de referências de animação (Ref 1 a 6) | https://claude.ai/artifact/4MoTCPXMcUB6sY19vX6wPG |
 | Editor de curvas | https://claude.ai/artifact/MnHJuzJKgqTKg9a9cHvyF2 |

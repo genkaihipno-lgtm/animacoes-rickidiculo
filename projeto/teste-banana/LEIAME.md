@@ -1,0 +1,28 @@
+# Teste: "Banana é radioativa?" (06/12/2026, feito pelo celular, sessão na nuvem)
+
+2D em mundo 3D (cozinha de dia, boneco de papel), 14,2 s, 1440×2560, 30 fps. Narração do ElevenLabs (voz Mário, sem emoções, versão B).
+
+## Arquivos
+- `ROTEIRO.md`: roteiro aprovado, ciência e o que é ficção.
+- `narracao_B.mp3` (usada) e `narracao_A.mp3` (reserva). `words.json`: o tempo de cada palavra (cópia em `estudio/src/videos/banana/`).
+- `mix.py`: voz + "Investigations" (Incompetech) com ducking + efeitos CC0 do Freesound -> `mix.wav` (-15 LUFS, -1,5 dBTP).
+- `capa.py` / `capa_base.png` / `capa.jpg`: capa com o selo "CIÊNCIA NA COZINHA". `descricao.txt`: descrição e hashtags.
+- Código em `estudio/src/videos/banana/` (composição `Banana`): `story.ts` (tempos, câmeras, desfoque, lugares), `world.ts`
+  (cozinha de dia, rapaz, monte de bananas), `overlay.tsx` (lupa do potássio, legendas, assinatura), `paper.ts` (o boneco de papel
+  com a banana na mão: `PaperPose.banana`).
+
+## Refazer (Linux/nuvem; no Windows troque o navegador e use --gl=angle)
+```
+cd projeto/teste-banana && python3 mix.py
+cd ../estudio && npx remotion render src/index.ts Banana ../teste-banana/video_mudo.mp4 --codec h264 --crf 16 \
+  --scale 1.3333333333333333 --concurrency=1 --gl=swangle --browser-executable=/opt/pw-browsers/chromium
+cd ../teste-banana && ffmpeg -i video_mudo.mp4 -i mix.wav -map 0:v:0 -map 1:a:0 -c:v libx264 -crf 19 -preset slow \
+  -movflags +faststart -c:a aac -b:a 256k -shortest banana_radioativa_tiktok.mp4
+```
+
+## Consertos que valem para os próximos vídeos
+- **Render na nuvem (WebGL por software, swangle): use `--concurrency=1`.** Com 3 processos, ~70 dos 426 quadros saíram quebrados
+  (a imagem repetida em grade). Com 1 processo: nenhum. Leva ~2,5 s por quadro em 2K (14 s de vídeo ≈ 20 min).
+- `--scale 1.3333` dá 2559,9 px de altura e o Remotion recusa. Use `--scale 1.3333333333333333` (exatamente 2560).
+- Conferir os quadros com uma folha de quadros soltos (`select=not(mod(n\,15))`), não com o filtro `tile` do ffmpeg.
+- Tamanho real: 300 bananas (~36 kg) fazem um monte de ~60 cm, não "mais alto que a geladeira" (corrigido antes de animar).
