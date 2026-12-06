@@ -25,6 +25,7 @@ Os roteiros, a decupagem, a ciência com fontes e o que é ficção de cada víd
 | Parte 1: a curva | https://claude.ai/artifact/9XyQE1SfqHsidF29jjQiAY |
 | Parte 2: o anzol | https://claude.ai/artifact/PQM1AT5HJkQ12JL3kFTnQk |
 | Parte 3: a isca | https://claude.ai/artifact/7gbm2gvEZ3wXUwHp5KKUDU |
+| Parte 4: a cara de paisagem | `projeto/ivou-parte4/ROTEIRO.md` (código, som e LEIAME na mesma pasta); vídeo, capa e descrição no Release `ivou-parte4` do GitHub |
 
 ## Outros
 | Item | Link |

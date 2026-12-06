@@ -329,7 +329,7 @@ const Insert: React.FC<{ ins: Ins; f: number; a: number; b: number }> = ({ ins, 
     case "parte5": {
       const k = smooth((t - T.cinco) / 0.4);
       if (k <= 0.02 || t < 164.6) return null;
-      return <Svg o={smooth((t - 164.6) / 0.4)}><g transform={`translate(540 300) scale(${0.8 + 0.2 * k})`}><Txt x={0} y={0} s={120} c="#ffffff">PARTE 5</Txt><Txt x={0} y={90} s={58} c="#ffd400">SEGUE AÍ</Txt></g></Svg>;
+      return <Svg o={smooth((t - 164.6) / 0.4)}><g transform={`translate(540 440) scale(${0.8 + 0.2 * k})`}><Txt x={0} y={0} s={120} c="#ffffff">PARTE 5</Txt><Txt x={0} y={90} s={58} c="#ffd400">SEGUE AÍ</Txt></g></Svg>;
     }
     case "voce": return null;
   }

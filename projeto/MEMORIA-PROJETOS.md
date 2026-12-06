@@ -25,6 +25,7 @@
 - Armadilhas sempre com um motivo convincente para o alvo cair (ex.: "me segue lá no insta").
 - Parte 1 ("a curva") e parte 2 ("o anzol") no estilo simples. A parte 1 foi refeita com os princípios de animação.
 - Parte 3 ("a isca"): o Ivou rastreia quem mandou "eu também vejo a curva" usando um link-isca. Entra a Nara, que achou o Ivou pela fofoca da Dona Cida e propõe um banco/moeda do bairro. Foi feita em 2D em mundo 3D e depois refeita no estilo simples.
+- Parte 4 ("a cara de paisagem", 06/12/2026, 2D em mundo 3D, 2:48): alguém fotografa a janela do Ivou de longe; ele responde "Não tem problema" e por dentro pensa "Vou calcular mais sobre isso" (reação é informação; a sombra do poste diz a hora e o lugar). A Nara lança a Curva, moeda do bairro (nota verde-água com a curva amarela). Lado bom: o dinheiro roda no bairro (Maricá/mumbuca). Lado ruim: tecido, gás e remédio vêm de fora; Banco Palmas. O Ivou conserta com 4 regras (1 real = 1 Curva no cofre; o cofre compra junto; Curva no celular; saldo do cofre no celular de todos), mas o app fica num computador só e a senha é só dele. Final: a sombra fecha a conta (segundo andar do prédio da frente) e um vereador inventado (sem nome nem partido) observa do escritório no centro com o panfleto "Baixe a Curva". Nara: pele morena, cachos, camisa verde-água. Código em `projeto/estudio/src/videos/ivou4/`, o resto em `projeto/ivou-parte4/`.
 
 ## Novela de frutas
 - Ele está criando vídeos de "novela de fruta", já tem material feito e pediu ajuda com roteiro.
