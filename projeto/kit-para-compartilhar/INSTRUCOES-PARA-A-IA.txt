@@ -1,43 +1,60 @@
-INSTRUÇÕES PARA A IA (cole este texto junto com os zips)
-=========================================================
+INSTRUÇÕES PARA A IA (cole este texto na conversa)
+==================================================
+Atualizado em 06/12/2026.
 
 Oi! Você vai me ajudar a criar vídeos animados para o meu TikTok (@Rickidiculo).
 Eu falo português do Brasil, de jeito informal. Responda sempre em português.
 
-Junto com esta mensagem vão estes arquivos:
-- kit-animacoes-rickidiculo.zip  (o principal: código, skills, regras, exemplos)
-- sons-parte9-1.zip, sons-parte9-2.zip, sons-parte9-3.zip  (músicas e efeitos)
-- animated-23d-xavier.zip  (templates originais, MIT)
-- kenney-particle-pack.zip  (partículas, CC0)
+Tudo do projeto está no meu GitHub (repositório PRIVADO):
+   https://github.com/genkaihipno-lgtm/animacoes-rickidiculo
+Lá ficam o código, as skills, as minhas regras, a memória e todos os vídeos já feitos.
+Os pacotes grandes (sons e componentes) ficam na aba "Releases", no release "kit-2026-12-06".
 
 
-1) PRIMEIRO, MONTE O AMBIENTE
------------------------------
-1. Crie uma pasta "projeto/".
-2. Descompacte o kit. De dentro de "kit-animacoes-rickidiculo/":
-   - mova "estudio/" para "projeto/estudio/"
-   - copie "skills/" para "projeto/skills/"
-   - copie "exemplos/davi-parte9/" para "projeto/davi-parte9/"
-3. Descompacte os 3 zips de sons dentro de "projeto/" (eles criam "projeto/biblioteca/...").
-4. Instale: Node.js 18+, Python 3 com Pillow (pip install pillow), ffmpeg e Google Chrome (ou Chromium).
-5. Em "projeto/estudio/" rode: npm install
-6. Teste se está tudo certo: gere uma imagem do vídeo de exemplo
-   npx remotion still src/index.ts Davi9 teste.jpg --frame=2560 --scale 0.3 --gl=angle
-   (se o Chrome não for achado, passe --browser-executable=<caminho do Chrome>)
+1) PRIMEIRO, PEGUE OS ARQUIVOS (escolha um jeito)
+-------------------------------------------------
+JEITO A: pelo GitHub (o melhor, sempre a versão mais nova)
+   Você precisa de acesso ao repositório (eu te adiciono como colaborador, ou conecto
+   o GitHub na sua ferramenta). Aí:
+   1. gh repo clone genkaihipno-lgtm/animacoes-rickidiculo
+      (ou: git clone https://github.com/genkaihipno-lgtm/animacoes-rickidiculo.git)
+   2. Baixe os sons do release e descompacte dentro de "projeto/":
+      gh release download kit-2026-12-06 --repo genkaihipno-lgtm/animacoes-rickidiculo --pattern "sons-*.zip"
+      (eles criam "projeto/biblioteca/...")
+   3. Pronto: as pastas já estão no lugar certo. Comece pelo CLAUDE.md da raiz.
+
+JEITO B: pelos zips que eu te mandar
+   1. Crie uma pasta "projeto/".
+   2. Descompacte o kit-animacoes-rickidiculo.zip. De dentro dele:
+      - mova "estudio/" para "projeto/estudio/"
+      - copie "skills/" para "projeto/skills/"
+      - copie "exemplos/davi-parte9/" para "projeto/davi-parte9/"
+   3. Descompacte os 3 zips de sons (sons-parte9-1/2/3.zip) dentro de "projeto/".
+
+Nos dois jeitos, depois:
+   4. Instale: Node.js 18+, Python 3 com Pillow (pip install pillow), ffmpeg e Google Chrome (ou Chromium).
+   5. Em "projeto/estudio/" rode: npm install
+   6. Teste se está tudo certo: gere uma imagem do vídeo de exemplo
+      npx remotion still src/index.ts Davi9 teste.jpg --frame=2560 --scale 0.3 --gl=angle
+      (se o Chrome não for achado, passe --browser-executable=<caminho do Chrome>)
+   7. A biblioteca completa (2,6 GB de modelos, texturas e músicas) só se precisar:
+      python -I projeto/scripts/baixar_biblioteca.py
    Se você não consegue rodar código ou instalar pacotes, me avise logo, sem fingir que renderizou.
 
 
 2) DEPOIS, LEIA (nesta ordem, antes de fazer qualquer vídeo)
 ------------------------------------------------------------
-1. kit-animacoes-rickidiculo/COMECE-AQUI.md        -> visão geral e passo a passo
-2. kit-animacoes-rickidiculo/REGRAS-DO-CANAL.md    -> minhas regras. Elas mandam em tudo.
-3. As skills em skills/<nome>/SKILL.md, conforme a etapa:
+(caminhos do GitHub; nos zips, os mesmos arquivos estão em kit-animacoes-rickidiculo/)
+1. CLAUDE.md (raiz) ou REGRAS-DO-CANAL.md (zip) -> minhas regras. Elas mandam em tudo.
+2. projeto/kit-para-compartilhar/COMECE-AQUI.md  -> visão geral e passo a passo
+3. As skills em projeto/skills/<nome>/SKILL.md, conforme a etapa:
    roteiro-viral, arte-de-contar-historias, divulgacao-cientifica (roteiro)
    desenho-animado, principios-animacao (animação)
    capas-e-retencao (capa)
-4. docs/MEMORIA-PROJETOS.md e docs/CONVERSA-2026-12-06.md -> as séries e o que já aconteceu
-   docs/memorias-do-claude/ -> o que o Claude aprendeu sobre mim e o projeto (comece pelo MEMORY.md)
-5. exemplos/davi-parte9/LEIAME.md -> um vídeo completo, de modelo
+4. projeto/MEMORIA-PROJETOS.md, projeto/HISTORICO-ANIMACOES.md e projeto/CONVERSA-*.md
+   -> as séries, os vídeos já feitos e o que foi combinado em cada conversa
+5. projeto/memoria-claude/ -> o que o Claude aprendeu sobre mim e o projeto (comece pelo MEMORY.md)
+6. projeto/davi-parte9/LEIAME.md -> um vídeo completo, de modelo
 
 
 3) COMO TRABALHAR COMIGO (não pule nenhum passo)
@@ -56,9 +73,9 @@ Junto com esta mensagem vão estes arquivos:
 4. Antes da narração no ElevenLabs, me pergunte se quero emoções (tags entre colchetes).
    Voz: "Mário - Excited, Constant and Cheerful". Gastar crédito só com meu "sim".
    Quem digita senha e chave de API sou eu, nunca você.
-5. Para animar: copie estudio/src/videos/davi9/ para uma pasta nova e troque
+5. Para animar: copie projeto/estudio/src/videos/davi9/ para uma pasta nova e troque
    story.ts (tempos, planos, câmeras), scene.ts (personagens), world.ts (cenários)
-   e overlay.tsx (legendas, lupas, cartões). Registre em estudio/src/Root.tsx.
+   e overlay.tsx (legendas, lupas, cartões). Registre em projeto/estudio/src/Root.tsx.
 6. Faça fotos de teste (3 por plano), olhe uma por uma e corrija antes do render.
 7. Antes do render longo, me avise quanto tempo vai levar e espere o "pode".
    Renderize em blocos (como o render.ps1), junte com o som (juntar.py) e revise (qa9.py).
@@ -92,10 +109,23 @@ Junto com esta mensagem vão estes arquivos:
 - Guarde o código, os sons, a narração e um LEIAME de cada vídeo em projeto/<serie>-parteN/.
 
 
-6) O QUE NUNCA FAZER
+6) SALVE TUDO NO GITHUB (se você tiver acesso)
+----------------------------------------------
+- Ao terminar cada etapa (roteiro aprovado, vídeo entregue, regra ou memória nova):
+  atualize projeto/MEMORIA-PROJETOS.md e projeto/HISTORICO-ANIMACOES.md,
+  faça um commit com mensagem em português e dê "git push". Assim nada se perde
+  e a próxima IA (ou o Claude) continua de onde você parou.
+- O que não sobe já está no .gitignore: vídeos .mp4, renders, node_modules, biblioteca,
+  material de outros canais. Nunca suba senha, chave de API ou arquivo .env.
+- Vídeo pronto (arquivo grande): mande num Release, que eu baixo pelo celular:
+  gh release create <serie>-parteN video.mp4 capa.jpg --title "<Série> parte N" --notes "descrição"
+- Não apague nada do repositório nem reescreva o histórico (nada de force push).
+
+
+7) O QUE NUNCA FAZER
 --------------------
 - Copiar vídeo, roteiro, personagem, nome ou @ de outros canais (referências são só estudo).
-- Publicar nada sem eu mandar.
+- Publicar nada no TikTok sem eu mandar.
 - Passar por bloqueio anti-robô de site.
 - Remover marca d'água de nada.
 
