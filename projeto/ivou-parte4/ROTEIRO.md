@@ -1,7 +1,8 @@
-# Ivou parte 4: "a cara de paisagem" (roteiro v2, esperando aprovação)
+# Ivou parte 4: "a cara de paisagem" (roteiro v3, esperando aprovação)
 
 - **Estilo:** 2D em mundo 3D (boneco de papel recortado, igual à Davi parte 9).
 - **Duração estimada:** cerca de 2 min 30 s (limite do dono: 3 min).
+- **v3 (pedido do dono):** no final, um político (vereador inventado, sem nome e sem partido) observa tudo de longe, com cara de quem está planejando. Ele sabe da Curva pelo panfleto colado nos postes e pelo aplicativo.
 - **v2 (pedido do dono):** o Ivou resolve os problemas do lado ruim (cofre de um por um, compra junta lá fora, moeda no celular, saldo do cofre à vista), mas a senha do aplicativo fica só com ele.
 - **Pedido do dono:** o Ivou vê a foto da janela, faz cara de desinteresse ("Não tem problema"), por dentro pensa "Vou calcular mais sobre isso" e segue o plano com a Nara.
 - **Frase da história (ABT):** o Ivou quer tirar o dinheiro do bairro do balde furado, MAS alguém está vigiando a janela dele, PORTANTO ele esconde a reação, lança a moeda com a Nara e, em silêncio, calcula de onde veio a foto.
@@ -14,7 +15,8 @@
 | A lupa na sombra da foto | Mesa da lan house, celular do Ivou |
 | A moeda: notas, a roda do dinheiro | Rua do canal de dia (padaria, açaí, barbeiro, costureira) |
 | Maricá e Banco Palmas | Palco de cartões (mapa simples e fotos redesenhadas) |
-| A conta da sombra e o final | Rua do canal, fim da tarde; câmera sobe até o segundo andar do outro lado |
+| A conta da sombra | Rua do canal, fim da tarde; câmera sobe até o segundo andar do outro lado |
+| O político observando | Escritório de vereador no alto da avenida do centro, de onde se vê o bairro |
 
 ## Roteiro
 (As linhas em itálico são o que aparece na tela; o resto é a narração do Mário. As emoções do ElevenLabs entram depois, se tu quiser.)
@@ -60,13 +62,13 @@ No Banco Palmas, em Fortaleza, o primeiro banco de bairro do Brasil, as notas fo
 E tem a parte que ninguém fala: quem imprime o dinheiro manda no bairro.
 
 **95-130 s: o Ivou conserta, peça por peça**
-*Lan house. O Ivou escreve três regras numa folha; cada regra acende e vira uma cena curta.*
+*Lan house. O Ivou escreve quatro regras numa folha; cada regra acende e vira uma cena curta.*
 O Ivou não larga o plano. Ele conserta, peça por peça.
 *Regra 1: um real cai no cofre, uma Curva sai da impressora. A costureira troca de volta e o cofre paga.*
 Primeiro: uma Curva só nasce quando um real entra no cofre. Um por um. Assim, sempre dá pra trocar de volta.
 *Regra 2: a Nara e o Ivou empurram um carrinho com rolos de tecido e botijões, comprados lá fora; no bairro, a etiqueta diz "em Curva".*
 Segundo: o cofre compra o tecido e o gás lá fora, tudo junto. Comprando muito, sai mais barato. E no bairro, vende em Curva.
-*Regra 3: a nota vira um ícone no celular; o barbeiro recebe com o celular.*
+*Regra 3: a nota vira um ícone no celular; o barbeiro recebe com o celular. No poste ao lado, um panfleto colado: "Baixe a Curva".*
 Terceiro: a Curva vai pro celular. A mumbuca de Maricá já funciona assim, por aplicativo.
 *Regra 4: no celular de todo mundo, um contador mostra o cofre e as Curvas, sempre iguais.*
 E pra ninguém imprimir escondido, o saldo do cofre aparece no celular de todo mundo.
@@ -79,12 +81,16 @@ Em três dias, a padaria vendeu o dobro. A costureira pagou o tecido. Só que o 
 *O Ivou olhando pra câmera, a nota de Curva na mão. Texto no alto: "E você?"*
 E você? Trocaria o teu salário por um dinheiro que só vale na tua rua?
 
-**150-160 s: gancho da parte 5 (um passo antes da resposta)**
+**150-157 s: gancho da parte 5 (um passo antes da resposta)**
 *Fim da tarde na rua do canal. A sombra do poste cresce até ficar igual à da foto. A câmera segue a linha da foto e sobe até uma janela do segundo andar, do outro lado da rua. A cortina mexe.*
-Enquanto isso, a conta da sombra fechou. Quatro e meia da tarde. Segundo andar... do outro lado da rua. Segue aí pra ver quem tava lá, na parte cinco.
+Enquanto isso, a conta da sombra fechou. Quatro e meia da tarde. Segundo andar... do outro lado da rua.
+
+**157-166 s: o político (última imagem)**
+*Corte para longe dali: o escritório de um vereador, no alto da avenida do centro, com o bairro pequeno lá embaixo, pela janela de vidro. Terno, broche e um quadro "VEREADOR" sem nome. Ele está de pé, olhando o bairro, com o panfleto "Baixe a Curva" na mão e o aplicativo aberto no celular, o contador do cofre subindo. Põe o panfleto na mesa, junta as pontas dos dedos e dá um meio sorriso de quem está planejando. A câmera chega devagar no rosto dele. Corta seco.*
+E lá do centro... alguém também começou a fazer conta. Segue aí, na parte cinco.
 
 ## Contagem
-- 443 palavras faladas ÷ 2,67 por segundo ≈ 2 min 46 s (com as pausas). Abaixo dos 3 min, com uns 14 s de folga. Os tempos de cada bloco são aproximados e serão acertados pela narração. Se as emoções do ElevenLabs esticarem a fala, dá pra cortar a frase do Banco Palmas.
+- 448 palavras faladas ÷ 2,67 por segundo ≈ 2 min 48 s, mais uns 3 s de silêncio no rosto do político ≈ 2 min 51 s. Abaixo dos 3 min, com uns 9 s de folga. Os tempos de cada bloco são aproximados e serão acertados pela narração. Se as emoções do ElevenLabs esticarem a fala, dá pra cortar a frase do Banco Palmas.
 - Lado bom (~25 s): o balde furado, a nota rodando 4 vezes, Maricá (fato real). Lado ruim (~23 s): tecido/gás/remédio vêm de fora, Banco Palmas (fato real), quem imprime manda. Depois, o Ivou conserta os três problemas e a consequência mostra o ganho (padaria, costureira) e o custo (a senha só com ele), sem dizer quem tem razão.
 
 ## Real
@@ -96,7 +102,7 @@ Enquanto isso, a conta da sombra fechou. Quatro e meia da tarde. Segundo andar..
 - **Reação é informação:** quem vigia alguém observa mudanças de rotina; mudar de rotina mostra que você percebeu.
 
 ## Ficção
-- A Curva (nome da moeda), as quatro regras do Ivou, o aplicativo da Curva e a senha, as vendas da padaria, a costureira, o fotógrafo, a conta exata da sombra e a janela do segundo andar.
+- A Curva (nome da moeda), as quatro regras do Ivou, o aplicativo da Curva e a senha, as vendas da padaria, a costureira, o fotógrafo, a conta exata da sombra, a janela do segundo andar e o vereador (personagem inventado, não é nenhum político de verdade).
 - Nada de passo a passo: a série mostra a ideia (sombra = hora; cofre de um por um = dá pra trocar de volta), não ensina a vigiar ninguém nem a fazer dinheiro.
 
 ## Fontes
