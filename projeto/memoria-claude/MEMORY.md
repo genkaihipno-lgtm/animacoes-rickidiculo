@@ -4,3 +4,4 @@
 - [GitHub do projeto](github-repositorio.md) — repo privado genkaihipno-lgtm/animacoes-rickidiculo; commit + push a cada etapa
 - [Kit para compartilhar](kit-para-compartilhar.md) — zips com tudo para outras IAs/celular em projeto/kit-para-compartilhar (máx. 30 MB cada)
 - [Usuário: criador de vídeos curtos](usuario-criador-de-videos.md) — brasileiro, faz Shorts/Reels animados no Windows, prefere explicação simples
+- [Lições de processo ("O Motor")](licoes-de-processo-o-motor.md) — ideias do ebook que o dono mandou guardar: medir, travas, boneco único, elogio vira padrão

@@ -11,6 +11,7 @@ Esta pasta guarda os projetos de vídeos animados do TikTok (perfil **@Rickidicu
 - `projeto/skills/` (e `.claude/skills/`, se existir): as skills de animação, roteiro, capa e ciência. Siga-as.
 - `projeto/<serie>-parteN/`: **a partir do próximo vídeo**, o código, os personagens, os sons, a narração e um LEIAME de como renderizar de novo cada vídeo ficam aqui.
 - `projeto/CONVERSA-2026-12-06.md`: estilo papel recortado, teste do micro-ondas, Davi parte 9 e o kit.
+- `projeto/LICOES-O-MOTOR.md`: ideias de processo do ebook "O Motor" (06/12/2026) que o dono mandou guardar, e o que falta aplicar.
 - `projeto/memoria-claude/`: cópia da memória do Claude (a original fica em `~/.claude/projects/.../memory/`).
 - `projeto/kit-para-compartilhar/`: `INSTRUCOES-PARA-A-IA.txt` e o guia do kit para outras IAs; `projeto/scripts/kit/` monta os zips.
 
