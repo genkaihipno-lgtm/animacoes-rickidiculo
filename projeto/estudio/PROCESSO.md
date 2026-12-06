@@ -14,5 +14,7 @@ Ordem de sempre. Os comandos rodam em `projeto/estudio` (na nuvem: `CHROME=/opt/
 6. **Travas do vídeo pronto:** `python scripts/travas_video.py <video.mp4> [planejados.json]` (formato, volume, áudio cortado, quadro preto ou corrompido, imagem parada). Só entrega se PODE ENTREGAR. Depois, a revisão de gosto em frases (regra 13).
 7. **Teste da base** (sempre que mexer em `src/base`): `node scripts/teste_base.mjs out/base/depois` e `python scripts/compara_fotos.py out/base/antes out/base/depois`. Os vídeos aprovados têm que continuar iguais. Para tirar as fotos "antes", rode o mesmo comando antes da mudança.
 
+**Conserto depois de pronto:** renderize só os quadros que mudaram (`--frames=a-b`) e emende com o vídeo mudo antigo no ffmpeg (trim + concat). Depois passe as duas travas e faça a comparação lado a lado com a versão anterior. Na banana v2, isso levou 3,5 min em vez de ~18.
+
 Quando o dono **elogiar** algo ("isso ficou bom"), virar padrão: entra na base ou numa regra escrita.
 Quando ele pedir **a mesma coisa duas vezes**, virar regra (regra, motivo, data) ou, se der para medir, uma trava nova em `src/base/travas.ts` ou em `scripts/travas_video.py`, testada antes nos vídeos aprovados.

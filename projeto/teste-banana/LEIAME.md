@@ -28,4 +28,9 @@ cd ../teste-banana && ffmpeg -i video_mudo.mp4 -i mix.wav -map 0:v:0 -map 1:a:0 
 - Tamanho real: 300 bananas (~36 kg) fazem um monte de ~60 cm, não "mais alto que a geladeira" (corrigido antes de animar).
 
 ## Achado das travas (06/12/2026)
-A trava da cena (`node scripts/travas_cena.mjs banana`) achou: de 1,4 s a 2,4 s (quadros 42-71), a legenda "RADIOATIVA"/"SÉRIO" fica em cima dos olhos. A câmera desce até a banana e o rosto sobe para a altura da legenda (capY 0,12). Conserto possível, ainda não feito: legenda do plano 1 mais baixa (ex.: capY 0,55, abaixo da banana) ou câmera que não desce tanto.
+A trava da cena (`node scripts/travas_cena.mjs banana`) achou: de 1,4 s a 2,4 s (quadros 42-71), a legenda "RADIOATIVA"/"SÉRIO" fica em cima dos olhos. A câmera desce até a banana e o rosto sobe para a altura da legenda (capY 0,12). **Consertado na v2 (06/12/2026), primeiro teste do processo novo:**
+- A trava testou várias alturas sem renderizar nada: 0,40 a 0,50 ainda pegavam a boca; com 0,55 passou em todos os quadros. Ficou 0,55, perto do 0,60 do plano 2, então a legenda quase não pula no corte.
+- Só os quadros 0-71 foram renderizados de novo (3,5 min em vez de ~18) e emendados com o resto do vídeo antigo (`v2_inicio.mp4` + `video_mudo.mp4` + `mix.wav`).
+- As duas travas passaram (`planejados.json` marca o flash do quadro 72).
+- A comparação lado a lado com a v1 está em `comparacao_v1_v2.jpg`: diferença zero depois do quadro 72.
+- Vídeo: `banana_radioativa_tiktok.mp4` (v2). A v1 ficou como `banana_v1_tiktok.mp4`.

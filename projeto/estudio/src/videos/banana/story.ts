@@ -23,7 +23,7 @@ export const T = {
 export type ShotDef = { id: number; a: number; b: number; lupa?: boolean; capY: number };
 /** capY = altura do centro da legenda (fração da tela, sempre entre .10 e .62) */
 export const SHOTS: ShotDef[] = [
-  { id: 1, a: 0, b: 72, capY: 0.12 },
+  { id: 1, a: 0, b: 72, capY: 0.55 },
   { id: 2, a: 72, b: 178, lupa: true, capY: 0.6 },
   { id: 3, a: 178, b: 318, capY: 0.125 },
   { id: 4, a: 318, b: TOTAL, capY: 0.125 },
