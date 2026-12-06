@@ -7,4 +7,4 @@ type: project
 Fonte: ebook "O Motor", de Rodolpho Kaiser (@rmhkaiser), lido em 06/12/2026. O dono pediu para salvar as ideias (não o texto do livro). Lista completa em `projeto/LICOES-O-MOTOR.md`.
 
 **Why:** o dono leu o ebook comigo e pediu para guardar as ideias para melhorar o processo.
-**How to apply:** usar nos próximos vídeos (medir defeito, pedido repetido vira regra, elogio vira padrão, travas automáticas, boneco único, prévia numerada com cenas de risco, mudar uma coisa de cada vez). Mudanças grandes só com a aprovação dele.
+**How to apply:** aplicado em 06/12/2026 com a aprovação dele (boneco único, travas, guia de voz, folha de risco, molde limpo, cenário único). Em todo vídeo, seguir `projeto/estudio/PROCESSO.md`.
