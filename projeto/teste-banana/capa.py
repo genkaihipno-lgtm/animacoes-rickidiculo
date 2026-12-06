@@ -17,15 +17,22 @@ def text(cx, y, s, size, fill, stroke=(8, 8, 12)):
     w = d.textlength(s, font=f)
     d.text((cx - w / 2, y), s, font=f, fill=fill, stroke_width=int(size * 0.08), stroke_fill=stroke)
 
-# selo do tema: ciência da comida (não "CIÊNCIA REAL")
-f = ImageFont.truetype(F, 60)
+# selo do tema: ciência da comida (não "CIÊNCIA REAL"). Textos na coluna da esquerda (o rosto fica à direita),
+# entre 10 % e 62 % da altura
+f = ImageFont.truetype(F, 58)
 lab = "CIÊNCIA NA COZINHA"
 w = d.textlength(lab, font=f)
-d.rounded_rectangle((70, 215, 70 + w + 60, 215 + 100), 22, fill=(255, 210, 40, 255), outline=(8, 8, 12), width=6)
-d.text((100, 230), lab, font=f, fill=(12, 12, 20))
-text(W / 2, 370, "BANANA", 230, (255, 214, 40))
-text(W / 2, 610, "RADIOATIVA?", 170, (60, 255, 110))
-f2 = ImageFont.truetype(F, 46)
-d.text((60, int(H * 0.655)), "@Rickidiculo", font=f2, fill=(255, 255, 255, 80))
+d.rounded_rectangle((60, 270, 60 + w + 56, 270 + 96), 22, fill=(255, 210, 40, 255), outline=(8, 8, 12), width=6)
+d.text((88, 284), lab, font=f, fill=(12, 12, 20))
+def left(x, y, s, size, fill, stroke=(8, 8, 12)):
+    d.text((x, y), s, font=ImageFont.truetype(F, size), fill=fill, stroke_width=int(size * 0.08), stroke_fill=stroke)
+left(60, 420, "BANANA", 158, (255, 214, 40))
+left(60, 610, "RADIO", 158, (60, 255, 110))
+left(60, 800, "ATIVA?", 158, (60, 255, 110))
+# assinatura discreta, no mesmo lugar do vídeo (direita, 65,5 % da altura)
+sig = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ds = ImageDraw.Draw(sig)
+f2 = ImageFont.truetype(F, 44); s2 = "@Rickidiculo"
+ds.text((W - 45 - ds.textlength(s2, font=f2), int(H * 0.655)), s2, font=f2, fill=(255, 255, 255, 100))
+im = Image.alpha_composite(im.convert("RGBA"), sig).convert("RGB")
 im.save("capa.jpg", quality=93)
 print("ok capa.jpg", im.size)
