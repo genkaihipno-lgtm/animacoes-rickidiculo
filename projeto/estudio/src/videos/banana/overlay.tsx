@@ -4,32 +4,19 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame, getInputProps } from "remotion";
 import { FPS, shotAt, T, clamp01, smooth, FLASH_AT } from "./story";
 import WORDS from "./words.json";
+import { fazBlocos, limpa, blocoEm, Palavra } from "../../base/legendas";
 
 const FONT = "Impact, 'Arial Black', sans-serif";
 const W = 1080, H = 1920;
 const hh = (i: number) => { const v = Math.sin(i * 127.1 + 3.7) * 43758.5453; return v - Math.floor(v); };
 
 // ---------------- legendas ----------------
-type Word = { text: string; start: number; end: number };
 const RED = ["radioativa", "sério", "potássio", "radiação", "mas", "corpo", "trezentas", "medo", "você"];
-const chunks = (() => {
-  const ws = WORDS as Word[], out: { words: Word[]; a: number; b: number }[] = [];
-  let cur: Word[] = [];
-  const flush = () => { if (cur.length) out.push({ words: cur, a: cur[0].start, b: cur[cur.length - 1].end }); cur = []; };
-  for (const w of ws) {
-    const len = cur.reduce((s, x) => s + x.text.length + 1, 0) + w.text.length;
-    if (cur.length >= 3 || (cur.length && len > 15)) flush();
-    cur.push(w);
-    if (/[.,:?!…]$/.test(w.text)) flush();
-  }
-  flush();
-  for (let i = 0; i < out.length; i++) out[i].b = i + 1 < out.length ? Math.min(out[i + 1].a, out[i].b + 0.6) : out[i].b + 0.7;
-  return out;
-})();
-const clean = (s: string) => s.replace(/\.\.\.|…/g, "").replace(/[.,!:]$/g, "");
+export const chunks = fazBlocos(WORDS as Palavra[]);
+const clean = limpa;
 const Captions: React.FC<{ f: number }> = ({ f }) => {
   const t = f / FPS, lead = 2 / FPS;
-  const c = chunks.find((k) => t >= k.a - lead && t < k.b - lead);
+  const c = blocoEm(chunks, t, lead);
   if (!c) return null;
   const s = shotAt(f), age = f - Math.round((c.a - lead) * FPS), pop = 0.82 + 0.18 * smooth(age / 4) + 0.04 * Math.sin(clamp01(age / 6) * Math.PI);
   return (
