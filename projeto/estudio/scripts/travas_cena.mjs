@@ -11,7 +11,7 @@ import { pathToFileURL } from "node:url";
 
 const [video, ...rest] = process.argv.slice(2);
 if (!video) { console.log("uso: node scripts/travas_cena.mjs <video> [--foto quadro imagem]"); process.exit(1); }
-const entry = path.resolve(`src/videos/${video}/sonda.ts`);
+const entry = path.resolve(video === "molde" ? "src/molde/sonda.ts" : `src/videos/${video}/sonda.ts`);
 if (!fs.existsSync(entry)) { console.log(`falta ${entry}: copie o sonda.ts do molde e ajuste`); process.exit(1); }
 const tmp = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "travas-")), "sonda.mjs");
 await build({

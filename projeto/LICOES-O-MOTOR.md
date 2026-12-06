@@ -29,10 +29,11 @@ Ideias menores que também valem:
 - **Texto demais custa caro.** Cada regra é relida o tempo todo: manter CLAUDE.md e skills enxutos.
 - **Arroba dentro do mundo** (camiseta, cartaz, placa), para quem repostar levar o crédito junto.
 
-## Como aplicar no @Rickidiculo (a fazer, quando o dono aprovar)
-- [ ] **Boneco único:** um `paper.ts` base só para todos os vídeos. Hoje cada vídeo copia e mexe no seu (a banana fez isso). O que faltar entra na base.
-- [ ] **Travas automáticas** num script que roda antes da entrega: legenda fora de 10%-62% ou em cima do rosto, cabeça/objeto cortado na borda, quadros corrompidos (como o `bad.py` do teste da banana), segundos parados, volume final medido.
-- [ ] **Guia de voz:** guardar roteiro enviado x roteiro aprovado e anotar o que mudou.
-- [ ] **Folha de fotos numerada** com as cenas de risco primeiro.
-- [ ] **Molde limpo** para vídeo novo, em vez de copiar a pasta do vídeo anterior.
-- [ ] **Arroba no cenário** (opcional, além da assinatura com opacidade baixa).
+## Como foi aplicado no @Rickidiculo (06/12/2026, o dono aprovou tudo)
+- [x] **Boneco único:** `estudio/src/base/boneco` (com o catálogo de objetos na mão). Os vídeos antigos só repassam para ele. Teste da base: 15 quadros de Banana, Microondas, Davi 9 e das fichas saíram com diferença zero.
+- [x] **Travas automáticas:** `scripts/travas_cena.mjs` (legenda na faixa, fora do rosto e da lupa, cabeça cortada) e `scripts/travas_video.py` (formato, volume, áudio cortado, quadro preto ou corrompido, imagem parada). Calibradas no vídeo aprovado da banana e testadas num vídeo estragado de propósito. Achado real: na banana, a legenda fica em cima dos olhos de 1,4 a 2,4 s.
+- [x] **Guia de voz:** `projeto/GUIA-DE-VOZ.md` + `projeto/scripts/roteiro_diff.py`.
+- [x] **Folha de fotos numerada**, com risco primeiro e "só o que mudou": `scripts/folha_de_fotos.py`.
+- [x] **Molde limpo** `estudio/src/molde` + `scripts/novo_video.mjs`, e o **cenário único** da cozinha em `src/base/cenarios`.
+- [x] **Arroba no cenário:** a estampa @Rickidiculo na camiseta (`print`) já vem no molde, além da assinatura com opacidade baixa.
+- Como usar tudo junto: `estudio/PROCESSO.md`.

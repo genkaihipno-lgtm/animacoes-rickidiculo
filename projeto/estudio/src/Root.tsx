@@ -9,7 +9,8 @@ import { ModelSheet, SHEET_W, SHEET_H } from "./videos/microondas/ModelSheet";
 import { PaperSheet, PSHEET_W, PSHEET_H } from "./videos/microondas/PaperSheet";
 import { CastSheet, CAST_W, CAST_H } from "./videos/davi9/CastSheet";
 import { Davi9, DAVI9_FRAMES } from "./videos/davi9/Davi9";
-// Cada desenho novo: copie templates/pisa/ (2D) ou templates/dumont3d/ (3D) para src/videos/<nome>/, renomeie e registre aqui.
+import { MoldeShort, MOLDE_FRAMES } from "./molde/Molde";
+// Vídeo novo: node scripts/novo_video.mjs <nome> (copia o MOLDE LIMPO src/molde/, nunca o último vídeo, e registra aqui).
 export const Root: React.FC = () => (
   <>
     <Composition id="PisaShort" component={PisaShort} durationInFrames={PISA_FRAMES} fps={30} width={1080} height={1920} />
@@ -21,5 +22,7 @@ export const Root: React.FC = () => (
     <Composition id="Davi9" component={Davi9} durationInFrames={DAVI9_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Microondas"component={Microondas} durationInFrames={MICRO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Banana"component={BananaShort} durationInFrames={BANANA_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="Molde" component={MoldeShort} durationInFrames={MOLDE_FRAMES} fps={30} width={1080} height={1920} />
+    {/* novos vídeos */}
   </>
 );
