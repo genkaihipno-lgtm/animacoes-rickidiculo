@@ -1,4 +1,4 @@
-# Ivou parte 4: "a cara de paisagem" (roteiro v3, esperando aprovação)
+# Ivou parte 4: "a cara de paisagem" (roteiro v3, APROVADO em 06/12/2026)
 
 - **Estilo:** 2D em mundo 3D (boneco de papel recortado, igual à Davi parte 9).
 - **Duração estimada:** cerca de 2 min 30 s (limite do dono: 3 min).
