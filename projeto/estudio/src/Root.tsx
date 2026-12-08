@@ -13,6 +13,7 @@ import { Ivou4, IVOU4_FRAMES } from "./videos/ivou4/Ivou4";
 import { CastSheet5, CAST5_W, CAST5_H } from "./videos/ivou5/CastSheet";
 import { Ivou5, IVOU5_FRAMES } from "./videos/ivou5/Ivou5";
 import { PasseioIvou, PASSEIO_FRAMES } from "./mundos/ivou/Passeio";
+import { FolhaExpressoes, EXPR_W, EXPR_H, FolhaAparencias, AP_W, AP_H, FolhaMateriais, MAT_W, MAT_H, DemoAcoes, DEMO_W, DEMO_H, DEMO_FRAMES } from "./bonecos/Folha";
 // Cada desenho novo: copie templates/pisa/ (2D) ou templates/dumont3d/ (3D) para src/videos/<nome>/, renomeie e registre aqui.
 export const Root: React.FC = () => (
   <>
@@ -28,6 +29,10 @@ export const Root: React.FC = () => (
     <Composition id="Ivou5Elenco" component={CastSheet5} durationInFrames={1} fps={30} width={CAST5_W} height={CAST5_H} />
     <Composition id="Ivou5" component={Ivou5} durationInFrames={IVOU5_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="IvouMundo" component={PasseioIvou} durationInFrames={PASSEIO_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="BonecosExpressoes" component={FolhaExpressoes} durationInFrames={1} fps={30} width={EXPR_W} height={EXPR_H} />
+    <Composition id="BonecosAparencias" component={FolhaAparencias} durationInFrames={1} fps={30} width={AP_W} height={AP_H} />
+    <Composition id="BonecosMateriais" component={FolhaMateriais} durationInFrames={1} fps={30} width={MAT_W} height={MAT_H} />
+    <Composition id="BonecosDemo" component={DemoAcoes} durationInFrames={DEMO_FRAMES} fps={30} width={DEMO_W} height={DEMO_H} />
     <Composition id="Microondas" component={Microondas} durationInFrames={MICRO_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );
