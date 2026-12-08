@@ -21,6 +21,8 @@ Ideia central: clareza não prova acerto. Quem vê um vídeo com física errada 
 | 85-95 s | Pergunta pros comentários ou gancho da próxima parte | Nunca terminar no mito |
 Combina com a skill roteiro-viral (gancho/re-ganchos) e com principios-animacao (movimento).
 
+**Demonstração (pesquisa de 08/12/2026):** antes do resultado, o público aposta (opções 1, 2, 3 + contagem): prever antes ensina mais que só assistir (Crouch e Mazur, 2004). Depois: replay com lupa e uma frase que explica por que o palpite comum erra. Biblioteca em `estudio/src/demos/`.
+
 ## 1b. Linguagem simples (público em geral, sem pré-requisito)
 Meta: qualquer pessoa entende de primeira, sem pausar e só ouvindo (muita gente ouve sem olhar). Alvo: alguém de 12 anos que nunca viu o assunto. A versão simples também tem que estar certa: simplificar é cortar detalhe, nunca trocar o fato.
 - **Palavra do dia a dia primeiro, termo técnico depois (se precisar):** "um túnel no espaço, o que os físicos chamam de buraco de minhoca". Termo técnico só entra se for usado de novo no vídeo; senão, fica de fora. No máximo 1 ou 2 termos novos por vídeo, e cada um aparece escrito na tela, colado na imagem, na hora em que é dito.
