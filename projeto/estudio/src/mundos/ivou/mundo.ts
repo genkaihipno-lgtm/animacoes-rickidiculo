@@ -14,6 +14,10 @@ import { paperHuman } from "../../videos/microondas/paper";
 import type { CastItem, FxItem } from "../../videos/ivou5/scene";
 import { CONTACT, flyerDraw } from "../../videos/ivou5/scene";
 import BBOX from "../../videos/davi9/bbox.json";
+import { construirBairro, Bairro } from "./bairro";
+import { NOITE, LAMPADAS, materiais } from "./casas";
+import { Obra } from "./pecas";
+import { torreTex } from "./texturas";
 import {
   V3, Regiao, regiao, SHOPS, HOUSE, POSTE, POSTE2, SPY, FL, SALA, BIN, LAN, LAN_DOOR, TABLE, SAFE, SERVER, SCREEN, PCS_Z, PRINTS, PHOTO, PHOTO_W, PHOTO_H,
   TOWER, OY, OFFICE, PHONE_OFF, PORTRAIT, OFFICE_DOOR, PALCO_X,
@@ -24,16 +28,23 @@ type BB = [[number, number, number], [number, number, number]];
 const BOXES = BBOX as unknown as Record<string, BB>;
 const MODELS = ["furn/computerScreen.glb", "furn/desk.glb", "furn/chairDesk.glb", "furn/computerKeyboard.glb", "car/van.glb", "furn/bookcaseOpen.glb",
   "furn/pottedPlant.glb", "furn/books.glb", "furn/loungeChair.glb", "sub/planter.glb", "roads/dumpster.glb", "car/sedan.glb", "furn/trashcan.glb",
-  "furn/cardboardBoxOpen.glb", "furn/lampSquareFloor.glb"];
+  "furn/cardboardBoxOpen.glb", "furn/lampSquareFloor.glb", "roads/light-curved.glb",
+  ...["bedSingle", "bookcaseClosedDoors", "loungeSofa", "televisionVintage", "cabinetTelevision", "kitchenFridge", "kitchenStove", "kitchenSink", "table", "chair", "ceilingFan",
+    "speaker", "computerMouse", "laptop", "bench", "desk", "computerScreen", "computerKeyboard", "chairDesk"].map((n) => `mi/furn/${n}.glb`),
+  ...["tree_default", "tree_oak", "tree_detailed", "tree_palmTall", "tree_fat", "plant_bushLarge"].map((n) => `mi/nat/${n}.glb`),
+  ...["taxi", "sedan", "suv", "van", "hatchback-sports", "delivery", "truck", "sedan-sports"].map((n) => `mi/car/${n}.glb`)];
 export type Kit = { glb: Record<string, THREE.Object3D>; tex: Record<string, THREE.Texture> };
 const TEX = ["Asphalt033", "Bricks105", "Concrete049", "Metal063", "Planks040", "Tiles139"];
+/** texturas do bairro (public/mundo-ivou/tex, de ambientCG e Poly Haven, CC0) */
+const TEX_MI = ["reboco", "rebocoSujo", "tijolo", "muro", "asfalto", "pedras", "ladrilho", "xadrez", "grama", "terra", "madeira", "laminado", "ceramica", "cimento", "ferrugem", "concreto"];
+const glbUrl = (n: string) => n.startsWith("mi/") ? staticFile(`mundo-ivou/glb/${n.slice(3)}`) : staticFile(`davi9/${n}`);
 let kitP: Promise<Kit> | null = null;
 export const loadKit = () => {
   if (!kitP) {
     const loader = new GLTFLoader(), tl = new THREE.TextureLoader();
     kitP = Promise.all([
-      Promise.all(MODELS.map((n) => loader.loadAsync(staticFile(`davi9/${n}`)).then((g) => [n, g.scene] as const).catch(() => [n, null] as const))),
-      Promise.all(TEX.map((n) => tl.loadAsync(staticFile(`davi9/tex/${n}.jpg`)).then((t) => [n, t] as const).catch(() => [n, null] as const))),
+      Promise.all(MODELS.map((n) => loader.loadAsync(glbUrl(n)).then((g) => [n, g.scene] as const).catch(() => [n, null] as const))),
+      Promise.all([...TEX.map((n) => [n, staticFile(`davi9/tex/${n}.jpg`)]), ...TEX_MI.map((n) => [n, staticFile(`mundo-ivou/tex/${n}.jpg`)])].map(([n, u]) => tl.loadAsync(u).then((t) => [n, t] as const).catch(() => [n, null] as const))),
     ]).then(([g, t]) => ({
       glb: Object.fromEntries(g.filter((e) => e[1]).map(([n, s]) => [n, s!])),
       tex: Object.fromEntries(t.filter((e) => e[1]).map(([n, s]) => { s!.colorSpace = THREE.SRGBColorSpace; s!.wrapS = s!.wrapT = THREE.RepeatWrapping; s!.anisotropy = 8; return [n, s!]; })),
@@ -52,10 +63,12 @@ const LIGHT: Record<Exclude<Regiao, "rua"> | Horario, Light> = {
   sala: { lit: [1.3, 1.22, 1.08], shade: [0.36, 0.36, 0.5], lift: [0.06, 0.06, 0.09], char: [1.0, 0.97, 0.92], charShade: 0.88, dir: new THREE.Vector3(0.2, 1.0, -0.3).normalize(), col: "#fff1d8", int: 2.4, sat: 1.0, hemi: 0.75 },
   lan: { lit: [1.12, 1.2, 1.3], shade: [0.22, 0.25, 0.4], lift: [0.03, 0.05, 0.1], char: [0.92, 0.97, 1.04], charShade: 0.84, dir: new THREE.Vector3(0.15, 1.0, 0.25).normalize(), col: "#e6f2ff", int: 2.4, sat: 1.0, hemi: 0.55 },
   escritorio: { lit: [1.35, 1.25, 1.1], shade: [0.3, 0.3, 0.44], lift: [0.05, 0.05, 0.09], char: [1.0, 0.96, 0.9], charShade: 0.86, dir: new THREE.Vector3(-0.3, 1.0, 0.1).normalize(), col: "#fff2dc", int: 2.5, sat: 1.0, hemi: 0.5 },
+  casa: { lit: [1.25, 1.16, 1.02], shade: [0.34, 0.34, 0.48], lift: [0.06, 0.05, 0.08], char: [1.0, 0.96, 0.9], charShade: 0.86, dir: new THREE.Vector3(0.25, 1.0, 0.45).normalize(), col: "#fff1d8", int: 2.3, sat: 1.0, hemi: 0.7 },
+  esconderijo: { lit: [0.82, 0.98, 1.08], shade: [0.14, 0.18, 0.28], lift: [0.03, 0.05, 0.08], char: [0.88, 0.97, 1.05], charShade: 0.82, dir: new THREE.Vector3(0.1, 1.0, 0.3).normalize(), col: "#d8f6ff", int: 2.0, sat: 1.0, hemi: 0.45 },
   palco: { lit: [1, 1, 1], shade: [0.3, 0.3, 0.45], lift: [0.03, 0.03, 0.06], char: [1, 1, 1], charShade: 0.85, dir: new THREE.Vector3(0, 1, 1).normalize(), col: "#ffffff", int: 1.5, sat: 1.0, hemi: 0.5 },
 };
 /** altura do teto de cada interior: a sombra do sol só começa abaixo dele (o prédio de cima não escurece a sala) */
-const TETO: Partial<Record<Regiao, number>> = { lan: LAN.h, sala: SALA.ceil, escritorio: OY + OFFICE.h };
+const TETO: Partial<Record<Regiao, number>> = { lan: LAN.h, sala: SALA.ceil, escritorio: OY + OFFICE.h, casa: 2.9, esconderijo: -0.12 };
 
 // ---------------- materiais e peças ----------------
 const mats = new Map<string, THREE.MeshLambertMaterial>();
@@ -234,7 +247,6 @@ const glassTex = (seed: number) => canvasTex(256, 512, (g) => {
   g.fillStyle = seed % 2 ? "#4a4a68" : "#5b5878"; g.fillRect(0, 0, 256, 512);
   for (let y = 0; y < 16; y++) for (let x = 0; x < 4; x++) { g.fillStyle = hh(seed * 97 + y * 5 + x) > 0.35 ? "rgba(190,220,240,0.7)" : "rgba(40,50,80,0.9)"; g.fillRect(10 + x * 62, 8 + y * 32, 46, 22); }
 });
-const houseCols = ["#f3d36b", "#8a4a9c", "#3f7fbf", "#e89aa8", "#5aa36b", "#e7d3a8", "#c25a3c", "#7fc8f8"];
 
 export type Estado = {
   horario?: Horario;
@@ -250,8 +262,10 @@ export type Estado = {
   app?: { mode: "curva" | "cinza" | "aceso"; k: number };
   /** retrato na parede do escritório: 0 prefeito atual .. 1 o novo (gira no meio) */
   retrato?: number;
-  /** luz da janela do quarto do Ivou (0 apagada .. 1 acesa) */
+  /** luz da janela do quarto do Ivou vista de fora (0 apagada .. 1 acesa; padrão: acesa só de noite) */
   janelaIvou?: number;
+  /** alçapão do quarto do Ivou: 0 fechado (tapete por cima) .. 1 aberto (o tapete foi puxado pro lado) */
+  alcapao?: number;
   /** foco do desfoque (se não vier, o primeiro do elenco, ou o ponto que a câmera olha) */
   foco?: V3;
 };
@@ -268,7 +282,7 @@ export class MundoIvou {
   private skyMat!: THREE.MeshBasicMaterial; private skies: Record<Horario, THREE.Texture>;
   private login!: THREE.MeshBasicMaterial; private loginU = "";
   private app!: THREE.MeshBasicMaterial; private appK = -1; private leds: THREE.MeshBasicMaterial[] = [];
-  private winGlow!: THREE.MeshBasicMaterial;
+  private bairro!: Bairro; private bbCache = new Map<string, THREE.Box3>();
   private frustum = new THREE.Frustum(); private m4 = new THREE.Matrix4();
 
   constructor(private kit: Kit) {
@@ -277,10 +291,11 @@ export class MundoIvou {
     this.sun.castShadow = true; this.sun.shadow.mapSize.set(2048, 2048); R.add(this.sun, this.sun.target);
     this.skies = { dia: daySky(), tarde: duskSky(), noite: nightSky() };
     this.buildChao(R);
-    this.buildBairro(R);
+    this.bairro = construirBairro(R, kit, (n, x, y, z, s, ry, rc) => this.putFit(n, R, x, y, z, s, ry ?? 0, rc));
+    this.door = this.bairro.door;
+    this.buildFixos(R);
     this.buildLan(R);
     this.buildSala(R);
-    this.buildAvenida(R);
     this.buildCentro(R);
     this.buildEscritorio(R);
     this.buildPalco(R);
@@ -307,92 +322,43 @@ export class MundoIvou {
     return g;
   }
 
-  // ======================= CHÃO, CÉU E A RUA INTEIRA (do bairro até o centro) =======================
-  private buildChao(P: THREE.Group) {
-    const tx = this.kit.tex;
-    this.skyMat = new THREE.MeshBasicMaterial({ map: this.skies.dia, side: THREE.BackSide, fog: false });
-    const sky = new THREE.Mesh(new THREE.SphereGeometry(340, 48, 24), this.skyMat); sky.position.set(180, -20, 0); noink(sky); P.add(sky);
-    mesh(new THREE.PlaneGeometry(700, 420).rotateX(-Math.PI / 2).translate(180, -0.01, 0), lam("terra", { color: "#8a7a62" }), P, false);
-    mesh(box(40, 0, -2.2, 320, 0.02, 4.2), lam("asfalto", { map: rep(tx.Asphalt033, 140, 3), color: "#8a8c96" }), P, false);
-    const conc = lam("calcada", { map: rep(tx.Concrete049, 140, 1), color: "#c4c2bb" });
-    mesh(box(40, 0, -4.0, 320, 0.12, -2.2), conc, P); mesh(box(40, 0, 4.2, 320, 0.12, 6.0), conc, P);
-    mesh(box(40, 0, -2.3, 320, 0.14, -2.2), lam("meiofio", { color: "#d8d6cf" }), P); mesh(box(40, 0, 4.2, 320, 0.14, 4.3), lam("meiofio", { color: "#d8d6cf" }), P);
-    // faixa tracejada no meio
-    for (let x = 42; x < 318; x += 4) mesh(box(x, 0.021, 0.95, x + 2, 0.024, 1.05), lam("faixa", { color: "#f4f1ea" }), P, false);
+  /** modelo com a base no chão e o tamanho em metros (no mundo, depois do giro); um número = só a altura (proporção mantida) */
+  putFit(name: string, parent: THREE.Object3D, x: number, y: number, z: number, size: [number, number, number] | number, ry = 0, recolor: Record<string, string> = {}) {
+    const o = this.kit.glb[name]; if (!o) return null;
+    let bb = this.bbCache.get(name); if (!bb) { bb = new THREE.Box3().setFromObject(o); this.bbCache.set(name, bb); }
+    const sz = bb.getSize(new THREE.Vector3());
+    const swap = Math.abs(Math.sin(ry)) > 0.5;
+    let sc: [number, number, number];
+    if (typeof size === "number") { const k = size / sz.y; sc = [k, k, k]; }
+    else { const [wx, wy, wz] = swap ? [size[2], size[1], size[0]] : size; sc = [wx / sz.x, wy / sz.y, wz / sz.z]; }
+    const c = o.clone(true);
+    c.traverse((n) => {
+      const m = n as THREE.Mesh; if (!m.isMesh) return;
+      const src = (Array.isArray(m.material) ? m.material[0] : m.material) as THREE.MeshStandardMaterial;
+      const col = recolor[src.name];
+      m.material = lam(`f_${name}_${src.name}_${col ?? ""}`, src.map && !col ? { map: src.map, color: src.color } : { color: col ?? src.color });
+      m.castShadow = true; m.receiveShadow = true;
+    });
+    c.position.set(-(bb.min.x + bb.max.x) / 2, -bb.min.y, -(bb.min.z + bb.max.z) / 2);
+    const inner = new THREE.Group(); inner.add(c); inner.scale.set(...sc);
+    const g = new THREE.Group(); g.add(inner); g.rotation.y = ry; g.position.set(x, y, z); parent.add(g);
+    return g;
   }
 
-  // ======================= BAIRRO (x 60..122) =======================
-  private buildBairro(P: THREE.Group) {
-    const brick = lam("tijolo", { map: rep(this.kit.tex.Bricks105, 3, 2), color: "#d9a07a" });
-    const dark = lam("escuro", { color: "#2a2228" });
-    // ---- lojas (fileira de trás, fachada em z = -4) ----
-    for (const s of SHOPS) {
-      const paint = lam(`pint${s.key}`, { color: s.col }), w = s.x1 - s.x0, ox0 = s.x0 + 0.35, ox1 = s.x1 - 0.35, lan = s.key === "lan";
-      if (!lan) {
-        mesh(box(s.x0, 0, -10, s.x1, 3.2, -5.6), paint, P); // corpo do térreo
-        mesh(box(s.x0, 0, -5.6, ox0, 3.2, -4.0), paint, P); mesh(box(ox1, 0, -5.6, s.x1, 3.2, -4.0), paint, P); mesh(box(ox0, 2.45, -5.6, ox1, 3.2, -4.0), paint, P);
-        mesh(box(ox0, 0, -5.62, ox1, 2.45, -5.6), lam(`int${s.key}`, { map: interiorTex(s.key) }), P);
-        mesh(box(ox0, 0, -5.6, ox1, 0.02, -4.0), lam("pisoLoja", { color: "#8a7f72" }), P, false);
-        mesh(box(ox0, 2.45, -5.6, ox1, 2.46, -4.0), dark, P, false);
-        mesh(box(ox0 + 0.1, 0, -4.45, ox1 - 0.1, 1.0, -4.12), lam(`balcao${s.key}`, { color: "#efe6d6" }), P); // balcão
-      } else {
-        // a lan é uma sala comprida de verdade (buildLan): aqui só a fachada, a viga da porta e a laje por cima
-        mesh(box(s.x0, 0, -4.15, LAN_DOOR.x0, 3.2, -4.0), paint, P); mesh(box(LAN_DOOR.x1, 0, -4.15, s.x1, 3.2, -4.0), paint, P);
-        mesh(box(LAN_DOOR.x0, LAN_DOOR.top, -4.15, LAN_DOOR.x1, 3.2, -4.0), paint, P);
-        mesh(box(LAN.x0 - 0.1, LAN.h, LAN.z0 - 0.1, LAN.x1 + 0.1, 3.2, -4.15), paint, P, false);
-        // porta de aço: a parte baixada cresce de cima para baixo (estado.portaLan)
-        this.door = new THREE.Mesh(new THREE.BoxGeometry(LAN_DOOR.x1 - LAN_DOOR.x0, 1, 0.06).translate(0, -0.5, 0), lam("lanDoorRua", { map: steelDoorTex(), color: "#ffffff" }));
-        this.door.position.set((LAN_DOOR.x0 + LAN_DOOR.x1) / 2, LAN_DOOR.top, LAN_DOOR.z - 0.02); this.door.castShadow = true; this.door.receiveShadow = true; P.add(this.door);
-      }
-      mesh(box(ox0, 2.32, -4.25, ox1, 2.45, -4.0), lam("rolo", { color: "#8a9099" }), P); // porta de aço enrolada
-      sheet(P, signTex(s.sign, lan ? "#2a6fd1" : "#1f3566"), w - 0.4, (w - 0.4) * 0.215, [(s.x0 + s.x1) / 2, 2.82, -3.98]);
-      const floors = s.key === "acai" || lan ? 2 : 1;
-      for (let k = 0; k < floors; k++) {
-        mesh(box(s.x0 + 0.05, 3.2 + k * 2.7, -9.5, s.x1 - 0.05, 5.9 + k * 2.7, -4.05), brick, P, !lan);
-        mesh(box((s.x0 + s.x1) / 2 - 0.5, 4.0 + k * 2.7, -4.07, (s.x0 + s.x1) / 2 + 0.5, 5.0 + k * 2.7, -4.03), lam("janelaEsc", { color: "#3b4a5a" }), P);
-      }
-      if (s.key === "padaria" || lan) { const cx = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.5, 0.9, 20), lam("caixadagua", { color: "#2f6fd1" })); cx.position.set(s.x1 - 1.0, 3.2 + floors * 2.7 + 0.45, -6.5); cx.castShadow = true; P.add(cx); }
-    }
-    // poste da barbearia (listras)
-    const pole = canvasTex(64, 256, (g) => { for (let i = 0; i < 16; i++) { g.fillStyle = ["#d8463a", "#f4f1ea", "#2a6fd1", "#f4f1ea"][i % 4]; g.fillRect(0, i * 16, 64, 16); } });
-    const bp = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.6, 16), lam("barberpole", { map: pole })); bp.position.set(99.45, 1.9, -3.92); P.add(bp);
-    // ---- casa do Ivou ----
-    const casa = lam("casaIvou", { color: "#e7d3a8" });
-    mesh(box(HOUSE.x0, 0, -10, HOUSE.x1, 3.0, -4.0), casa, P);
-    mesh(box(HOUSE.x0 + 0.05, 3.0, -9.5, HOUSE.x1 - 0.05, 5.7, -4.05), brick, P);
-    mesh(box(HOUSE.win - 0.68, 0.94, -4.06, HOUSE.win + 0.68, 2.16, -3.96), lam("batente", { color: "#3b2a22" }), P);
-    this.winGlow = glowMat("#ffe3a8", 1.2);
-    const win = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.08), this.winGlow); win.position.set(HOUSE.win, 1.55, -3.955); noink(win); P.add(win);
-    mesh(box(HOUSE.win - 0.03, 1.0, -3.955, HOUSE.win + 0.03, 2.1, -3.94), lam("batente", { color: "#3b2a22" }), P);
-    mesh(box(HOUSE.x0 + 0.4, 0, -4.05, HOUSE.x0 + 1.3, 2.1, -3.97), lam("portaCasa", { color: "#7a4b2a" }), P);
-    // ---- fileira da frente (fachadas em z = 6, viradas para a rua) ----
-    const FRONT: [number, number, number, string][] = [[86, 89.6, 2, "#c25a3c"], [89.6, 93.4, 1, "#f3d36b"], [93.4, 96.8, 3, "#7fc8f8"], [96.8, 100.4, 1, "#5aa36b"],
-      [100.4, 103.6, 2, "#e7d3a8"], [103.6, 106.8, 1, "#8a4a9c"], [106.8, SPY.x0, 1, "#e89aa8"], [SPY.x0, SPY.x1, 2, "spy"], [SPY.x1, 117.6, 1, "#f3d36b"], [117.6, 121, 2, "#7fc8f8"]];
-    FRONT.forEach(([x, x1, fl, col], i) => {
-      const spy = col === "spy";
-      mesh(box(x, 0, 6.0, x1, 3.0, 12), lam(`frente${i}`, { color: spy ? "#b9b2a6" : col }), P);
-      if (!spy) for (let k = 1; k < fl; k++) mesh(box(x + 0.05, k * 2.7 + 0.3, 6.05, x1 - 0.05, k * 2.7 + 3.0, 12), brick, P);
-      if (spy) { mesh(box(x + 0.3, 0, 5.96, x + 1.2, 2.1, 6.0), lam("portaFr", { color: "#6b4a3a" }), P); return; }
-      mesh(box((x + x1) / 2 - 0.5, 0.95, 5.96, (x + x1) / 2 + 0.5, 2.0, 6.0), lam("janelaFr", { color: "#3b4a5a" }), P);
-      mesh(box(x + 0.3, 0, 5.96, x + 1.2, 2.1, 6.0), lam("portaFr", { color: "#6b4a3a" }), P);
-    });
-    // janela do 2º andar (a da foto), com a placa ALUGA-SE virada pra rua
+  // ======================= CHÃO, CÉU E A RUA INTEIRA (do bairro até o centro) =======================
+  private buildChao(P: THREE.Group) {
+    this.skyMat = new THREE.MeshBasicMaterial({ map: this.skies.dia, side: THREE.BackSide, fog: false });
+    const sky = new THREE.Mesh(new THREE.SphereGeometry(420, 48, 24), this.skyMat); sky.position.set(180, -20, 0); noink(sky); P.add(sky);
+  }
+
+  // ======================= PEÇAS DO BAIRRO QUE MUDAM OU QUE AS PARTES 4 E 5 JÁ USAVAM (o resto: bairro.ts) =======================
+  private buildFixos(P: THREE.Group) {
+    // janela do 2º andar do prédio da frente (a da foto), com a placa ALUGA-SE virada pra rua
     const glass = new THREE.Mesh(new THREE.PlaneGeometry(1.2, SPY.y1 - SPY.y0), new THREE.MeshBasicMaterial({ color: "#9fb8d0", transparent: true, opacity: 0.22 })); glass.position.set(SPY.win, (SPY.y0 + SPY.y1) / 2, 5.954); glass.rotation.y = Math.PI; noink(glass); P.add(glass);
     mesh(box(SPY.win - 0.68, SPY.y0 - 0.14, 5.88, SPY.win + 0.68, SPY.y0 - 0.06, 6.0), lam("peitoril", { color: "#d8d6cf" }), P);
     sheet(P, alugaTex(), 0.5, 0.29, [SPY.win - 0.3, SPY.y0 + 0.25, 5.95], Math.PI);
-    // postes de concreto com fio e luminária; panfletos "Baixe a Curva"
-    const concP = lam("poste", { color: "#a8a49a" });
-    for (const p of [POSTE, POSTE2]) {
-      const c = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.13, 7.5, 12), concP); c.position.set(p[0], p[1] + 3.75, p[2]); c.castShadow = true; P.add(c);
-      mesh(box(p[0] - 0.04, 7.0, p[2], p[0] + 0.04, 7.08, p[2] + 1.4), concP, P);
-      mesh(box(p[0] - 0.12, 6.9, p[2] + 1.3, p[0] + 0.12, 7.0, p[2] + 1.55), lam("luminaria", { color: "#3a3f4a" }), P);
-      const fl = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.42), lam("panfleto", { map: canvasTex(300, 420, (g) => flyerDraw(new Pen(g))) }));
-      fl.position.set(p[0], p[1] + 1.55, p[2] + 0.14); fl.receiveShadow = true; P.add(fl);
-    }
-    for (let i = 0; i < 3; i++) { const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 80, 4).rotateZ(Math.PI / 2), lam("fio", { color: "#1b1b1f" })); wire.position.set(100, 7.3 - i * 0.18, POSTE[2] + 0.05 * i); P.add(wire); }
+    // o carro preto (estado.carro)
     this.car = this.put("car/sedan.glb", P, 107.7, 0, -1.25, [1.2, 1.12, 1.8], Math.PI / 2, { colormap: "#26282e" });
-    this.put("roads/dumpster.glb", P, 90.6, 0.12, -3.3, 1.0, 0);
-    this.put("sub/planter.glb", P, 104.85, 0.12, -3.75, 1.6, 0);
   }
 
   // ======================= LAN HOUSE por dentro (sala comprida atrás da fachada, z -4,1 .. -13) =======================
@@ -497,45 +463,37 @@ export class MundoIvou {
     mesh(box((x0 + x1) / 2 - 0.004, ceil - 0.08, 8.196, (x0 + x1) / 2 + 0.004, ceil, 8.204), lam("fioLampada", { color: "#1b1b1f" }), P);
   }
 
-  // ======================= AVENIDA: casinhas dos dois lados, do bairro até o centro =======================
-  private buildAvenida(P: THREE.Group) {
-    const brick = lam("tijolo", { map: rep(this.kit.tex.Bricks105, 3, 2), color: "#d9a07a" });
-    const row = (xa: number, xb: number, back: boolean, seed: number) => {
-      let x = xa, i = seed;
-      while (x < xb - 2.5) {
-        const w = Math.min(xb - x, 3.2 + hh(i) * 2.4), fl = 1 + Math.floor(hh(i + 3) * 2.2), col = houseCols[Math.floor(hh(i + 5) * houseCols.length)];
-        const [z0, z1] = back ? [-10, -4.0] : [6.0, 12];
-        mesh(box(x, 0, z0, x + w, 3.0, z1), lam(`casa${col}`, { color: col }), P);
-        for (let k = 1; k < fl; k++) mesh(box(x + 0.05, k * 2.7 + 0.3, z0 + 0.05, x + w - 0.05, k * 2.7 + 3.0, z1 - 0.05), brick, P);
-        const fz = back ? -3.97 : 5.97;
-        mesh(box(x + w / 2 - 0.5, 0.95, fz - 0.03, x + w / 2 + 0.5, 2.0, fz + 0.03), lam("janelaFr", { color: "#3b4a5a" }), P);
-        mesh(box(x + 0.3, 0, fz - 0.03, x + 1.2, 2.1, fz + 0.03), lam("portaFr", { color: "#6b4a3a" }), P);
-        x += w + 0.1; i += 7;
-      }
-    };
-    row(62, 92.2, true, 1); row(114.5, 236, true, 3); row(62, 85.9, false, 5); row(121.2, 236, false, 9);
-    // postes ao longo da avenida
-    const concP = lam("poste", { color: "#a8a49a" });
-    for (let x = 125; x < 240; x += 16) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.13, 7.5, 12), concP); c.position.set(x, 3.87, -2.55); c.castShadow = true; P.add(c); }
-  }
-
   // ======================= CENTRO: torres de vidro; a do vereador tem o escritório no 10º andar =======================
   private buildCentro(P: THREE.Group) {
     const T = TOWER, O = OFFICE;
-    const glassM = (i: number, w: number, h: number) => lam(`vidro${i}_${Math.round(w)}_${Math.round(h)}`, { map: rep(glassTex(i), Math.max(1, Math.round(w / 3)), Math.max(1, Math.round(h / 6))) });
-    const tower = (x0: number, x1: number, z0: number, z1: number, h: number, i: number) => mesh(box(x0, 0, z0, x1, h, z1), glassM(i, Math.max(x1 - x0, z1 - z0), h), P);
+    const defs = materiais(this.kit);
+    const o = new Obra((k) => k.startsWith("torre|") ? { mat: () => lam(`mi_${k}`, { map: torreTex(Number(k.split("|")[1])) }), tile: [6, 12] } : defs(k));
+    const tower = (x0: number, x1: number, z0: number, z1: number, h: number, i: number) => {
+      const m = `torre|${i % 4}`;
+      o.box(m, x0, 3.6, z0, x1, h, z1);
+      o.box("cor|#3a3f4a", x0 - 0.15, 0, z0 - 0.15, x1 + 0.15, 3.6, z1 + 0.15); // térreo escuro (portaria)
+      o.box("glow|#cfe6ff|0.9", x0 - 0.16, 0.3, z0 - 0.16, x1 + 0.16, 3.2, z0 - 0.155); o.box("glow|#cfe6ff|0.9", x0 - 0.16, 0.3, z1 + 0.155, x1 + 0.16, 3.2, z1 + 0.16);
+      o.box("cor|#8a8e94", x0 - 0.1, h, z0 - 0.1, x1 + 0.1, h + 1.1, z0 + 0.05); o.box("cor|#8a8e94", x0 - 0.1, h, z1 - 0.05, x1 + 0.1, h + 1.1, z1 + 0.1);
+      o.box("cor|#8a8e94", x0 - 0.1, h, z0, x0 + 0.05, h + 1.1, z1); o.box("cor|#8a8e94", x1 - 0.05, h, z0, x1 + 0.1, h + 1.1, z1);
+      o.box("cor|#c9ced6", (x0 + x1) / 2 - 1.5, h, (z0 + z1) / 2 - 1.2, (x0 + x1) / 2 + 1.5, h + 2.4, (z0 + z1) / 2 + 1.2); // casa de máquinas
+      o.rod("cor|#c9ced6", [(x0 + x1) / 2, h + 2.4, (z0 + z1) / 2], [(x0 + x1) / 2, h + 7, (z0 + z1) / 2], 0.06); o.box("glow|#ff3b3b|2.5", (x0 + x1) / 2 - 0.1, h + 7, (z0 + z1) / 2 - 0.1, (x0 + x1) / 2 + 0.1, h + 7.2, (z0 + z1) / 2 + 0.1);
+    };
     // a torre do vereador: inteira menos o andar do escritório, que tem o janelão virado para o bairro (x = 247)
-    const m = glassM(1, T.z1 - T.z0, OY);
-    mesh(box(T.x0, 0, T.z0, T.x1, OY, T.z1), m, P);
-    mesh(box(T.x0, OY + O.h, T.z0, T.x1, T.top, T.z1), glassM(2, T.z1 - T.z0, T.top - OY - O.h), P);
-    mesh(box(T.x0, OY, T.z0, T.x1, OY + O.h, O.z0 - 0.1), m, P); mesh(box(T.x0, OY, O.z1 + 0.1, T.x1, OY + O.h, T.z1), m, P);
-    mesh(box(O.x1 + 0.1, OY, O.z0 - 0.1, T.x1, OY + O.h, O.z1 + 0.1), m, P);
-    mesh(box(T.x0 - 0.2, OY - 0.15, O.z0 - 0.1, O.x0, OY, O.z1 + 0.1), lam("laje", { color: "#9aa1ab" }), P); // beiral do janelão
-    // entrada com toldo e as outras torres
-    mesh(box(T.x0 - 1.2, 2.6, -2, T.x0, 2.75, 2), lam("toldo", { color: "#1f3566" }), P);
-    mesh(box(T.x0 - 0.02, 0, -1.2, T.x0, 2.5, 1.2), lam("portaVidro", { color: "#7fa8c8" }), P);
-    ([[262, 274, -16, -6, 56], [262, 272, 8, 20, 38], [236, 244, 10, 22, 28], [236, 244, -24, -10, 34], [278, 292, -6, 8, 64], [250, 262, 14, 26, 24], [248, 260, -28, -14, 46], [284, 296, 12, 26, 30]] as const)
+    o.box("torre|1", T.x0, 3.6, T.z0, T.x1, OY, T.z1); o.box("cor|#3a3f4a", T.x0, 0, T.z0, T.x1, 3.6, T.z1);
+    o.box("torre|2", T.x0, OY + O.h, T.z0, T.x1, T.top, T.z1);
+    o.box("torre|1", T.x0, OY, T.z0, T.x1, OY + O.h, O.z0 - 0.1); o.box("torre|1", T.x0, OY, O.z1 + 0.1, T.x1, OY + O.h, T.z1);
+    o.box("torre|1", O.x1 + 0.1, OY, O.z0 - 0.1, T.x1, OY + O.h, O.z1 + 0.1);
+    o.box("cor|#9aa1ab", T.x0 - 0.2, OY - 0.15, O.z0 - 0.1, O.x0, OY, O.z1 + 0.1); // beiral do janelão
+    o.box("cor|#8a8e94", T.x0 - 0.1, T.top, T.z0 - 0.1, T.x1 + 0.1, T.top + 1.1, T.z0 + 0.05); o.box("cor|#8a8e94", T.x0 - 0.1, T.top, T.z1 - 0.05, T.x1 + 0.1, T.top + 1.1, T.z1 + 0.1);
+    o.box("cor|#c9ced6", 251, T.top, -2, 255, T.top + 2.6, 2);
+    o.box("cor|#1f3566", T.x0 - 1.2, 2.6, -2, T.x0, 2.75, 2); // toldo da entrada
+    o.box("glow|#cfe6ff|0.9", T.x0 - 0.02, 0.12, -1.2, T.x0, 2.5, 1.2);
+    o.plane("placa|EDIFÍCIO CENTRAL|#1f3566", T.x0 - 0.03, 3.1, 0, 3.4, 0.45, -Math.PI / 2);
+    ([[262, 274, -16, -6, 56], [262, 272, 8, 20, 38], [236, 244, 10, 22, 28], [236, 244, -24, -10, 34], [278, 292, -6, 8, 64], [250, 262, 14, 26, 24], [248, 260, -28, -14, 46], [284, 296, 12, 26, 30], [300, 314, -20, -6, 50], [228, 236, -40, -28, 22]] as const)
       .forEach(([a, b, c, d, h], i) => tower(a, b, c, d, h, i + 3));
+    // calçadas largas do centro
+    o.box("calc|pedras", 236, 0, 6, 320, 0.13, 9.5); o.box("calc|pedras", 236, 0, -7.5, 320, 0.13, -4);
+    o.entrega(P);
   }
 
   // ======================= ESCRITÓRIO DO VEREADOR (10º andar, piso y = 30) =======================
@@ -612,7 +570,14 @@ export class MundoIvou {
     // ---- peças que mudam ----
     const porta = est.portaLan ?? 1;
     this.door.scale.y = Math.max(0.001, (1 - porta) * LAN_DOOR.top); this.door.visible = porta < 0.999;
-    this.winGlow.color.setScalar(0.25 + 0.65 * (est.janelaIvou ?? 1));
+    const noite = hor === "noite";
+    for (const m of NOITE) m.color.setRGB(noite ? 1.7 : 0.92, noite ? 1.35 : 0.92, noite ? 0.95 : 0.92);
+    for (const m of LAMPADAS) m.color.setRGB(noite ? 2.6 : 1.0, noite ? 2.3 : 0.98, noite ? 1.7 : 0.92);
+    const jv = est.janelaIvou ?? (noite ? 1 : 0);
+    const ql = this.bairro.quartoLuz.material as THREE.MeshBasicMaterial; ql.opacity = 0.6 * jv; this.bairro.quartoLuz.visible = jv > 0.01 && reg !== "casa";
+    const al = Math.max(0, Math.min(1, est.alcapao ?? 0));
+    this.bairro.tapete.position.x = 111.9 + Math.min(1, al * 2) * 0.95;
+    this.bairro.alcapao.rotation.x = Math.max(0, al * 2 - 1) * 1.95;
     if (this.car) { this.car.visible = !!est.carro; if (est.carro) this.car.position.set(...est.carro); }
     const user = est.login ?? "IVOU";
     if (user !== this.loginU) { this.login.map?.dispose(); this.login.map = loginTex(6, user); this.login.needsUpdate = true; this.loginU = user; }

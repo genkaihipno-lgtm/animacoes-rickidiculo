@@ -2,6 +2,10 @@
 // O BAIRRO fica em x 60..140: a rua corre ao longo de x (asfalto de z -2,2 a 4,2).
 //   - fileira de trás (fachadas em z = -4): padaria, açaí, barbearia, costura, LAN HOUSE e a casa do Ivou;
 //   - fileira da frente (fachadas em z = 6): o prédio com a SALA vazia no 2º andar (de onde tiraram a foto da janela).
+// Atrás e na frente há mais ruas (a Rua de Trás em z -24,8 e a Rua de Cima em z 22,8), cortadas por duas travessas
+// (x 83,2 e x 127,2); depois delas, o morro com casinhas dos dois lados. Na esquina leste: a praça e o campinho.
+// A CASA DO IVOU tem quarto, corredor e sala/cozinha por dentro, e o ESCONDERIJO no porão (alçapão debaixo do tapete do quarto).
+// Ao lado, a casa da DONA CIDA (a fofoqueira do bairro), com a cadeira dela na calçada.
 // A LAN HOUSE é de verdade: a porta de aço dá na rua e a sala comprida vai até z = -13, atrás da fachada.
 // A avenida segue pelo mesmo asfalto até o CENTRO (x 230..300). O ESCRITÓRIO do vereador fica no 10º andar
 // (piso em y = 30) da torre em x 247..259; o janelão dele olha para o bairro, lá longe.
@@ -18,7 +22,30 @@ export const SHOPS = [
   { key: "costura", x0: 102.2, x1: 105.0, col: "#e89aa8", sign: "COSTURA" },
   { key: "lan", x0: 105.2, x1: 109.0, col: "#5aa36b", sign: "LAN HOUSE" },
 ] as const;
-export const HOUSE = { x0: 109.3, x1: 114.2, win: 111.8 };   // casa do Ivou (janela do quarto no térreo)
+export const HOUSE = { x0: 109.3, x1: 114.2, win: 111.8, z0: -11.0, h: 2.9 };   // casa do Ivou (janela do quarto no térreo)
+/** a janela do quarto (vão de verdade, a câmera passa por ela) e a porta da rua */
+export const WIN_Q = { x0: 111.12, x1: 112.48, y0: 0.94, y1: 2.16 };
+export const PORTA_CASA = { x0: 109.6, x1: 110.5, h: 2.1 };
+/** cômodos por dentro: o quarto (frente, à direita), o corredor (frente, à esquerda) e a sala/cozinha (fundo) */
+export const QUARTO = { x0: 110.85, x1: 114.05, z0: -7.3, z1: -4.15, h: 2.9 };
+export const CORREDOR = { x0: 109.45, x1: 110.75, z0: -7.3, z1: -4.15 };
+export const SALA_CASA = { x0: 109.45, x1: 114.05, z0: -10.85, z1: -7.4 };
+/** alçapão no chão do quarto (debaixo do tapete) e o esconderijo no porão */
+export const ALCAPAO = { x0: 111.55, x1: 112.25, z0: -5.95, z1: -5.25 };
+export const ESCONDERIJO = { x0: 109.45, x1: 114.05, z0: -10.85, z1: -4.3, y0: -2.6, y1: -0.12 };
+/** casa da Dona Cida: recuo com muro e grade, alpendre, a cadeira dela na calçada */
+export const CIDA = { x0: 114.4, x1: 119.2, fachada: -5.6, portao: [115.0, 116.0] as [number, number], win: 117.8 };
+export const CADEIRA_CIDA: V3 = [116.75, 0.12, -3.35];
+/** as outras ruas do bairro (asfalto) */
+export const TRAVESSAS = [{ x0: 80.2, x1: 86.2, nome: "TRAVESSA DO MORRO" }, { x0: 124.2, x1: 130.2, nome: "RUA SÃO JORGE" }];
+export const RUA_TRAS = { z0: -27.8, z1: -21.8, nome: "RUA DE TRÁS" };
+export const RUA_CIMA = { z0: 19.8, z1: 25.8, nome: "RUA DE CIMA" };
+export const RUA_NOME = "RUA DA ESPERANÇA";
+/** quadras: [x0, x1] entre as travessas (as casas preenchem cada uma) */
+export const QUADRAS: [number, number][] = [[40, 78.4], [88, 122.4], [132, 150]];
+export const PRACA = { x0: 132, x1: 150, z0: 6, z1: 18 };
+export const CAMPINHO = { x0: 132, x1: 150, z0: -20, z1: -4 };
+export const PONTO_ONIBUS: V3 = [141, 0.12, 5.0];
 export const POSTE: V3 = [110.6, 0.12, -2.55];
 export const POSTE2: V3 = [100.9, 0.12, -2.55];
 /** prédio da frente: a sala vazia do 2º andar (piso em y = 3,3), janela virada para a rua */
@@ -73,6 +100,31 @@ export const LUGARES = {
   "rua.acai": lg([97.6, 0.12, -3.05], [97.6, 1.5, 4], "balcão do açaí"),
   "rua.barbearia": lg([100.2, 0.12, -3.05], [100.2, 1.5, 4], "porta da barbearia"),
   "rua.costura": lg([103.4, 0.12, -3.05], [103.4, 1.5, 4], "balcão da costura"),
+  "rua.bar": lg([90.6, 0.12, -3.0], [90.6, 1.5, 4], "calçada, na porta do Bar do Zé"),
+  "rua.esquina": lg([123.2, 0.12, -3.3], [110, 1.5, -3.3], "esquina da Rua São Jorge"),
+  "rua.ruaDeTras": lg([107.0, 0.12, -20.9], [107.0, 1.5, -30], "calçada da Rua de Trás"),
+  "rua.pontoOnibus": lg([141.0, 0.12, 5.0], [141.0, 1.5, -4], "no ponto de ônibus"),
+  "praca.banco": lg([140.5, 0.1, 12.0], [140.5, 1.5, 6], "praça, no banco"),
+  "campinho.meio": lg([141.0, 0.05, -12.0], [146, 1.5, -12.0], "no campinho de terra"),
+  // casa do Ivou
+  "casa.porta": lg([110.05, 0.12, -3.4], [110.05, 1.5, 4], "calçada, na porta da casa do Ivou"),
+  "casa.quarto": lg([112.6, 0.003, -5.0], [112.6, 1.5, -7.3], "quarto do Ivou, no meio"),
+  "casa.mesa": lg([111.9, 0.003, -6.35], [111.9, 1.1, -7.3], "quarto do Ivou, no computador"),
+  "casa.janela": lg([111.8, 0.003, -4.6], [111.8, 1.5, 4], "quarto do Ivou, na janela olhando a rua"),
+  "casa.alcapao": lg([112.75, 0.003, -5.6], [111.9, 0.2, -5.6], "quarto do Ivou, ao lado do alçapão"),
+  "casa.corredor": lg([110.1, 0.003, -5.5], [110.1, 1.5, -4], "corredor da casa do Ivou"),
+  "casa.sala": lg([111.8, 0.003, -8.6], [111.8, 1.5, -10.8], "sala da casa do Ivou"),
+  "casa.cozinha": lg([113.0, 0.003, -10.0], [113.0, 1.5, -10.85], "cozinha da casa do Ivou, no fogão"),
+  // esconderijo (porão)
+  "esconderijo.telas": lg([111.8, -2.6, -9.75], [111.8, -1.3, -10.85], "esconderijo, na parede de telas"),
+  "esconderijo.mapa": lg([110.35, -2.6, -7.6], [109.45, -1.3, -7.6], "esconderijo, no mapa do bairro"),
+  "esconderijo.servidor": lg([113.2, -2.6, -9.0], [114.05, -1.5, -9.0], "esconderijo, no servidor"),
+  "esconderijo.escada": lg([111.9, -2.6, -7.0], [111.9, -1.5, -10.8], "esconderijo, no pé da escada"),
+  "esconderijo.quadro": lg([110.5, -2.6, -5.3], [110.5, -1.4, -4.3], "esconderijo, no quadro branco"),
+  // casa da Dona Cida
+  "cida.cadeira": lg(CADEIRA_CIDA, [116.75, 1.2, 4], "na cadeira da Dona Cida, na calçada"),
+  "cida.portao": lg([115.5, 0.14, -4.6], [115.5, 1.5, 4], "no portão da Dona Cida"),
+  "cida.janela": lg([117.8, 0.14, -5.05], [117.8, 1.5, 4], "na janela da Dona Cida (do lado de fora, no quintal)"),
   // lan house
   "lan.porta": lg([107.1, 0, -4.9], [107.1, 1.5, -12], "lan, logo depois da porta"),
   "lan.bancada": lg([106.3, 0, -11.15], [106.3, 1.5, -4], "lan, atrás da bancada de robótica"),
@@ -118,6 +170,21 @@ export const CAMERAS = {
   "rua.portaLan": cm([107.1, 1.5, 0.8], [107.1, 1.25, -4.0], 45, "a porta da lan house"),
   "rua.daSala": cm([111.75, FL + 1.55, 6.5], [111.8, 1.55, -4.0], 34, "da janela da sala, a janela do Ivou (o ponto de vista do espião)"),
   "rua.lojas": cm([101.5, 1.6, 3.2], [97.5, 1.4, -3.8], 48, "as lojas do bairro"),
+  "bairro.aereoAlto": cm([92, 62, 52], [108, 0, -12], 50, "o bairro inteiro, bem do alto, com o morro atrás"),
+  "bairro.esquina": cm([128.4, 1.7, 8.5], [113, 2.2, -3.5], 55, "da esquina leste: a casa da Dona Cida, a do Ivou e a lan"),
+  "bairro.ruaDeTras": cm([100, 1.7, -24.5], [116, 2.0, -21], 55, "a Rua de Trás"),
+  "bairro.morro": cm([107, 14, -24.8], [110, 19, -90], 55, "o morro atrás do bairro"),
+  "bairro.praca": cm([137.6, 1.8, 3.6], [142, 1.0, 14], 62, "a praça e o ponto de ônibus"),
+  "casa.fachada": cm([113.4, 1.6, 3.6], [113.2, 2.7, -4.5], 64, "a casa do Ivou e a da Dona Cida, da calçada da frente"),
+  "casa.quarto": cm([113.75, 1.65, -4.45], [111.3, 0.85, -6.9], 70, "o quarto do Ivou inteiro"),
+  "casa.mesa": cm([112.9, 1.45, -5.3], [111.8, 0.95, -7.2], 52, "a mesa do computador do Ivou"),
+  "casa.daJanela": cm([111.8, 1.5, -6.7], [111.8, 1.3, 2], 56, "de dentro do quarto, a janela e a rua"),
+  "casa.sala": cm([113.75, 1.6, -7.7], [110.6, 0.9, -10.5], 66, "a sala e a cozinha da casa do Ivou"),
+  "esconderijo.geral": cm([113.75, -0.75, -4.7], [111.3, -1.9, -10.2], 70, "o esconderijo inteiro, do pé da escada"),
+  "esconderijo.telas": cm([111.8, -1.15, -8.0], [111.8, -1.35, -10.85], 56, "a parede de telas do esconderijo"),
+  "esconderijo.mapa": cm([112.7, -1.15, -7.4], [109.45, -1.35, -7.7], 56, "o mapa do bairro no esconderijo"),
+  "cida.fachada": cm([116.6, 1.6, 3.4], [116.8, 2.0, -5.2], 60, "a casa da Dona Cida"),
+  "cida.daCadeira": cm([116.6, 1.15, -2.45], [111.8, 1.5, -4.2], 45, "da cadeira da Dona Cida, a janela do Ivou (a fofoca)"),
   "lan.geral": cm([108.0, 1.8, -4.7], [106.4, 0.9, -10.6], 62, "a lan inteira, vista da porta"),
   "lan.bancada": cm([106.3, 1.45, -8.9], [106.3, 1.1, -11.0], 45, "a bancada de robótica"),
   "lan.servidor": cm([107.4, 1.45, -10.5], [108.3, 1.05, -12.8], 45, "o servidor e o cofre"),
@@ -137,6 +204,12 @@ export const PASSAGENS = {
   portaLanDentro: [107.7, 1.3, -4.8] as V3,
   janelaSalaFora: [111.75, FL + 1.55, 5.2] as V3,
   janelaSalaDentro: [111.75, FL + 1.55, 6.8] as V3,
+  portaCasaFora: [110.05, 1.4, -3.0] as V3,
+  portaCasaDentro: [110.1, 1.4, -4.9] as V3,
+  janelaQuartoFora: [111.8, 1.55, -3.0] as V3,
+  janelaQuartoDentro: [111.8, 1.55, -4.9] as V3,
+  alcapaoCima: [111.9, 1.1, -5.6] as V3,
+  alcapaoBaixo: [111.9, -1.2, -5.6] as V3,
   janelaoFora: [244.0, OY + 1.6, -0.6] as V3,
   janelaoDentro: [248.0, OY + 1.6, -0.6] as V3,
 };
@@ -172,9 +245,13 @@ export const caminho = (pts: Ponto[], t: number) => {
 };
 
 /** em que pedaço do mundo um ponto está (para escolher a luz) */
-export type Regiao = "rua" | "lan" | "sala" | "escritorio" | "palco";
+export type Regiao = "rua" | "lan" | "sala" | "escritorio" | "palco" | "casa" | "esconderijo";
 export const regiao = (p: V3): Regiao => {
   if (p[0] > PALCO_X - 50) return "palco";
+  if (p[0] > HOUSE.x0 + 0.15 && p[0] < HOUSE.x1 - 0.15 && p[2] > HOUSE.z0 + 0.15 && p[2] < -4.12) {
+    if (p[1] < -0.05) return "esconderijo";
+    if (p[1] < HOUSE.h) return "casa";
+  }
   if (p[0] > LAN.x0 && p[0] < LAN.x1 && p[2] > LAN.z0 && p[2] < LAN.z1 + 0.05 && p[1] < LAN.h) return "lan";
   if (p[0] > SALA.x0 && p[0] < SALA.x1 && p[2] > SALA.z0 - 0.1 && p[2] < SALA.z1 && p[1] > FL && p[1] < SALA.ceil) return "sala";
   if (p[0] > OFFICE.x0 && p[0] < OFFICE.x1 && p[2] > OFFICE.z0 && p[2] < OFFICE.z1 && p[1] > OY && p[1] < OY + OFFICE.h) return "escritorio";
