@@ -7,7 +7,8 @@ import { paperHuman, paperHead, PaperLook, PaperPose } from "../videos/microonda
 import { IVOU } from "../videos/ivou5/cast";
 import { EXPRESSOES, NOMES_EXPRESSOES, rosto, linhaRosto, NomeExpressao } from "./rosto";
 import { PELES, CABELOS, BRASIL } from "./aparencia";
-import { POSES, pose, linhaAcoes, somaPose, vida, andar, NomeAcao, FPS, Pose } from "./movimento";
+import { POSES, pose, linhaAcoes, somaPose, vida, andar, NomeAcao, FPS, Pose, cabeloAuto } from "./movimento";
+import { OBJETOS, Objeto } from "./objetos";
 import { trilhaVisemas, rostoFalando, Palavra, gestosDaFala, gestoNoQuadro } from "./fala";
 import { Material } from "./papel";
 
@@ -97,7 +98,59 @@ export const FolhaMateriais: React.FC = () => useCanvas(MAT_W, MAT_H, (g) => {
   });
 });
 
-// ---- 4. demonstração animada das ações ------------------------------------------------------------------------------------
+// ---- 4. objetos na mão, capuz, sentado e cabelo -----------------------------------------------------------------------------
+/** banco simples onde o boneco senta (coordenadas do boneco: chão em 975, assento ~770 para adulto) */
+export const banco = (g: CanvasRenderingContext2D, x: number, chao: number, k: number, larg = 300, cor = "#8a5a2b") => {
+  const topo = chao - 200 * k;
+  g.fillStyle = "rgba(40,30,20,0.25)"; g.fillRect(x - larg * k / 2 + 6 * k, topo + 10 * k, larg * k, 22 * k);
+  g.fillStyle = cor; g.fillRect(x - larg * k / 2, topo, larg * k, 26 * k);
+  g.fillStyle = "#5c3a1a"; [-1, 1].forEach((s) => g.fillRect(x + s * (larg / 2 - 24) * k - 10 * k, topo + 26 * k, 20 * k, 174 * k));
+};
+const POSE_OBJ: Partial<Record<Objeto, Pose & PaperPose>> = {
+  celular: { ...pose("celular"), luzTela: 1, face: "curioso", headPitch: -8 },
+  xicara: { ...pose("parado", { armR: [14, -84], handR: "hold" }), face: "alivio" },
+  copo: { ...pose("parado", { armR: [14, -80], handR: "hold" }), face: "feliz" },
+  garrafa: { ...pose("parado", { armR: [10, -40], handR: "hold" }), face: "serio" },
+  livro: { ...pose("parado", { armR: [16, -96], handR: "hold" }), face: "pensando", headPitch: -6 },
+  sacola: { ...pose("parado", { armR: [6, -4], handR: "hold" }), face: "sono" },
+  chaves: { ...pose("parado", { armR: [30, -60], handR: "hold" }), face: "sorrateiro" },
+  caneta: { ...pose("parado", { armR: [24, -70], handR: "hold" }), face: "pensando" },
+  microfone: { ...pose("parado", { armR: [14, -110], handR: "hold" }), face: "empolgado" },
+  folha: { ...pose("parado", { armR: [26, -80], handR: "hold" }), face: "surpresa" },
+  pao: { ...pose("parado", { armR: [14, -96], handR: "hold" }), face: "feliz" },
+  moeda: { ...pose("parado", { armR: [40, -70], handR: "hold" }), face: "convencido" },
+  guardaChuva: { ...pose("parado", { armR: [42, 118], handR: "hold" }), face: "serio" },
+  controle: { ...pose("parado", { armR: [18, -84], handR: "hold" }), face: "determinado" },
+  lupa: { ...pose("parado", { armR: [30, -100], handR: "hold" }), face: "curioso" },
+  vassoura: { ...pose("parado", { armR: [10, -30], handR: "hold" }), face: "entediado" },
+};
+const EXTRA: [string, PaperLook, Pose & PaperPose, boolean][] = [
+  ["capuz de frente", { ...ELENCO[7][1], capuz: true }, { ...pose("bracosCruzados"), face: "emburrado" }, false],
+  ["capuz 3/4 + xícara", { ...ELENCO[7][1], capuz: true }, { ...POSE_OBJ.xicara!, propR: "xicara", turn: 0.45, face: "sono" }, false],
+  ["capuz de lado", { ...ELENCO[7][1], capuz: true }, { ...pose("parado"), turn: 1, face: "serio" }, false],
+  ["sentado de frente", ELENCO[9][1], { ...pose("sentado"), face: "alivio" }, true],
+  ["sentado 3/4 + celular", ELENCO[13][1], { ...pose("sentado"), ...pose("celular"), sentado: 1, propR: "celular", luzTela: 1, turn: 0.45, face: "rindo", headPitch: -8 }, true],
+  ["sentado de lado", ELENCO[1][1], { ...pose("sentado"), turn: 1, face: "feliz" }, true],
+  ["rabo: balanço -1", { ...ELENCO[13][1], hairStyle: "rabo" }, { ...pose("parado"), turn: 0.3, hairSwing: -1, face: "feliz" }, false],
+  ["rabo: parado", { ...ELENCO[13][1], hairStyle: "rabo" }, { ...pose("parado"), turn: 0.3, hairSwing: 0, face: "feliz" }, false],
+];
+export const OBJ_COLS = 8, OBJ_CW = 300, OBJ_CH = 600, OBJ_K = 0.5;
+export const OBJ_W = OBJ_COLS * OBJ_CW, OBJ_H = 150 + 3 * OBJ_CH;
+export const FolhaObjetos: React.FC = () => useCanvas(OBJ_W, OBJ_H, (g) => {
+  fundo(g, OBJ_W, OBJ_H);
+  titulo(g, "Objetos na mão (propL/propR), capuz, sentado (sentado 0..1) e cabelo balançando (hairSwing)", OBJ_W / 2, 90, 46);
+  const cel = (i: number, nome: string, look: PaperLook, ps: PaperPose, comBanco: boolean) => {
+    const cx = (i % OBJ_COLS) * OBJ_CW + OBJ_CW / 2, chao = 150 + Math.floor(i / OBJ_COLS) * OBJ_CH + 520;
+    if (comBanco) banco(g, cx + ((ps.turn ?? 0) > 0.7 ? -20 : 0), chao, OBJ_K);
+    sombraChao(g, cx, chao, 70);
+    g.save(); g.translate(cx - 300 * OBJ_K, chao - 975 * OBJ_K); g.scale(OBJ_K, OBJ_K); paperHuman(new Pen(g), look, { ...ps, fase: 0.4 }); g.restore();
+    titulo(g, nome, cx, chao + 50, 26);
+  };
+  OBJETOS.forEach((o, i) => cel(i, o, ELENCO[i % ELENCO.length][1], { ...(POSE_OBJ[o] ?? pose("parado")), propR: o, turn: 0.2 } as PaperPose, false));
+  EXTRA.forEach(([n, look, ps, b], i) => cel(16 + i, n, look, ps, b));
+});
+
+// ---- 5. demonstração animada das ações ------------------------------------------------------------------------------------
 export const DEMO_W = 1080, DEMO_H = 1920, DEMO_FRAMES = 15 * FPS;
 const FRASE: Palavra[] = [
   ["Isso", 0.3, 0.6], ["aqui", 0.62, 0.95], ["é", 1.0, 1.12], ["a", 1.14, 1.2], ["biblioteca", 1.22, 1.9], ["NOVA", 2.0, 2.5], ["dos", 2.9, 3.05], ["bonecos.", 3.08, 3.7],
@@ -105,19 +158,26 @@ const FRASE: Palavra[] = [
   ["São", 10.2, 10.45], ["mais", 10.5, 10.75], ["de", 10.78, 10.9], ["sessenta", 10.95, 11.6], ["caras", 11.65, 12.1], ["diferentes.", 12.15, 13.0],
 ].map(([text, start, end]) => ({ text: text as string, start: start as number, end: end as number }));
 const TRILHA = trilhaVisemas(FRASE), GESTOS = gestosDaFala(FRASE);
-type Celula = { nome: string; look: PaperLook; acoes: [number, NomeAcao][]; rostos: [number, NomeExpressao][]; seed: number };
+type Celula = { nome: string; look: PaperLook; acoes: [number, NomeAcao][]; rostos: [number, NomeExpressao][]; seed: number; extra?: Partial<PaperPose>; banco?: boolean; cabelo?: boolean };
 const CELULAS: Celula[] = [
   { nome: "acenar / apontar", look: ELENCO[1][1], acoes: [[10, "acenar"], [90, "apontar"], [200, "acenar"], [300, "darDeOmbros"]], rostos: [[0, "feliz"], [90, "convencido"], [200, "sorrisao"], [300, "confuso"]], seed: 2 },
   { nome: "susto", look: ELENCO[2][1], acoes: [[40, "susto"], [160, "suspiro"], [280, "nao"]], rostos: [[0, "desconfiado"], [40, "surpresaAssustada"], [90, "medo"], [160, "alivio"], [280, "irritado"]], seed: 3 },
   { nome: "comemorar / pular", look: ELENCO[3][1], acoes: [[20, "comemorar"], [120, "pular"], [220, "comemorar"], [330, "pular"]], rostos: [[0, "empolgado"], [120, "surpresaFeliz"], [220, "rindo"], [330, "empolgado"]], seed: 4 },
   { nome: "coçar a cabeça", look: ELENCO[7][1], acoes: [[20, "cocarCabeca"], [130, "cruzarBracos"], [260, "sim"], [330, "cocarCabeca"]], rostos: [[0, "confuso"], [70, "pensando"], [130, "emburrado"], [260, "ideia"], [330, "confuso"]], seed: 5 },
   { nome: "risada", look: ELENCO[5][1], acoes: [[30, "risada"], [150, "risada"], [270, "darDeOmbros"], [360, "risada"]], rostos: [[0, "feliz"], [30, "rindo"], [100, "sorrisao"], [150, "rindo"], [270, "sarcastico"], [360, "rindo"]], seed: 6 },
-  { nome: "celular / digitar", look: ELENCO[13][1], acoes: [[0, "usarCelular"], [150, "sim"], [190, "digitar"], [330, "usarCelular"]], rostos: [[0, "entediado"], [120, "surpresa"], [150, "feliz"], [190, "determinado"], [330, "sono"]], seed: 7 },
+  { nome: "celular / digitar", look: ELENCO[13][1], acoes: [[0, "usarCelular"], [150, "sim"], [190, "digitar"], [330, "usarCelular"]], rostos: [[0, "entediado"], [120, "surpresa"], [150, "feliz"], [190, "determinado"], [330, "sono"]], seed: 7, extra: { propR: "celular", luzTela: 1 } },
+  { nome: "sentar de lado", look: ELENCO[9][1], acoes: [[30, "sentar"], [200, "levantar"], [300, "sentar"]], rostos: [[0, "sono"], [60, "alivio"], [200, "determinado"], [330, "feliz"]], seed: 8, extra: { turn: 1 }, banco: true },
+  { nome: "capuz e xícara", look: { ...ELENCO[7][1], capuz: true }, acoes: [[60, "suspiro"], [200, "sim"], [320, "suspiro"]], rostos: [[0, "sono"], [60, "sono"], [200, "feliz"], [320, "sono"]], seed: 10, extra: { propL: "xicara", armL: [14, -84], handL: "hold" } },
+  { nome: "rabo balançando", look: { ...ELENCO[13][1], hairStyle: "rabo", skin: PELES[6].base }, acoes: [[20, "pular"], [100, "nao"], [190, "comemorar"], [300, "pular"]], rostos: [[0, "feliz"], [100, "emburrado"], [190, "rindo"]], seed: 12, extra: { turn: 0.35 }, cabelo: true },
 ];
-const vivo = (c: Celula, f: number): PaperPose => {
+const corpoDe = (c: Celula, f: number): Pose => {
   const corpo = linhaAcoes([{ f: 0, pose: "parado" }, ...c.acoes.map(([q, a]) => ({ f: q, acao: a, blend: 6 }))], f);
+  return { ...somaPose(corpo, vida(f, { seed: c.seed, calma: 0.8 })), ...(c.extra as Pose) };
+};
+const vivo = (c: Celula, f: number): PaperPose => {
   const r = linhaRosto(c.rostos.map(([q, n]) => ({ f: q, rosto: n, dur: 9, piscar: true })), f);
-  return { ...somaPose(corpo, vida(f, { seed: c.seed, calma: 0.8 })), face: r, fase: f / FPS } as PaperPose;
+  const hairSwing = c.cabelo ? cabeloAuto((q) => corpoDe(c, q), f) : undefined;
+  return { ...corpoDe(c, f), face: r, fase: f / FPS, hairSwing } as PaperPose;
 };
 export const DemoAcoes: React.FC = () => {
   const f = useCurrentFrame();
@@ -142,12 +202,13 @@ export const DemoAcoes: React.FC = () => {
     paperHuman(new Pen(g), ELENCO[4][1], { ...andar(dist, "normal", 1), face: linhaRosto([{ f: 0, rosto: "determinado", k: 0.7 }], f), blink: vida(f, { seed: 11 }).blink, fase: f / FPS } as PaperPose);
     g.restore();
     titulo(g, "fala + gestos  |  andar travado na distância", DEMO_W / 2, 1100, 30, "#5a4a3a");
-    // grade de 6 ações
+    // grade de 9 ações
     CELULAS.forEach((c, i) => {
-      const cx = (i % 3) * 360 + 180, by = 1180 + Math.floor(i / 3) * 360 + 300, k = 0.33;
-      sombraChao(g, cx, by, 60);
+      const cx = (i % 3) * 360 + 180, by = 1150 + Math.floor(i / 3) * 250 + 225, k = 0.22;
+      if (c.banco) banco(g, cx + 12, by, k);
+      sombraChao(g, cx, by, 46);
       g.save(); g.translate(cx - 300 * k, by - 975 * k); g.scale(k, k); paperHuman(new Pen(g), c.look, vivo(c, f)); g.restore();
-      titulo(g, c.nome, cx, by + 40, 24, "#5a4a3a");
+      titulo(g, c.nome, cx, by + 24, 20, "#5a4a3a");
     });
     g.globalAlpha = 0.35; titulo(g, "@Rickidiculo", DEMO_W - 140, 210, 26); g.globalAlpha = 1;
   }, [f]);

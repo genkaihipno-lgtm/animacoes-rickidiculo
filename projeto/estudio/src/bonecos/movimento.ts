@@ -79,6 +79,16 @@ export const seguir = (alvo: (q: number) => number, f: number, m: Mola = MOLAS.c
   return mola(ch, f, m);
 };
 
+/** balanço do cabelo comprido / rabo / tranças (PaperPose.hairSwing) seguindo o corpo com a mola do cabelo (f 2, z 0,3).
+ *  `poseEm(q)` = a pose do personagem no quadro q; `deslocX(q)` = quanto ele andou na tela (px), se andar. */
+export const cabeloAuto = (poseEm: (q: number) => Pose, f: number, deslocX?: (q: number) => number, m: Mola = MOLAS.cabelo) => {
+  const cache = new Map<number, Pose>(), ps = (q: number) => { let v = cache.get(q); if (!v) { v = poseEm(q); cache.set(q, v); } return v; };
+  const x = (q: number) => { const a = ps(q); return (a.lean ?? 0) * 3 + (a.turn ?? 0) * 30 + (a.headTilt ?? 0) * 2 + (deslocX ? deslocX(q) : 0); };
+  const y = (q: number) => ps(q).lift ?? 0;
+  const dx = seguir(x, f, m, 2, 90) - x(f), dy = seguir(y, f, m, 2, 90) - y(f);
+  return clamp(dx / 30 + dy / 80, -1, 1);
+};
+
 // ---- sorteio com semente ----------------------------------------------------------------------------------------------
 export const hash = (n: number) => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
 
@@ -108,7 +118,7 @@ export const POSES = {
   explicando: { armL: [24, -58], armR: [36, -42], handL: "open", handR: "open" },
   segurando: { armL: [20, -70], armR: [20, -70], handL: "hold", handR: "hold" },
   agachado: { legL: [18, 0.8], legR: [18, 0.8], armL: [30, -40], armR: [30, -40], lean: 6 },
-  sentado: { legL: [10, 0.95], legR: [10, 0.95], armL: [12, -40], armR: [12, -40] },
+  sentado: { sentado: 1, legL: [4, 0], legR: [4, 0], armL: [12, -40], armR: [12, -40], handL: "relaxed", handR: "relaxed" },
   pulando: { legL: [8, 0.35], legR: [8, 0.35], armL: [150, 20], armR: [150, 20], lift: -70, handL: "open", handR: "open" },
   susto: { armL: [62, 62], armR: [62, 62], handL: "open", handR: "open", lift: -36, lean: -6, legL: [10, 0.15], legR: [10, 0.15] },
   rindoBarriga: { armL: [16, -118], armR: [18, -112], handL: "open", handR: "open", lean: 5 },
@@ -163,8 +173,8 @@ export const ACOES = {
   suspiro: { nome: "suspiro", dur: 52, chaves: [K(0, P("parado")), K(13, P("parado", { lift: -4, headTilt: 3, lean: -2, armL: [12, -6], armR: [12, -6] }), E.inOut), K(18, P("parado", { lift: -4, headTilt: 3, lean: -2, armL: [12, -6], armR: [12, -6] })), K(40, P("cansado", { armL: [2, -2], armR: [2, -2] }), E.outQuad), K(52, P("parado"), E.inOut)] },
   sim: { nome: "sim", dur: 34, chaves: [K(0, P("parado", { headPitch: 0 })), K(4, P("parado", { headPitch: -12 }), E.outQuad), K(12, P("parado", { headPitch: 1 }), E.inOut), K(16, P("parado", { headPitch: -9 }), E.outQuad), K(24, P("parado", { headPitch: 0 }), E.inOut), K(34, P("parado", { headPitch: 0 }))] },
   nao: { nome: "nao", dur: 40, chaves: [K(0, P("parado", { turn: 0 })), K(5, P("parado", { turn: 0.22 }), E.outQuad), K(14, P("parado", { turn: -0.2 }), E.inOut), K(22, P("parado", { turn: 0.14 }), E.inOut), K(30, P("parado", { turn: -0.06 }), E.inOut), K(40, P("parado", { turn: 0 }), E.inOut)] },
-  sentar: { nome: "sentar", dur: 34, chaves: [K(0, P("parado")), K(5, P("parado", { headTilt: -4, lift: -2 })), K(12, P("parado", { lean: 24, legL: [8, 0.45], legR: [8, 0.45] }), E.inOut), K(26, P("sentado", { lean: 6 }), E.outCubic), K(28, P("sentado", { lean: 4, lift: 4 })), K(34, P("sentado"), E.outQuad)] },
-  levantar: { nome: "levantar", dur: 34, chaves: [K(0, P("sentado")), K(8, P("sentado", { lean: 30, armL: [30, -20], armR: [30, -20] }), E.outQuad), K(24, P("parado", { lean: 6 }), E.inOut), K(34, P("parado"), E.outQuad)] },
+  sentar: { nome: "sentar", dur: 34, chaves: [K(0, P("parado", { sentado: 0 })), K(5, P("parado", { headTilt: -4, lift: -2, sentado: 0 })), K(12, P("parado", { lean: 20, sentado: 0.3, legL: [6, 0.2], legR: [6, 0.2] }), E.inOut), K(26, P("sentado", { lean: 6, sentado: 1 }), E.outCubic), K(28, P("sentado", { lean: 4, lift: 4 })), K(34, P("sentado"), E.outQuad)] },
+  levantar: { nome: "levantar", dur: 34, chaves: [K(0, P("sentado")), K(8, P("sentado", { lean: 26, armL: [30, -20], armR: [30, -20] }), E.outQuad), K(24, P("parado", { lean: 6, sentado: 0 }), E.inOut), K(34, P("parado", { sentado: 0 }), E.outQuad)] },
   pegarDoChao: { nome: "pegarDoChao", dur: 50, chaves: [K(0, P("parado")), K(5, P("parado", { headTilt: -6, lean: 4 })), K(17, P("agachado", { armR: [22, 8], handR: "open", lean: 22 }), E.inOut), K(21, P("agachado", { armR: [22, 8], handR: "hold", lean: 22 })), K(36, P("segurando", { armL: [8, -6], handL: "relaxed", armR: [24, -78] }), E.inOut), K(50, P("segurando", { armL: [8, -6], handL: "relaxed", armR: [24, -78] }), E.outQuad)] },
   abrirPorta: { nome: "abrirPorta", dur: 44, chaves: [K(0, P("parado")), K(4, P("parado", { armR: [10, -20] })), K(12, P("parado", { armR: [60, -36], handR: "hold" }), E.outCubic), K(17, P("parado", { armR: [60, -36], handR: "hold", headTilt: 3 })), K(36, P("parado", { armR: [34, -12], handR: "hold", lean: -5 }), E.outQuart), K(44, P("parado"), E.inOut)] },
   digitar: { nome: "digitar", dur: 24, loop: true, chaves: [K(0, P("digitando")), K(4, P("digitando", { armL: [24, -88] })), K(8, P("digitando")), K(12, P("digitando", { armR: [24, -88] })), K(16, P("digitando")), K(20, P("digitando", { armL: [24, -86], armR: [23, -86] })), K(24, P("digitando"))] },

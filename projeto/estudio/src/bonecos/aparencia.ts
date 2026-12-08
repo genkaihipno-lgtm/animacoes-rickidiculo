@@ -87,7 +87,7 @@ export const cabeloNuca = (p: Pen, L: CabeloLook, hx: number, hy: number, R: num
     }
   } else if (st === "rabo") {
     const dir = t >= 0 ? -1 : 1, bx = hx + dir * R * 0.55 * (0.4 + Math.abs(t)) + sh, by = hy - R * 0.55;
-    const ang = rad(15 + balanco * 25) * dir;
+    const ang = rad(28 + balanco * 22) * dir;
     const tip: P2 = [bx + Math.sin(ang) * R * 1.9 + dir * 20, by + Math.cos(ang) * R * 1.9];
     piece(p, [[bx - 18, by], [bx + 18, by], ...bend([bx + 26, by + R * 0.7], [tip[0] + 10, tip[1] - 30], tip, 8), ...bend(tip, [tip[0] - 16, tip[1] - 40], [bx - 22, by + R * 0.6], 8)], dim, light);
     piece(p, ellP(bx, by + 6, 15, 9), L.hair2 ?? "#e9724c", light, { shadow: false, rim: 2 });
