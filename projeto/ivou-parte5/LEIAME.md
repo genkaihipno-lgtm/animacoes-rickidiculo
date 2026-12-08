@@ -3,7 +3,7 @@
 Pasta do vídeo da parte 5 da série do Ivou ("Evil Morty na vida real").
 
 ## Onde está
-- [ROTEIRO.md](ROTEIRO.md): o roteiro (v2, esperando aprovação).
+- [ROTEIRO.md](ROTEIRO.md): o roteiro (v3, esperando aprovação).
 
 ## Andamento
 1. Tipo de animação escolhido: 2D em mundo 3D (papel recortado), 07/12/2026. Reaproveita a lan house, a rua e o escritório da parte 4 (`projeto/estudio/src/videos/ivou4/`).
