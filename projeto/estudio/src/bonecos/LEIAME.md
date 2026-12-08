@@ -5,6 +5,7 @@ Esta pasta é a base de atuação e aparência dos bonecos de papel recortado (`
 **Tudo é opcional.** Quem não usa os campos novos continua igual: o Ivou, o Davi e o elenco das partes antigas não mudam.
 
 ## Arquivos
+- `acoesPlus.ts`: ações da vida real e superpoderes (corpo inteiro + efeitos + eventos); `efeitos2d.ts`: poeira, choque, rachadura, aura, brilho, raio, faíscas, nuvem de briga, Zzz, tremor por trauma, hit-stop e quadro de impacto. `FolhaPlus.tsx`: folha e vídeo de teste.
 | Arquivo | O que tem |
 |---|---|
 | `papel.ts` | A peça de papel (sombra, degradê, textura, borda) e os 6 materiais: `papel`, `cartolina`, `feltro`, `papelao`, `colagem`, `giz`. A sombra das peles claras puxa para o vermelho. |
@@ -71,6 +72,47 @@ const VO: PaperLook = { skin: PELES[10].base, blushCol: PELES[10].blush, hair: C
   - cabeça solta do pescoço;
   - centro de massa fora dos pés.
 - Bonecos antigos (sem `anat`) não mudam: o Ivou 5 foi conferido pixel a pixel.
+
+## Ações plus: vida real e superpoderes (`acoesPlus.ts` + `efeitos2d.ts`)
+Base: `reports/Ações e superpoderes de bonecos.md`. São 37 ações. Cada uma junta:
+- **pose** por chaves, como as ações antigas;
+- **CORPO** do boneco inteiro: `x`, `y`, `rot` (giro no quadril), `sx`/`sy` (esticar e achatar a partir dos pés), `alpha` e `chao` (encosta o ponto mais baixo no chão, para deitar e ajoelhar);
+- **FX**: rastro, linhas de velocidade, aura, brilho na mão, raio, invisível, branco, smear, Zzz, nuvem de briga e cinza;
+- **EVENTOS** num quadro: poeira, choque, rachadura, faíscas, impacto, hit-stop, tremor, pop, solta, pega, estalo.
+
+```ts
+import { ACOES_PLUS, pulo, desenharAcao, tremorDaAcao, impactoDaAcao, levitacao } from "../bonecos/acoesPlus";
+import { quadroDeImpacto } from "../bonecos/efeitos2d";
+const a = pulo({ h: 0.8, dist: 0.5 });           // tempo no ar pela física: 2·√(2h/g)
+const [tx, ty, rot] = tremorDaAcao(a, f - f0);   // aplique na câmera ANTES de desenhar a cena
+const info = desenharAcao(g, IVOU, { acao: a, f: f - f0, x: 540, chao: 1500, k: 0.6, d: 1, base: { face: "empolgado" }, cor: "#3cc8ff" });
+if (impactoDaAcao(a, f - f0)) quadroDeImpacto(g, 1080, 1920, 1);   // 1-2 q de tela invertida
+// info.maos / info.cabeca / info.centro: onde pôr objeto, caixa, raio, balão
+```
+
+**Vida real:**
+- abaixar, pulo({h, dist}), pulao, queda({h});
+- arrancada (de desenho), derrapar, subir({h, dx}), empurrar (loop), carregar({peso});
+- arremessar (evento "solta"), chutar, tropecar, levantarDoChao, escorregar (casca de banana);
+- dancar({bpm}), nadar, cochilar, dormir, espreguicar, comer, abracar, brigaComica.
+
+**Superpoderes:**
+- decolar, voar, pairar, pousoHeroi (três apoios, choque, rachadura, hit-stop, quadro de impacto);
+- superVelocidade({dist}), telecinese (o objeto vai com `levitacao(q)`), soco, superForca;
+- teleporte({dist}), ficarInvisivel/aparecer, raio (carga + disparo + recuo), crescer/encolher e congelarTempo (`fx.cinza` acinzenta a cena).
+
+**Regras e números:**
+- **Quadros:** antecipação de 2 a 3 vezes o golpe, smear de 1-2 q e hold de 6 a 12 q.
+- **Hit-stop a 30 fps:** leve 2-3 q, médio 4-6 e forte 7-10. O relógio da AÇÃO para, mas partículas e câmera seguem.
+- **Tremor:** `tremorTela` usa trauma² com ruído (Eiserloh). As legendas ficam fora da camada que treme.
+- **Squash grande** (0,7/1,3) só por 1-2 q de pico ou em superpoder. No resto, o papel não deforma mais que 3-8%.
+- **Escrever de perfil:** as ações são escritas de perfil para a direita e `d: -1` espelha. Pelas convenções conferidas na folha `Sonda`:
+  - `fwd*[0]` é o braço para a frente (90 = horizontal);
+  - `legR > 0` é a perna para a frente e `legL > 0` a perna para trás;
+  - `lean > 0` inclina para a direita da tela.
+- **Animar em dois** (estilo Spider-Verse): `passo: 2` no `desenharAcao`. Só o boneco anda em 2s; os efeitos seguem em 1s.
+- **Determinismo:** tudo é função do quadro, com sorteio `mulberry32` (`sorteio`) e molas e parábolas em forma fechada.
+- **Conferência:** folha `BonecosAcoesPlus` (7 quadros de cada ação) e vídeo `BonecosAcoesPlusDemo`.
 
 ## Regras que a biblioteca já segue
 - **Tudo é função do quadro.** Não há estado nem `Math.random`, porque o Remotion renderiza em blocos e fora de ordem.

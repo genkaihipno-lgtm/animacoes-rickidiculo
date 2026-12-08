@@ -15,6 +15,8 @@ import { Ivou5, IVOU5_FRAMES } from "./videos/ivou5/Ivou5";
 import { PasseioIvou, PASSEIO_FRAMES } from "./mundos/ivou/Passeio";
 import { FolhaExpressoes, EXPR_W, EXPR_H, FolhaAparencias, AP_W, AP_H, FolhaMateriais, MAT_W, MAT_H, FolhaObjetos, OBJ_W, OBJ_H, FolhaAnatomia, ANAT_W, ANAT_H, DemoAcoes, DEMO_W, DEMO_H, DEMO_FRAMES } from "./bonecos/Folha";
 import { DemoCasimir, CASIMIR_FRAMES } from "./demos/DemoCasimir";
+import { Sonda } from "./bonecos/Sonda";
+import { FolhaAcoesPlus, PLUS_W, PLUS_H, DemoAcoesPlus, PLUSV_W, PLUSV_H, PLUSV_FRAMES } from "./bonecos/FolhaPlus";
 // Cada desenho novo: copie templates/pisa/ (2D) ou templates/dumont3d/ (3D) para src/videos/<nome>/, renomeie e registre aqui.
 export const Root: React.FC = () => (
   <>
@@ -35,6 +37,9 @@ export const Root: React.FC = () => (
     <Composition id="BonecosMateriais" component={FolhaMateriais} durationInFrames={1} fps={30} width={MAT_W} height={MAT_H} />
     <Composition id="BonecosObjetos" component={FolhaObjetos} durationInFrames={1} fps={30} width={OBJ_W} height={OBJ_H} />
     <Composition id="BonecosAnatomia" component={FolhaAnatomia} durationInFrames={1} fps={30} width={ANAT_W} height={ANAT_H} />
+    <Composition id="Sonda" component={Sonda} durationInFrames={1} fps={30} width={2400} height={1200} />
+    <Composition id="BonecosAcoesPlus" component={FolhaAcoesPlus} durationInFrames={1} fps={30} width={PLUS_W} height={PLUS_H} />
+    <Composition id="BonecosAcoesPlusDemo" component={DemoAcoesPlus} durationInFrames={PLUSV_FRAMES} fps={30} width={PLUSV_W} height={PLUSV_H} />
     <Composition id="DemoCasimir" component={DemoCasimir} durationInFrames={CASIMIR_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="BonecosDemo" component={DemoAcoes} durationInFrames={DEMO_FRAMES} fps={30} width={DEMO_W} height={DEMO_H} />
     <Composition id="Microondas" component={Microondas} durationInFrames={MICRO_FRAMES} fps={30} width={1080} height={1920} />
