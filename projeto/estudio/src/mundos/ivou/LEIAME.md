@@ -39,7 +39,7 @@ ao outro sem corte e as cenas saírem mais rápido.
 
 ## Fotos e prévia
 - Fotos: em `projeto/estudio`, rodar `COMP=IvouMundo node scripts/bridge-stills.mjs out/mundo/<nome> <quadros> 0.35` (com `CHROME` apontando pro Chrome).
-- Prévia 720p:
+- Prévia 810x1440 (a escala precisa dar pixel inteiro: 0,75 ou 0,5):
   ```
-  npx remotion render src/index.ts IvouMundo out/mundo/passeio_mundo_ivou.mp4 --scale 0.6666667 --gl=angle --concurrency=1
+  npx remotion render src/index.ts IvouMundo out/mundo/passeio_mundo_ivou.mp4 --scale 0.75 --gl=angle --concurrency=1
   ```
