@@ -10,6 +10,8 @@ import { CastSheet, CAST_W, CAST_H } from "./videos/davi9/CastSheet";
 import { Davi9, DAVI9_FRAMES } from "./videos/davi9/Davi9";
 import { CastSheet4, CAST4_W, CAST4_H } from "./videos/ivou4/CastSheet";
 import { Ivou4, IVOU4_FRAMES } from "./videos/ivou4/Ivou4";
+import { CastSheet5, CAST5_W, CAST5_H } from "./videos/ivou5/CastSheet";
+import { Ivou5, IVOU5_FRAMES } from "./videos/ivou5/Ivou5";
 // Cada desenho novo: copie templates/pisa/ (2D) ou templates/dumont3d/ (3D) para src/videos/<nome>/, renomeie e registre aqui.
 export const Root: React.FC = () => (
   <>
@@ -22,6 +24,8 @@ export const Root: React.FC = () => (
     <Composition id="Davi9" component={Davi9} durationInFrames={DAVI9_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Ivou4Elenco" component={CastSheet4} durationInFrames={1} fps={30} width={CAST4_W} height={CAST4_H} />
     <Composition id="Ivou4" component={Ivou4} durationInFrames={IVOU4_FRAMES} fps={30} width={1080} height={1920} />
-    <Composition id="Microondas"component={Microondas} durationInFrames={MICRO_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="Ivou5Elenco" component={CastSheet5} durationInFrames={1} fps={30} width={CAST5_W} height={CAST5_H} />
+    <Composition id="Ivou5" component={Ivou5} durationInFrames={IVOU5_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="Microondas" component={Microondas} durationInFrames={MICRO_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );

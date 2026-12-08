@@ -45,6 +45,8 @@ export type PaperLook = {
   chinelo?: boolean;
   /** brilho metálico no cabelo (prateado) */
   hairShine?: boolean;
+  /** tapa-olho tecnológico (Ivou parte 5): lado da TELA do olho tapado (-1 esquerda, 1 direita) */
+  patch?: -1 | 1;
 };
 export const RAPAZ_P: PaperLook = { skin: "#e8a878", hair: "#2a201a", hairStyle: "curto", shirt: "#f4f1ea", jacket: "#3f6fb5", pants: "#3b4a66", shoes: "#f4f1ea", sole: "#c9c3b8", print: "@Rickidiculo" };
 export const MENINA_P: PaperLook = { skin: "#a8673f", hair: "#2b1a12", hairStyle: "cachos", shirt: "#e9c46a", pants: "#3b4a66", shorts: true, shoes: "#e2453c", sole: "#f4f1ea", print: "@Rickidiculo", blush: true };
@@ -65,6 +67,8 @@ export type PaperPose = {
   light?: number;
   /** lâminas saindo do antebraço biônico (0 recolhidas .. 1 para fora) */
   blades?: number;
+  /** anel do tapa-olho aceso (0 .. 1) */
+  patchGlow?: number;
   /** bolha do campo de força (0 .. 1) e flash de impacto (0 .. 1) */
   field?: number; fieldHit?: number;
 };
@@ -451,6 +455,34 @@ const eyesBrows = (p: Pen, L: PaperLook, o: PaperPose, expr: PExpr, fx: number, 
     const y0 = hy - 30 + lift;
     line(p, [[X - s * 4 * k, y0 + inner], [X + s * 16 * k, y0 + outer]], 9, mul(L.hair, [0.8, 0.8, 0.8]));
   }
+  if (L.patch) eyePatch(p, L.patch, o.patchGlow ?? 0, fx, hy, t);
+};
+
+/** tapa-olho: hexágono azul-escuro com borda de circuito, lente verde-água, a curva amarela gravada num canto e dois
+ *  fios finos até a têmpora; aceso, ganha um anel verde-água brilhando */
+const eyePatch = (p: Pen, s: -1 | 1, glow: number, fx: number, hy: number, t: number) => {
+  const at = Math.abs(t), far = t * s < -0.3;
+  if (far && at > 0.7) return;
+  const k = far ? 1 - 0.45 * at : 1, X = fx + s * 27 * (1 - 0.35 * at), Y = hy - 4, g = p.g;
+  const hex = (r: number): P2[] => Array.from({ length: 6 }, (_, i) => { const a = rad(30 + i * 60); return [X + Math.cos(a) * r * k, Y + Math.sin(a) * r * 0.92] as P2; });
+  // fios até a têmpora (por baixo)
+  const tx = X + s * 44 * k * (1 - 0.3 * at);
+  for (const dy of [-6, 6]) line(p, bend([X + s * 18 * k, Y + dy], [X + s * 32 * k, Y + dy * 1.6 - 4], [tx, Y - 14 + dy * 0.6], 8), 2.6, "#20263a");
+  p.dot(tx, Y - 14, 4, "#8a93a8");
+  if (glow > 0.01) { g.save(); g.globalAlpha = 0.55 * glow; g.shadowColor = "#5ff0e0"; g.shadowBlur = 26 * glow; p.poly(hex(27), "#5ff0e0", 0); g.restore(); }
+  p.poly(hex(24), "#1d2a4a", 0);
+  g.save(); p.path(hex(24), true); g.strokeStyle = "#0e1424"; g.lineWidth = 3.4; g.lineJoin = "round"; g.stroke(); g.restore();
+  // trilhas de circuito na borda
+  const h = hex(19);
+  for (let i = 0; i < 6; i += 2) line(p, [h[i], [(h[i][0] * 2 + X) / 3, (h[i][1] * 2 + Y) / 3]], 2, "#4f7fc0");
+  for (const q of [h[1], h[3], h[5]]) p.dot(q[0], q[1], 2.4, "#7fb0f0");
+  // lente
+  const lr = 9 * k;
+  if (glow > 0.01) { g.save(); g.shadowColor = "#5ff0e0"; g.shadowBlur = 18 * glow; p.poly(ellP(X, Y, lr + 3 * glow, 9 + 3 * glow), "#5ff0e0", 0); g.restore(); }
+  p.poly(ellP(X, Y, lr, 9), glow > 0.01 ? mix("#2a9d8f", "#bffff6", glow * 0.6) : "#2a9d8f", 0);
+  p.dot(X - 3 * k, Y - 3, 2.4, "#e8fffb");
+  // a curva amarela gravada no canto de baixo
+  line(p, bend([X - 14 * k, Y + 15], [X - 6 * k, Y + 8], [X + 2 * k, Y + 17], 6), 2.4, "#ffd400");
 };
 
 const mouth = (p: Pen, expr: PExpr, mx: number, my: number, mw: number) => {
