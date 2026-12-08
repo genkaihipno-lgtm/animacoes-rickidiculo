@@ -157,20 +157,16 @@ const Eye: React.FC<{ r?: number; pr: number; iris?: string; lx?: number }> = ({
   </g>
 );
 /** o tapa-olho desenhado (centro 0,0) */
-const PatchIcon: React.FC<{ s?: number; glow?: number }> = ({ s = 1, glow = 0 }) => {
-  const hex = (r: number) => Array.from({ length: 6 }, (_, i) => { const a = (Math.PI / 3) * i + Math.PI / 6; return `${Math.cos(a) * r},${Math.sin(a) * r * 0.92}`; }).join(" ");
-  return (
-    <g transform={`scale(${s})`}>
-      {glow > 0.02 && <polygon points={hex(108)} fill={TEAL} opacity={0.45 * glow} />}
-      <path d="M 80 -18 Q 120 -36 132 50 M 80 18 Q 118 34 132 86" stroke="#20263a" strokeWidth={8} fill="none" strokeLinecap="round" />
-      <polygon points={hex(92)} fill="#1d2a4a" stroke="#0e1424" strokeWidth={10} />
-      {[0, 2, 4].map((i) => { const a = (Math.PI / 3) * i + Math.PI / 6; return <line key={i} x1={Math.cos(a) * 74} y1={Math.sin(a) * 68} x2={Math.cos(a) * 46} y2={Math.sin(a) * 42} stroke="#4f7fc0" strokeWidth={6} />; })}
-      <circle r={34} fill={glow > 0.02 ? "#7ff5e8" : "#2a9d8f"} />
-      <circle cx={-11} cy={-11} r={8} fill="#e8fffb" />
-      <path d="M -52 58 Q -26 24 6 62" stroke="#ffd400" strokeWidth={8} fill="none" strokeLinecap="round" />
-    </g>
-  );
-};
+const PatchIcon: React.FC<{ s?: number; glow?: number }> = ({ s = 1, glow = 0 }) => (
+  <g transform={`scale(${s})`}>
+    {/* estilo pirata: liso, com a faixa passando por cima; a tecnologia fica escondida dentro */}
+    <path d="M -70 -50 Q -40 -170 150 -150 M 84 -16 Q 140 -30 170 -10" stroke="#151b2c" strokeWidth={16} fill="none" strokeLinecap="round" />
+    {glow > 0.02 && <ellipse rx={104} ry={96} fill={TEAL} opacity={0.45 * glow} />}
+    <ellipse rx={90} ry={82} fill="#1a2238" stroke="#0b101c" strokeWidth={10} />
+    <ellipse rx={64} ry={58} fill="none" stroke={glow > 0.02 ? "#7ffcef" : "#2b3a5e"} strokeWidth={6} strokeDasharray={glow > 0.02 ? undefined : "14 10"} />
+    <path d="M -32 20 Q 0 -32 32 20" stroke="#ffd400" strokeWidth={10} fill="none" strokeLinecap="round" />
+  </g>
+);
 /** etiqueta de área do conhecimento (no alto, abaixo da legenda) */
 const Area: React.FC<{ k: number; text: string; y?: number }> = ({ k, text, y = 430 }) => <Chip k={k} text={text} y={y} c="#1f3566" />;
 const Bubble: React.FC<{ x: number; y: number; k: number; w?: number; h?: number; tail?: [number, number]; children: React.ReactNode }> = ({ x, y, k, w = 520, h = 170, tail = [-60, 160], children }) => k <= 0.02 ? null : (

@@ -139,16 +139,16 @@ export const curvaDraw = (p: Pen) => {
   g.fillStyle = "#ffffff"; g.font = "bold 62px Impact, Arial Black"; g.textAlign = "right"; g.fillText("1", 360, 92);
   g.font = "bold 40px Impact, Arial Black"; g.fillText("CURVA", 360, 150);
 };
-/** o tapa-olho visto de frente (canvas 256): hexágono, circuito, lente, a curva amarela e os dois fios */
+/** o tapa-olho visto de frente (canvas 256), no estilo pirata: liso e escuro, com a costura, a curva amarela e a
+ *  faixa elástica solta em volta; nada de fio ou botão à mostra */
 export const patchDraw = (p: Pen) => {
-  const g = p.g, X = 128, Y = 120, r = 92;
-  g.strokeStyle = "#20263a"; g.lineWidth = 7; g.lineCap = "round";
-  for (const dy of [-18, 18]) { g.beginPath(); g.moveTo(X + 70, Y + dy); g.quadraticCurveTo(X + 110, Y + dy * 2, X + 122, Y + 70 + dy); g.stroke(); }
-  g.beginPath(); for (let i = 0; i < 6; i++) { const a = (Math.PI / 3) * i + Math.PI / 6; g[i ? "lineTo" : "moveTo"](X + Math.cos(a) * r, Y + Math.sin(a) * r * 0.92); } g.closePath();
-  g.fillStyle = "#1d2a4a"; g.fill(); g.strokeStyle = "#0e1424"; g.lineWidth = 10; g.stroke();
-  g.strokeStyle = "#4f7fc0"; g.lineWidth = 5; for (let i = 0; i < 6; i += 2) { const a = (Math.PI / 3) * i + Math.PI / 6; g.beginPath(); g.moveTo(X + Math.cos(a) * r * 0.8, Y + Math.sin(a) * r * 0.74); g.lineTo(X + Math.cos(a) * r * 0.5, Y + Math.sin(a) * r * 0.46); g.stroke(); }
-  g.fillStyle = "#2a9d8f"; g.beginPath(); g.ellipse(X, Y, 34, 34, 0, 0, 7); g.fill(); g.fillStyle = "#e8fffb"; g.beginPath(); g.arc(X - 11, Y - 11, 8, 0, 7); g.fill();
-  g.strokeStyle = "#ffd400"; g.lineWidth = 8; g.beginPath(); g.moveTo(X - 52, Y + 58); g.quadraticCurveTo(X - 26, Y + 24, X + 6, Y + 62); g.stroke();
+  const g = p.g, X = 128, Y = 136;
+  g.strokeStyle = "#151b2c"; g.lineWidth = 12; g.lineCap = "round";
+  g.beginPath(); g.moveTo(X - 62, Y - 40); g.bezierCurveTo(X - 120, Y - 150, X + 120, Y - 150, X + 66, Y - 30); g.stroke();
+  g.fillStyle = "#1a2238"; g.strokeStyle = "#0b101c"; g.lineWidth = 10;
+  g.beginPath(); g.ellipse(X, Y, 86, 78, 0, 0, 7); g.fill(); g.stroke();
+  g.strokeStyle = "#2b3a5e"; g.lineWidth = 6; g.setLineDash([14, 10]); g.beginPath(); g.ellipse(X, Y, 62, 56, 0, 0, 7); g.stroke(); g.setLineDash([]);
+  g.strokeStyle = "#ffd400"; g.lineWidth = 10; g.beginPath(); g.moveTo(X - 30, Y + 18); g.quadraticCurveTo(X, Y - 30, X + 30, Y + 18); g.stroke();
 };
 const keysDraw = (p: Pen) => {
   const g = p.g; g.strokeStyle = "#8a8f99"; g.lineWidth = 8; g.beginPath(); g.arc(64, 40, 26, 0, 7); g.stroke();
