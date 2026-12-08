@@ -23,6 +23,14 @@ Fonte: https://github.com/davixavier-coder/Animated-23D-Xavier (licença MIT). O
   mapa 3D (~1-2 h), 2D em mundo 3D (~2-3 h), 3D completo (~4-6 h). Isso substitui a pergunta só "2D ou 3D" abaixo.
 - Desfoque de fundo só em close e over-the-shoulder; planos abertos nítidos (ele reclamou de desfoque em tudo).
 
+## Bonecos de papel recortado (padrão do "2D em mundo 3D" deste canal)
+O boneco é o `paperHuman` (`projeto/estudio/src/videos/microondas/paper.ts`) e a biblioteca é `projeto/estudio/src/bonecos/` (ver LEIAME). Tudo nela é opcional: personagens antigos não mudam.
+- **Atuação**: poses, ações, vida, andar, IK, molas e boca automática (ver a skill principios-animacao, seção 0).
+- **Expressões**: 60 no catálogo (`PaperPose.face`), com intensidade 0,6-0,8 em fala calma e 1,3-1,5 na piada; símbolos de mangá (suor, veia, lâmpada, "?", corações, estrelas, rosto vermelho/pálido).
+- **Aparências** (`PaperLook`): `corpo` (magro, robusto, alto, baixo, gordo, musculoso, gestante), `idade` (crianca, pre, adolescente, idoso), 12 tons `PELES` (use `blushCol`/`lip` do mesmo tom), 16 cabelos novos (blackPower, crespoCurto, afroPuff, cacheado, boxBraids, nago, dreads, rabo, coqueAlto, lisoLongo, chanel, franja, degrade, moicano, raspado, calvicie), `barba`, `sobrancelha`, `pele` (sardas, vitiligo, rugas, curativo, pinta), `chapeu` (bone, boneTras, touca, turbante, lenco, rolos, chapeuPalha, capacete, chapeuCouro), `oculos`, `brinco`, `fone`, `estampa` (listras, xadrez, floral, poa, chita, camuflado, degrade), `time` (escudo genérico, nunca de time real), `moletom`, `vestido`, `avental`, `jaleco`, `colete`, `mochila`, `mochilaTermica`, `pochete`, `corrente`, `cracha`, `relogio`, `tatuagem`, `bengala`, `calcado` e `material` (papel, cartolina, feltro, papelao, colagem, giz).
+- **Representação**: sortear pele e cabelo sem olhar o papel do personagem (`sortearAparencia(seed)`); mesmas formas de lábio, nariz e olho em todos os tons; corrente, boné, chinelo e camisa de time são estilo, não sinal de ameaça; turbante, guias e terço com respeito; arquétipos cômicos zombam da atitude, não de origem ou classe.
+- **Cor**: pele clara precisa de sombra quente (já feito em `sombraDe` no `papel.ts`); conferir a pele sob a luz do mundo 3D.
+
 ## PRIMEIRA COISA: pergunte se é 2D ou 3D
 Antes de qualquer outra coisa (instalação, roteiro, cena), pergunte ao usuário, numa pergunta só:
 

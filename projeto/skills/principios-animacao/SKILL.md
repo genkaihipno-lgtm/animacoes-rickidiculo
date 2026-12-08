@@ -9,6 +9,19 @@ Base: pesquisa de 2026 (Lemay/Williams, Animation Mentor, AnimSchool, Bloop, AWN
 
 Ideia central: princípio vira parâmetro. Poucas poses-chave fortes por ação (antecipação → extremo → overshoot → assentamento), easing em todo canal, uma mola (f, ζ, r), atraso de 1-4 q entre partes, IK com pé/mão travados, cadeias de Verlet para cabelo/roupa, olhos antes da cabeça. Cada personagem tem uma "ficha de física" e cada plano passa por asserts antes do render.
 
+## 0. Biblioteca pronta (bonecos de papel do estúdio): use antes de escrever código novo
+No projeto do estúdio, `projeto/estudio/src/bonecos/` (LEIAME lá; pesquisa em `reports/Animação de bonecos de papel.md`) já implementa esta skill para o boneco de papel (`paperHuman`). Não reescreva: importe de `src/bonecos`.
+- Curvas `E` (smooth, outBack, inBack, outQuart...), `curva(chaves, f)`, `janela(f, a, b)`.
+- **Molas em fórmula fechada** `mola([[q, alvo]...], f, MOLAS.x)` (sem estado: funciona no render em blocos). Presets: cabeca f3 z.7, mao f4 z.5 r1.5, cabelo f2 z.3, camera f1 z1, estalo f5 z.4 r2, antecipa f3.5 z.5 r−1.5.
+- **Poses** `POSES` (30) e **ações** `ACOES` (18: acenar, apontar, cruzarBracos, cocarCabeca, darDeOmbros, susto, risada, suspiro, sim, nao, sentar, levantar, pegarDoChao, abrirPorta, digitar, usarCelular, comemorar, pular) com tempos A/Aç/S do relatório e overlap por parte do corpo; `linhaAcoes([{f, acao|pose, blend}], f)` (blend 3-4 parecidas, 6 padrão, 12-18 postura grande).
+- **Vida** `somaPose(pose, vida(f, {seed}))`: respiração ~105 q, troca de peso 5,3 s + 7,9 s, piscadas com semente, sacadas.
+- **Andar** `andar(distM, modo, dir)` com fase pela distância (pé não escorrega) e `andarAte(caminho, vel, f)` com rampa de 0,4 s.
+- **IK** `ik2` / `ikBraco` (margem 0,98). **Olhar em escada** `olharEscada`.
+- **Rosto**: `PaperPose.face` = um dos 60 nomes de `EXPRESSOES` ou um `Rosto`; `rosto(nome, intensidade, assimetria)`, `misturaRosto`, `linhaRosto` (ordem olhar → sobrancelha → pálpebra → boca → símbolos).
+- **Fala**: `trilhaVisemas(words)` (regras PT-BR da seção 4, boca 2 q adiantada, mínimo 2 q), `rostoFalando(emocao, trilha, f)`, `gestosDaFala` (golpe 2 q antes da tônica, 1 gesto grande a cada ~2,5 s), `ouvinte` (aceno na pausa), `flashSobrancelha`.
+- Folhas para conferir: composições `BonecosExpressoes`, `BonecosAparencias`, `BonecosMateriais`, `BonecosDemo`.
+- Todo símbolo novo (efeito de mangá, ícone) é conferido na folha antes de usar: a "veia de raiva" com 4 ganchos saiu parecida com uma suástica e foi trocada.
+
 ## 1. Os 12 princípios como regra de código
 - **Squash/stretch**: área constante (`sx = 1/sy` em 2D; `1/√s` nos outros eixos em 3D), esticar na direção da velocidade (`atan2(vy,vx)`), pivô na base de contato. Ar: `s = 1 + k·|v|`, teto 1,3; impacto: s ≈ 0,75 por 2-3 q [I]. Se o deslocamento por quadro passar do tamanho do objeto → esticar ou smear (anti-strobing) [F].
 - **Antecipação**: pose oposta antes da ação; 1/3 a 1× a duração da ação [I]; em pulo/golpe pesado ≥ 1× [F]; hold curto de 2-6 q antes de soltar. Teste: rodar ao contrário; se o reverso parecer duro, falta antecipação [F].
