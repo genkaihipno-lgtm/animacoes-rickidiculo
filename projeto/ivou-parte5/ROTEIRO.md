@@ -1,8 +1,9 @@
-# Ivou parte 5: "o tapa-olho" (roteiro v1, esperando aprovação)
+# Ivou parte 5: "o tapa-olho" (roteiro v2, esperando aprovação)
 
 - **Estilo:** 2D em mundo 3D (boneco de papel recortado), reaproveitando a lan house, a rua e o escritório da parte 4.
 - **Duração estimada:** cerca de 2 min 50 s (limite do dono: 3 min).
 - **Pedido do dono:** o vereador quer a Curva (a prefeitura "adota" a moeda, como Maricá). O Ivou foca nos projetos de robótica e cria um tapa-olho tecnológico: controle à distância, escaneamento, ligação com o cérebro e "conhecimento sobre tudo" (robótica, TI, história, geografia, ciências, ficção científica). Esse poder entra por uma "quebra de limites", como aconteceu com o Davi.
+- **v2 (pedido do dono):** o tapa-olho sabe de todas as áreas da lista dele: humanas e sociais (psicologia, filosofia, sociologia e antropologia, direito, economia), natureza e saúde (biologia e genética, astronomia, medicina e biomedicina, química e física), tecnologia e exatas (IA e ciência de dados, engenharias, segurança da informação, matemática e estatística) e artes e comunicação (design, arquitetura e urbanismo, comunicação e marketing, literatura e linguística), além de robótica, TI, história, geografia e ficção científica. Na tela, as áreas aparecem todas, em quatro "gavetas" que se abrem dentro do tapa-olho; a narração cita só algumas, pra caber nos 3 min. No resto do vídeo, cada coisa que o tapa-olho descobre ganha a etiqueta da área: PSICOLOGIA na pupila, ECONOMIA em Maricá, DIREITO na lei eleitoral, SEGURANÇA DA INFORMAÇÃO no alerta do servidor.
 - **Frase da história (ABT):** o Ivou quer saber o que o vereador quer antes que ele fale, MAS um político treinou a vida inteira pra não ser lido, PORTANTO o Ivou transforma a robótica da lan house num tapa-olho que lê, controla e sabe tudo, e descobre que o perigo pode estar mais perto.
 - **Ciência do vídeo:** (1) uma tela num olho só (o tapa-olho tem motivo: é assim no capacete de piloto); (2) seguir o olhar (quem não mexe o corpo já escreve com os olhos); (3) controle à distância (cirurgia feita de outro continente, 2001); (4) a pupila cresce quando a cabeça faz força (mostra esforço, não lê pensamento); (5) chip no cérebro que move o cursor (2024); (6) a Wikipédia inteira cabe num cartão de memória e IA pequena roda no celular sem internet.
 - **O tapa-olho (desenho nosso, não copiado de desenho nenhum):** hexágono azul-escuro com bordas de circuito, uma lente verde-água no meio e a curva amarela da Curva gravada no canto; dois fios finos até a têmpora. Quando liga, um anel verde-água acende na borda.
@@ -29,7 +30,7 @@ O Ivou, um moleque do bairro, ganhou a inteligência do Evil Morty. E tá saindo
 
 **12-24 s: o convite e a pergunta desta parte**
 *Manhã. Carro preto parado na porta da lan house. A Nara abre o envelope: "O vereador quer conhecer a Curva. Quinta, 10h."*
-No dia seguinte, chegou um convite. O vereador queria conhecer a Curva. E o Ivou pensou: preciso saber o que ele quer antes dele abrir a boca. Mas como ler alguém que treinou a vida inteira pra não ser lido?
+No dia seguinte, um convite. O vereador queria conhecer a Curva. E o Ivou pensou: preciso saber o que ele quer antes dele abrir a boca. Mas como ler alguém que treinou a vida inteira pra não ser lido?
 
 **24-55 s: o projeto de robótica (o tapa-olho)**
 *Lan house à noite. Bancada com sucata de PC. Um robozinho feito de gabinete velho, com rodinhas e uma webcam, anda na mesa.*
@@ -50,27 +51,27 @@ Mas ele foi além. Em dois mil e vinte e quatro, um homem paralisado mexeu o cur
 O Ivou ligou o tapa-olho direto no nervo do olho. E alguma coisa quebrou. Até ontem, ele calculava rápido. Agora, sumiu o "não sei".
 *Um cartão de memória do tamanho de uma unha, ao lado de uma pilha de livros que some dentro dele.*
 A Wikipédia inteira, só o texto, cabe num cartão de memória. E inteligência artificial pequena já roda no celular, sem internet. O Ivou juntou os dois... dentro do olho.
-*Perguntas voando na tela, respondidas antes de terminar: robótica, TI, história, geografia, ciência.*
-Robótica, TI, história, geografia, ciência. O tapa-olho responde antes dele terminar de pensar.
+*Quatro gavetas se abrem na tela do tapa-olho, cada uma cheia de etiquetas que acendem uma por uma: HUMANAS (psicologia, filosofia, sociologia, antropologia, direito, economia, história, geografia); NATUREZA E SAÚDE (biologia, genética, astronomia, medicina, biomedicina, química, física); TECNOLOGIA E EXATAS (robótica, TI, IA, dados, engenharias, segurança da informação, matemática, estatística); ARTES E COMUNICAÇÃO (design, arquitetura, urbanismo, marketing, literatura, linguística, ficção científica). Perguntas voando, respondidas antes de terminar.*
+Robótica, TI, história, geografia. Psicologia, direito, economia. Medicina, astronomia, engenharia. Tudo. O tapa-olho responde antes dele terminar de pensar.
 
 **80-105 s: a proposta (lado A, só no roteiro)**
 *Quinta, dez da manhã. Escritório do vereador, o bairro pequeno pela janela. O Ivou de tapa-olho, a Nara do lado. O vereador sorri e abre os braços.*
 Na quinta, o vereador foi direto: a prefeitura quer adotar a Curva.
-*Cartão: todo mês, uma nota de Curva cai em cada casa do bairro. Pino em Maricá, a nota de mumbuca redesenhada. Fonte no alto por 3 s.*
+*Cartão com a etiqueta ECONOMIA: todo mês, uma nota de Curva cai em cada casa do bairro. Pino em Maricá, a nota de mumbuca redesenhada. Fonte no alto por 3 s.*
 Todo mês, cada morador ganha uma renda em Curva, paga pela prefeitura. Igual Maricá faz com a mumbuca, pra noventa e três mil pessoas.
 *O servidor sai da lan house e vira um prédio de servidores, com uma cópia ao lado.*
 O aplicativo sai da lan house e vai pra um servidor de verdade, com cópia.
 *As notas rodando pelas lojas da rua, mais rápido que na parte 4.*
-E todo esse dinheiro novo... roda no bairro.
+E o dinheiro novo... roda no bairro.
 
 **105-130 s: o outro lado (lado B, só no roteiro)**
-*O tapa-olho mede: a pupila do vereador, tranquila.*
+*O tapa-olho mede, com a etiqueta PSICOLOGIA: a pupila do vereador, tranquila.*
 Mas... o tapa-olho via outra coisa.
 *Ele diz "a senha fica com a prefeitura": a pupila dele dobra. Pausa curta, som de batida.*
 Quando o vereador falou "a senha fica com a prefeitura"... a pupila dele dobrou.
 *A senha "IVOU" na tela do servidor vira "PREFEITURA".*
 Quem paga a conta manda no dinheiro.
-*Cartão: uma urna e uma nota. Fonte no alto por 3 s.*
+*Cartão com a etiqueta DIREITO: uma urna e uma nota. Fonte no alto por 3 s.*
 E em ano de eleição, a lei proíbe a prefeitura de criar benefício novo. Porque dinheiro na mão, perto da urna, vira voto.
 *O retrato do prefeito na parede troca por outro; a Curva no celular fica cinza.*
 E se o prefeito mudar... quem garante que a Curva continua?
@@ -84,13 +85,13 @@ O Ivou fez a cara de paisagem: "vou pensar." Agora ele tem resposta pra tudo... 
 E você? Deixaria a prefeitura pagar o teu bairro... se a senha ficasse com ela?
 
 **148-170 s: gancho da parte 6 (um passo antes da resposta)**
-*O tapa-olho apita. Janela no canto: a câmera do robozinho, na lan house, mostra a tela do servidor: "NOVO ACESSO: ADMIN · celular · centro".*
+*O tapa-olho apita. Janela no canto: a câmera do robozinho, na lan house, mostra a tela do servidor: "NOVO ACESSO: ADMIN · celular · centro", com a etiqueta SEGURANÇA DA INFORMAÇÃO.*
 Aí o tapa-olho apitou. Na lan house, o robozinho viu no servidor: alguém entrou como administrador. De um celular... aqui no centro.
 *Close no Ivou. Ao fundo, o celular do vereador aceso na mesa. Do lado, a Nara guardando o celular no bolso.*
 Só o Ivou tinha a senha. Então... quem deu? Segue aí, na parte seis.
 
 ## Contagem
-- Cerca de 470 palavras faladas. Na parte 4, o Mário leu 448 palavras em 164,8 s (2,72 por segundo): aqui dá uns 2 min 53 s, mais uns 2 s de silêncio no final ≈ 2 min 55 s. Fica abaixo dos 3 min, mas justo: se a narração passar, corto a frase "Agora ele tem resposta pra tudo...". Os tempos de cada bloco são aproximados e serão acertados pela narração.
+- Cerca de 475 palavras faladas. Na parte 4, o Mário leu 448 palavras em 164,8 s (2,72 por segundo): aqui dá uns 2 min 55 s, mais uns 2 s de silêncio no final ≈ 2 min 57 s. Fica abaixo dos 3 min, mas justo: se a narração passar, corto a frase "Agora ele tem resposta pra tudo...". Os tempos de cada bloco são aproximados e serão acertados pela narração.
 - Lado bom (~25 s, 3 pontos): renda todo mês pra todo mundo (Maricá, fato real), servidor de verdade com cópia de segurança (resolve o "computador só" da parte 4), dinheiro novo rodando no bairro. Lado ruim (~25 s, 3 pontos): quem paga manda (a senha vai pra prefeitura), a lei eleitoral (fato real) e a troca de prefeito. Consequência mostrada como fato, sem dizer quem tem razão.
 - Re-ganchos: o recibo (0 s), o convite (12 s), "como ler alguém" (22 s), o tapa-olho (30 s), a quebra (60 s), a proposta (80 s), "Mas..." (106 s), a pupila dobrando (110 s), o alerta (148 s).
 
@@ -100,6 +101,7 @@ Só o Ivou tinha a senha. Então... quem deu? Segue aí, na parte seis.
 - **Cirurgia à distância (2001):** na "Operação Lindbergh", um cirurgião em Nova York tirou a vesícula de uma paciente em Estrasburgo, na França, controlando um robô.
 - **Pupila e esforço:** desde os anos 1960 (Hess; Kahneman e Beatty), estudos mostram que a pupila aumenta quando a pessoa faz esforço mental. Isso mostra esforço ou emoção, não o que a pessoa pensa.
 - **Chip no cérebro (2024):** o primeiro paciente da Neuralink, paralisado do pescoço pra baixo, moveu o cursor do computador só com o pensamento.
+- **Áreas do conhecimento:** a lista de áreas do tapa-olho é a do dono; o vídeo não afirma que um aparelho de verdade domina todas (isso é a ficção da quebra de limites).
 - **Conhecimento no bolso:** a Wikipédia em inglês, só com texto, ocupa dezenas de gigabytes e cabe num cartão de memória comum de hoje (versões offline como o Kiwix); modelos pequenos de IA rodam em celulares sem internet.
 - **Maricá:** a renda básica da cidade é paga em mumbuca e atende cerca de 93 mil pessoas (UFMG/Cedeplar, 2024).
 - **Lei eleitoral:** no ano da eleição, a lei 9.504/97 (art. 73, § 10) proíbe a distribuição gratuita de bens, valores ou benefícios pela administração pública, com exceção de calamidade e de programas já previstos em lei e em execução no ano anterior.
