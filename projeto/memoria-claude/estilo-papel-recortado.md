@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 8fc68c37-36da-4add-9f1f-f06811d8afb3
-  modified: 2026-12-06T16:50:32.300Z
+  modified: 2026-12-07T23:30:00.000Z
 ---
 
 O dono mandou 4 vídeos de referência e pediu análise quadro a quadro + "se inspire nesse mesmo estilo" (06/12/2026).
@@ -14,4 +14,4 @@ O dono mandou 4 vídeos de referência e pediu análise quadro a quadro + "se in
 - Ele mesmo disse que ainda há coisas a melhorar, sem dizer quais: perguntar no próximo vídeo.
 
 **Why:** ele quer anatomia humana normal, mas chapada/2.5D, no visual das referências.
-**How to apply:** só técnicas das referências (nunca personagens, nomes ou o @ delas); legendas continuam em 10–62 % (as referências usam 74 %). Modelos de vídeo completo: `projeto/davi-parte9/` e `projeto/ivou-parte4/` (06/12/2026). Lições do Ivou 4: nas fotos de teste, rosto em close fica com o centro acima de ~55 % da altura (abaixo disso some atrás da descrição do TikTok); texto escuro nos quadros vai sem contorno e com 44 px ou mais; legenda ganha um fundo escuro translúcido quando passa por cima de placas de loja; modelo .glb (a van) pode ser bem maior do que parece: conferir no quadro. O aviso "npm notice" no log do render é inofensivo. Ver [[usuario-criador-de-videos]] e [[kit-para-compartilhar]].
+**How to apply:** só técnicas das referências (nunca personagens, nomes ou o @ delas); legendas continuam em 10–62 % (as referências usam 74 %). Modelos de vídeo completo: `projeto/davi-parte9/` e `projeto/ivou-parte4/` (06/12/2026). Lições do Ivou 4: nas fotos de teste, rosto em close fica com o centro acima de ~55 % da altura (abaixo disso some atrás da descrição do TikTok); texto escuro nos quadros vai sem contorno e com 44 px ou mais; legenda ganha um fundo escuro translúcido quando passa por cima de placas de loja; modelo .glb (a van) pode ser bem maior do que parece: conferir no quadro. O aviso "npm notice" no log do render é inofensivo. Lições do Ivou 5 (07/12/2026): a sombra de contato usa mistura multiply, então o canvas dela precisa de fundo BRANCO (transparente vira quadrado escuro); pra subir um rosto na tela, BAIXAR o y do ponto que a câmera olha; HUD preso num objeto 3D usa `project()` do story.ts; uma sala dentro de outro cenário (o 2º andar do prédio) pode ser montada no mesmo grupo da rua; transição de câmera que passa pela cabeça de alguém vira corte seco (`cut: true`). Acessório tecnológico no rosto: o dono quer a tecnologia escondida (tapa-olho de pirata, sem fio nem botão à mostra). Ver [[usuario-criador-de-videos]] e [[kit-para-compartilhar]].

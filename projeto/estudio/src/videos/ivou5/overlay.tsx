@@ -237,10 +237,10 @@ const Insert: React.FC<{ ins: Ins; f: number; a: number; b: number }> = ({ ins, 
         {e1 > 0.02 && <g transform="translate(700 120)" opacity={e1}><rect x={-150} y={-70} width={300} height={150} rx={16} fill="#a9d4f5" stroke={INK} strokeWidth={6} />
           <rect x={-150} y={30} width={300} height={50} fill="#8a8c96" /><rect x={-120} y={-30} width={70} height={60} fill="#f3d36b" stroke={INK} strokeWidth={4} /><rect x={-20} y={-45} width={80} height={75} fill="#e89aa8" stroke={INK} strokeWidth={4} />
           <Txt x={0} y={135} s={48} c={INK}>A RUA</Txt></g>}
-        {e2 > 0.02 && <g transform="translate(700 345)" opacity={e2}><rect x={-150} y={-70} width={300} height={150} rx={16} fill="#0f1a2a" stroke={INK} strokeWidth={6} />
+        {e2 > 0.02 && <g transform="translate(700 330)" opacity={e2}><rect x={-150} y={-70} width={300} height={150} rx={16} fill="#0f1a2a" stroke={INK} strokeWidth={6} />
           {["72 BPM", "x: 12,4", "OK ✓"].map((l, i) => <text key={i} x={-125} y={-25 + i * 42} fontFamily="Consolas, monospace" fontWeight={700} fontSize={32} fill={TEAL}>{l}</text>)}
           <Txt x={0} y={135} s={48} c={INK}>OS DADOS</Txt></g>}
-        {helm > 0.02 && <g transform="translate(700 585) scale(0.8)" opacity={helm}>
+        {helm > 0.02 && <g transform="translate(700 548) scale(0.72)" opacity={helm}>
           <path d="M -90 10 C -90 -80 90 -80 90 10 L 90 40 L -90 40 Z" fill="#5e6b4a" stroke={INK} strokeWidth={6} />
           <rect x={10} y={0} width={46} height={36} rx={6} fill="#7fd8ff" stroke={INK} strokeWidth={5} opacity={0.9} />
           <Txt x={0} y={100} s={46} c="#3d5a3d">CAPACETE DE PILOTO</Txt>
