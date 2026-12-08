@@ -27,6 +27,25 @@ a frente da casa da Dona Cida e mais casas em volta ("não limite como se fosse 
 - **Fotos rápidas**: `PROPS='{"fotos":["casa.quarto","esconderijo.telas",{"pos":[..],"look":[..],"fov":50,"horario":"noite","alcapao":1}]}'`
   com `COMP=IvouMundo`: o quadro N mostra a foto N.
 
+## Versão 3 (08/12/2026): os arredores (o bairro não acaba mais)
+O dono pediu casas também em volta, não só em linha reta, e que a rua não terminasse no bairro do Ivou: "a estrada tem
+que seguir reto até outro bairro", com lógica da vida real. Entrou (`arredores.ts` + `terreno.ts`, vias em `mapa.ts`):
+- **Vias com nome** (`VIAS` em `mapa.ts`, cada uma uma linha [x, z]): viram pista, calçada com meio-fio, faixa, postes
+  com luz e fios, e casas dos dois lados, viradas para a rua, seguindo as curvas (com fundação de bloco onde o chão cai).
+  Uma casa nunca cruza outra nem fica em cima de rua (`Lotes`).
+- **Estrada da Serra**: a Rua da Esperança segue a oeste, passa num vão cortado na serra (com defensa) e chega à
+  **Vila São Pedro**, o bairro vizinho (grade girada, 7 ruas, igreja matriz com praça, banca e pipoqueiro). Na saída do
+  bairro: posto de gasolina com conveniência, borracharia e placas.
+- **Ladeira do Morro** (continua a Travessa do Morro, em zigue-zague no morro de trás) e **Escadaria São Jorge**
+  (continua a Rua São Jorge no morro da frente), as duas com casas dos lados.
+- **Avenida**: Rua do Comércio e Rua das Flores cortam as quadras; a Rua de Trás e a de Cima continuam até o centro.
+- **Rodovia**: depois do centro a avenida vira rodovia, com galpões (material de construção, oficina, transportadora).
+- **Terreno** (`ALT` em `terreno.ts`): cada via aplaina o morro em volta dela; use sempre `ALT(x, z)` para pôr algo no chão.
+- Câmeras novas: `bairro.estrada`, `estrada.posto`, `estrada.corte`, `bairro.ladeira`, `bairro.escadaria`,
+  `avenida.ruaComercio`, `rodovia`, `vila.aereo`, `vila.igreja`, `vila.rua`.
+- Corrigido: as casas da Rua de Trás e da de Cima ficavam por cima do campinho e da praça.
+- Uma foto agora leva uns 20 s (o mundo ficou maior). A distância de visão passou para 1700 m e o céu para 800 m.
+
 ## Arquivos
 - `mapa.ts`: o mapa em metros e tudo o que tem nome.
   - **LUGARES**: onde os bonecos ficam, com os pés no chão. Exemplos: `lan.bancada`, `rua.portaLan`, `sala.janela`, `escritorio.vereador`.
@@ -48,7 +67,7 @@ a frente da casa da Dona Cida e mais casas em volta ("não limite como se fosse 
     - acende a luz da região onde a câmera está;
     - aplica o `estado`: hora (dia, tarde, noite), porta da lan, carro, robô, usuário do servidor, app da Curva, retrato e janela do Ivou;
     - devolve o ponto de foco.
-- `pecas.ts` (materiais, `Obra`), `texturas.ts` (texturas pintadas), `casas.ts` (gerador de casas), `bairro.ts` (o bairro inteiro, a casa do Ivou, o esconderijo, a Dona Cida, o morro).
+- `pecas.ts` (materiais, `Obra`), `texturas.ts` (texturas pintadas), `casas.ts` (gerador de casas), `bairro.ts` (o bairro inteiro, a casa do Ivou, o esconderijo, a Dona Cida, o morro), `terreno.ts` (altura do chão e vias amostradas), `arredores.ts` (estrada, vila vizinha, ladeira, escadaria, ruas da avenida, rodovia).
 - Texturas e modelos novos em `public/mundo-ivou/` (ambientCG, Poly Haven e Kenney, todos CC0).
 - `Passeio.tsx`: composição **IvouMundo** (91 s), um voo sem corte por todos os lugares, com o nome de cada um.
 
@@ -63,7 +82,7 @@ a frente da casa da Dona Cida e mais casas em volta ("não limite como se fosse 
 - Dentro de um cômodo, a sombra do sol só começa abaixo do teto (`TETO` em `mundo.ts`). Por isso o prédio de cima não escurece a sala.
 - Câmera nunca olhando reto pra cima ou pra baixo (o "olhar" trava): incline um pouco pro lado.
 - Árvores do Kenney saem como cristais azuis neste estilo: use `arvore()` do `bairro.ts`.
-- A distância de visão é sempre 800 m. Com menos, o céu some e vira faixa preta (aconteceu olhando a rua de dentro da lan).
+- A distância de visão é 1700 m (céu de raio 800). Com menos, o céu some e vira faixa preta (aconteceu olhando a rua de dentro da lan).
 
 ## Fotos e prévia
 - Fotos: em `projeto/estudio`, rodar `COMP=IvouMundo node scripts/bridge-stills.mjs out/mundo/<nome> <quadros> 0.35` (com `CHROME` apontando pro Chrome).

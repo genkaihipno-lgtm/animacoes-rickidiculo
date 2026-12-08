@@ -348,7 +348,7 @@ export class MundoIvou {
   // ======================= CHÃO, CÉU E A RUA INTEIRA (do bairro até o centro) =======================
   private buildChao(P: THREE.Group) {
     this.skyMat = new THREE.MeshBasicMaterial({ map: this.skies.dia, side: THREE.BackSide, fog: false });
-    const sky = new THREE.Mesh(new THREE.SphereGeometry(420, 48, 24), this.skyMat); sky.position.set(180, -20, 0); noink(sky); P.add(sky);
+    const sky = new THREE.Mesh(new THREE.SphereGeometry(800, 48, 24), this.skyMat); sky.position.set(200, -20, 0); noink(sky); P.add(sky);
   }
 
   // ======================= PEÇAS DO BAIRRO QUE MUDAM OU QUE AS PARTES 4 E 5 JÁ USAVAM (o resto: bairro.ts) =======================
@@ -539,7 +539,7 @@ export class MundoIvou {
   update(cam: THREE.PerspectiveCamera, c: { pos: V3; look: V3; fov: number; roll?: number }, t: number, elenco: CastItem[] = [], efeitos: FxItem[] = [], est: Estado = {}) {
     cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(c.roll ?? 0);
     const reg = regiao(c.pos), inside = reg !== "rua";
-    cam.fov = c.fov; cam.near = 0.03; cam.far = 800; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    cam.fov = c.fov; cam.near = 0.03; cam.far = 1700; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     cam.layers.enable(NOINK);
     const focus = new THREE.Vector3(...(est.foco ?? c.look));
 

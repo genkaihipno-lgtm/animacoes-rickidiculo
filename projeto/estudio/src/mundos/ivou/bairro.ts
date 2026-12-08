@@ -6,9 +6,11 @@ import { Obra, hh, pick, lam, noink, glowMat, box } from "./pecas";
 import { casa, sorteia, janela, grades, portaCasa, caixaDagua, varal, antena, arCondicionado, materiais, Casa, CORES } from "./casas";
 import * as TX from "./texturas";
 import type { Kit } from "./mundo";
+import { ALT, naVia } from "./terreno";
+import { construirArredores, Lotes, retXZ } from "./arredores";
 import {
   V3, SHOPS, HOUSE, POSTE, POSTE2, SPY, LAN, LAN_DOOR, WIN_Q, PORTA_CASA, QUARTO, CORREDOR, SALA_CASA, ALCAPAO, ESCONDERIJO,
-  CIDA, CADEIRA_CIDA, TRAVESSAS, RUA_TRAS, RUA_CIMA, RUA_NOME, QUADRAS, PRACA, CAMPINHO, PONTO_ONIBUS,
+  CIDA, CADEIRA_CIDA, TRAVESSAS, RUA_TRAS, RUA_CIMA, RUA_NOME, QUADRAS, PRACA, CAMPINHO, PONTO_ONIBUS, VILA, RESERVAS,
 } from "./mapa";
 
 /** pôr um modelo com a base no chão, ajustado ao tamanho [x, y, z] (em metros, no mundo, depois do giro ry) */
@@ -38,20 +40,11 @@ export function arvore(o: Obra, x: number, y: number, z: number, h: number, seed
   }
 }
 
-const ALT = (x: number, z: number) => { // altura do morro (atrás z < -38, na frente z > 36)
-  const sm = (a: number, b: number, v: number) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
-  const n = Math.sin(x * 0.045) * 2.2 + Math.sin(x * 0.11 + z * 0.07) * 1.3 + Math.sin(z * 0.09) * 1.0;
-  const oeste = x < 34 ? sm(34, -70, x) * (26 + n * 2) : 0;
-  if (oeste > 0) return oeste + (z < -36 ? sm(-38, -125, z) * 30 : z > 34 ? sm(36, 120, z) * 16 : 0);
-  if (z < -36) return sm(-38, -125, z) * (30 + n * 2.5) + Math.max(0, n) * sm(-38, -55, z);
-  if (z > 34) return sm(36, 120, z) * (16 + n * 1.5) + Math.max(0, n * 0.6) * sm(36, 50, z);
-  return 0;
-};
-
 export function construirBairro(P: THREE.Group, kit: Kit, putFit: PutFit): Bairro {
   const o = new Obra(materiais(kit));
   const fios: { pos: V3; anchors: V3[] }[] = [];
   const anchors: V3[] = [];
+  const lotes = new Lotes();
   const toWorld = (local: [number, number, number], x: number, z: number, ry: number): V3 => {
     const v = new THREE.Vector3(...local).applyAxisAngle(new THREE.Vector3(0, 1, 0), ry); return [v.x + x, v.y, v.z + z];
   };
@@ -61,6 +54,7 @@ export function construirBairro(P: THREE.Group, kit: Kit, putFit: PutFit): Bairr
     let a: [number, number, number] = [0, 0, 0];
     o.em(x, 0, zf, ry, () => { a = casa(o, s); });
     anchors.push(toWorld(a, x, zf, ry));
+    lotes.add(viradaPara === 1 ? retXZ(x0, zf - s.d, x0 + s.w, zf) : retXZ(x0, zf, x0 + s.w, zf + s.d));
   };
   /** enche uma fileira de casas sorteadas de xa a xb */
   const fileira = (xa: number, xb: number, zf: number, vira: 1 | -1, d: number, seed: number, det = 1, cantos = true) => {
@@ -77,9 +71,9 @@ export function construirBairro(P: THREE.Group, kit: Kit, putFit: PutFit): Bairr
 
   // =============== CHÃO: terra (com o buraco do porão do Ivou), morros, asfalto, calçadas, meio-fio ===============
   const H = { x0: HOUSE.x0, x1: HOUSE.x1, z0: HOUSE.z0, z1: -4.0 };
-  for (const [a, b, c, d] of [[36, 560, -36, H.z0], [-200, 560, H.z1, 34], [-200, H.x0, H.z0, H.z1], [H.x1, 560, H.z0, H.z1]]) o.floor("terra", a, c, b, d, -0.01);
-  for (const [x0, x1, z0, z1] of [[-120, 480, -160, -36], [-120, 480, 34, 160], [-120, 36, -36, 34]]) {
-    const g = new THREE.PlaneGeometry(x1 - x0, Math.abs(z1 - z0), Math.round((x1 - x0) / 5), Math.round((z1 - z0) / 4)).rotateX(-Math.PI / 2).translate((x0 + x1) / 2, 0, (z0 + z1) / 2);
+  for (const [a, b, c, d] of [[36, 780, -36, H.z0], [36, 780, H.z1, 34], [36, H.x0, H.z0, H.z1], [H.x1, 780, H.z0, H.z1]]) o.floor("terra", a, c, b, d, -0.01);
+  for (const [x0, x1, z0, z1] of [[-380, 800, -170, -36], [-380, 800, 34, 170], [-380, 36, -36, 34]]) {
+    const g = new THREE.PlaneGeometry(x1 - x0, Math.abs(z1 - z0), Math.round((x1 - x0) / 2.5), Math.round((z1 - z0) / 2.5)).rotateX(-Math.PI / 2).translate((x0 + x1) / 2, 0, (z0 + z1) / 2);
     const p = g.getAttribute("position"); for (let i = 0; i < p.count; i++) p.setY(i, ALT(p.getX(i), p.getZ(i)) - 0.02);
     g.computeVertexNormals(); o.geo("grama", g);
   }
@@ -90,7 +84,7 @@ export function construirBairro(P: THREE.Group, kit: Kit, putFit: PutFit): Bairr
   // calçadas (base) e meio-fio, em pedaços entre as ruas
   const xs: [number, number][] = [[40, 80.2], [86.2, 124.2], [130.2, 150]];
   const calc = (x0: number, z0: number, x1: number, z1: number) => { o.box("calc|concreto", x0, 0, z0, x1, 0.12, z1); };
-  for (const [a, b] of [[40, 80.2], [86.2, 124.2], [130.2, 320]] as [number, number][]) { calc(a, -4, b, -2.2); calc(a, 4.2, b, 6); o.box("cor|#d8d6cf", a, 0, -2.3, b, 0.14, -2.2); o.box("cor|#d8d6cf", a, 0, 4.2, b, 0.14, 4.3); }
+  for (const [a, b] of [[40, 80.2], [86.2, 124.2], [130.2, 169], [175, 201], [207, 320]] as [number, number][]) { calc(a, -4, b, -2.2); calc(a, 4.2, b, 6); o.box("cor|#d8d6cf", a, 0, -2.3, b, 0.14, -2.2); o.box("cor|#d8d6cf", a, 0, 4.2, b, 0.14, 4.3); }
   for (const r of [RUA_TRAS, RUA_CIMA]) for (const [a, b] of xs) { calc(a, r.z1, b, r.z1 + 1.8); calc(a, r.z0 - 1.8, b, r.z0); o.box("cor|#d8d6cf", a, 0, r.z1, b, 0.14, r.z1 + 0.1); o.box("cor|#d8d6cf", a, 0, r.z0 - 0.1, b, 0.14, r.z0); }
   for (const t of TRAVESSAS) for (const [z0, z1] of [[-36, RUA_TRAS.z0], [RUA_TRAS.z1, -2.2], [4.2, RUA_CIMA.z0], [RUA_CIMA.z1, 34]] as [number, number][]) {
     calc(t.x0 - 1.8, z0, t.x0, z1); calc(t.x1, z0, t.x1 + 1.8, z1); o.box("cor|#d8d6cf", t.x0 - 0.1, 0, z0, t.x0, 0.14, z1); o.box("cor|#d8d6cf", t.x1, 0, z0, t.x1 + 0.1, 0.14, z1);
@@ -159,11 +153,14 @@ export function construirBairro(P: THREE.Group, kit: Kit, putFit: PutFit): Bairr
   fileira(40, 78.4, -4, 1, 6, 11); fileira(40, 78.4, 6, -1, 6, 12);
   // rua de trás: lado da quadra (virado para -z) e lado de lá (virado para +z)
   for (const [i, [a, b]] of QUADRAS.entries()) {
-    fileira(a, b, RUA_TRAS.z1 + 1.8, -1, 6.2, 20 + i); fileira(a, b, RUA_TRAS.z0 - 1.8, 1, 7, 30 + i);
-    fileira(a, b, RUA_CIMA.z0 - 1.8, 1, 5.8, 40 + i); fileira(a, b, RUA_CIMA.z1 + 1.8, -1, 7, 50 + i);
+    // na última quadra o lado de dentro é o campinho (atrás) e a praça (na frente): ali não tem casa
+    if (i < 2) fileira(a, b, RUA_TRAS.z1 + 1.8, -1, 6.2, 20 + i);
+    fileira(a, b, RUA_TRAS.z0 - 1.8, 1, 7, 30 + i);
+    if (i < 2) fileira(a, b, RUA_CIMA.z0 - 1.8, 1, 5.8, 40 + i);
+    fileira(a, b, RUA_CIMA.z1 + 1.8, -1, 7, 50 + i);
   }
   // avenida: até o centro (menos detalhe)
-  fileira(150, 236, -4, 1, 6, 60, 0.4); fileira(150, 236, 6, -1, 6, 61, 0.4);
+  for (const [k, [a, b]] of ([[150, 167.2], [176.8, 199.2], [208.8, 236]] as [number, number][]).entries()) { fileira(a, b, -4, 1, 6, 60 + k * 3, 0.6); fileira(a, b, 6, -1, 6, 61 + k * 3, 0.6); }
   // muros fechando os quintais nas travessas
   for (const [a, b] of QUADRAS) for (const x of [a, b - 0.15]) { o.box("muro|#d8d0c0", x, 0, -13.6, x + 0.15, 2.2, -10); o.box("muro|#d8d0c0", x, 0, 12, x + 0.15, 2.2, 12.2); }
   o.plane("dec|pich|1", 78.47, 1.1, -11.8, 3.0, 1.0, Math.PI / 2);
@@ -257,8 +254,11 @@ export function construirBairro(P: THREE.Group, kit: Kit, putFit: PutFit): Bairr
   putFit("sub/planter.glb", 104.85, 0.12, -3.75, [0.9, 0.6, 0.5], 0);
   for (const [x, z] of [[103.2, -2.75], [123.6, 5.3], [131, -2.8], [86.8, 5.2]] as [number, number][]) putFit("furn/trashcan.glb", x, 0.12, z, [0.45, 0.8, 0.45], 0);
 
+  // =============== ARREDORES: estrada até a Vila São Pedro, ladeira, escadaria, ruas da avenida, rodovia ===============
+  construirArredores(o, P, putFit, lotes, arvore);
+
   // =============== MORROS: casinhas (instâncias) e mato ===============
-  construirMorro(P);
+  construirMorro(P, lotes);
 
   o.entrega(P);
   return { door, ...casaIvou, ...esc };
@@ -438,20 +438,28 @@ function construirCida(o: Obra, P: THREE.Group, putFit: PutFit) {
 }
 
 // ======================= MORROS: casinhas instanciadas, caixas d'água e mato =======================
-function construirMorro(P: THREE.Group) {
+function construirMorro(P: THREE.Group, lotes: Lotes) {
+  const cV = Math.cos(VILA.ang), sV = Math.sin(VILA.ang);
+  const pode = (x: number, z: number, w: number, d: number) => {
+    const u = (x - VILA.cx) * cV + (z - VILA.cz) * sV, v = -(x - VILA.cx) * sV + (z - VILA.cz) * cV;
+    if (Math.abs(u) < VILA.u + 10 && Math.abs(v) < VILA.v + 10) return false;
+    if (RESERVAS.some(([a, b, c, e]) => x > a - 3 && x < c + 3 && z > b - 3 && z < e + 3)) return false;
+    return !naVia(x, z, 3) && lotes.livre(retXZ(x - w / 2 - 0.5, z - d / 2 - 0.5, x + w / 2 + 0.5, z + d / 2 + 0.5));
+  };
   const casas: THREE.Matrix4[] = [], cols: THREE.Color[] = [], caixas: THREE.Matrix4[] = [], matos: THREE.Matrix4[] = [];
   let i = 0;
   const add = (x: number, z: number, maxFl: number) => {
     const w = 3.4 + hh(i) * 2.4, d = 4 + hh(i + 1) * 2.5, fl = 1 + Math.floor(hh(i + 2) * maxFl), h = fl * 2.8;
+    if (!pode(x, z, w, d)) { i++; return; }
     const y = Math.min(ALT(x - w / 2, z - d / 2), ALT(x + w / 2, z + d / 2), ALT(x, z)) - 0.4;
     casas.push(new THREE.Matrix4().compose(new THREE.Vector3(x, y + h / 2, z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), (z < 0 ? 0 : Math.PI) + (hh(i + 3) - 0.5) * 0.12), new THREE.Vector3(w, h, d)));
     cols.push(new THREE.Color(pick(CORES.concat(["#c9a27a", "#d8c0a0", "#b9b2a6"]), hh(i + 4))).multiplyScalar(1.05));
     if (hh(i + 5) > 0.35) caixas.push(new THREE.Matrix4().compose(new THREE.Vector3(x + (hh(i + 6) - 0.5) * w * 0.6, y + h + 0.35, z), new THREE.Quaternion(), new THREE.Vector3(1, 1, 1)));
     i++;
   };
-  for (let z = -42; z > -150; z -= 5.6) for (let x = 20; x < 330; x += 5.2) { const k = hh(x * 3.1 + z * 7.7); if (k < 0.22) { if (k < 0.12) matos.push(new THREE.Matrix4().compose(new THREE.Vector3(x, ALT(x, z) + 1.2, z), new THREE.Quaternion(), new THREE.Vector3(1.6 + k * 8, 1.6 + k * 6, 1.6 + k * 8))); continue; } add(x + (k - 0.5) * 2, z + (hh(x + z) - 0.5) * 2, z > -60 ? 3 : 2); }
-  for (let z = 40; z < 140; z += 6) for (let x = 20; x < 330; x += 5.6) { const k = hh(x * 5.3 + z * 3.1); if (k < 0.35) { if (k < 0.2) matos.push(new THREE.Matrix4().compose(new THREE.Vector3(x, ALT(x, z) + 1.2, z), new THREE.Quaternion(), new THREE.Vector3(1.8 + k * 8, 1.8 + k * 6, 1.8 + k * 8))); continue; } add(x + (k - 0.5) * 2, z, 2); }
-  for (let x = 30; x > -90; x -= 5.4) for (let z = -34; z < 34; z += 5.8) { const k = hh(x * 2.3 + z * 5.1); if (k < 0.3) { if (k < 0.15) matos.push(new THREE.Matrix4().compose(new THREE.Vector3(x, ALT(x, z) + 1.2, z), new THREE.Quaternion(), new THREE.Vector3(1.8 + k * 8, 1.8 + k * 6, 1.8 + k * 8))); continue; } if (ALT(x, z) > 0.8) add(x, z, 2); }
+  for (let z = -42; z > -150; z -= 5.6) for (let x = -360; x < 520; x += 5.2) { const k = hh(x * 3.1 + z * 7.7); if (k < 0.22) { if (k < 0.12 && pode(x, z, 3, 3)) matos.push(new THREE.Matrix4().compose(new THREE.Vector3(x, ALT(x, z) + 1.2, z), new THREE.Quaternion(), new THREE.Vector3(1.6 + k * 8, 1.6 + k * 6, 1.6 + k * 8))); continue; } add(x + (k - 0.5) * 2, z + (hh(x + z) - 0.5) * 2, z > -60 ? 3 : 2); }
+  for (let z = 40; z < 140; z += 6) for (let x = -360; x < 520; x += 5.6) { const k = hh(x * 5.3 + z * 3.1); if (k < 0.35) { if (k < 0.2 && pode(x, z, 3, 3)) matos.push(new THREE.Matrix4().compose(new THREE.Vector3(x, ALT(x, z) + 1.2, z), new THREE.Quaternion(), new THREE.Vector3(1.8 + k * 8, 1.8 + k * 6, 1.8 + k * 8))); continue; } add(x + (k - 0.5) * 2, z, 2); }
+  for (let x = 30; x > -160; x -= 5.4) for (let z = -34; z < 34; z += 5.8) { const k = hh(x * 2.3 + z * 5.1); if (k < 0.3) { if (k < 0.15 && pode(x, z, 3, 3)) matos.push(new THREE.Matrix4().compose(new THREE.Vector3(x, ALT(x, z) + 1.2, z), new THREE.Quaternion(), new THREE.Vector3(1.8 + k * 8, 1.8 + k * 6, 1.8 + k * 8))); continue; } if (ALT(x, z) > 0.8) add(x, z, 2); }
   const wall = lam("mi_casinha", { map: TX.casinhaTex() }), roof = lam("mi_casinhaLaje", { color: "#9a968e" });
   const g = new THREE.BoxGeometry(1, 1, 1);
   const im = new THREE.InstancedMesh(g, [wall, wall, roof, roof, wall, wall], casas.length);

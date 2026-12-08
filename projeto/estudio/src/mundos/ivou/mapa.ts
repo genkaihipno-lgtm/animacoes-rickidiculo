@@ -46,6 +46,56 @@ export const QUADRAS: [number, number][] = [[40, 78.4], [88, 122.4], [132, 150]]
 export const PRACA = { x0: 132, x1: 150, z0: 6, z1: 18 };
 export const CAMPINHO = { x0: 132, x1: 150, z0: -20, z1: -4 };
 export const PONTO_ONIBUS: V3 = [141, 0.12, 5.0];
+
+// ---------------- ARREDORES: as vias que saem do bairro (cada uma é uma linha [x, z] no chão) ----------------
+// A Rua da Esperança não acaba no bairro: a oeste vira a ESTRADA DA SERRA, que passa no vão entre os morros e chega na
+// VILA SÃO PEDRO (o bairro vizinho, com a igreja); a leste passa pela avenida e pelo centro e segue para a RODOVIA.
+// A Travessa do Morro sobe o morro de trás como LADEIRA (com casas dos dois lados); a Rua São Jorge vira ESCADARIA no
+// morro da frente. Na avenida, a Rua do Comércio e a Rua das Flores cortam as quadras, e a Rua de Trás e a de Cima continuam.
+/** tipo: como a via é feita; pronta: já existe no bairro (feita à mão), só conta para não pôr casa em cima;
+ *  meia: meia largura da pista; calc: largura da calçada; plano/queda: quanto o morro é aplainado em volta (m);
+ *  zero: a via fica no nível 0 (a estrada corta o morro); casas: pôr casas dos dois lados (seed) */
+export type Via = {
+  nome: string; pts: [number, number][]; meia: number; tipo: "asfalto" | "concreto" | "escada";
+  calc?: number; plano?: number; queda?: number; zero?: boolean; pronta?: boolean; casas?: number; det?: number; suave?: boolean;
+};
+/** a Vila São Pedro (bairro vizinho): grade girada, centro em (cx, cz), eixo principal no ângulo ang */
+export const VILA = { cx: -245, cz: 0, ang: 0.25, u: 92, ruas: [-26, 0, 26], cruzes: [-66, -22, 22, 66], v: 40, nome: "VILA SÃO PEDRO" };
+export const vilaPt = (u: number, v: number): [number, number] => {
+  const c = Math.cos(VILA.ang), s = Math.sin(VILA.ang);
+  return [VILA.cx + u * c - v * s, VILA.cz + u * s + v * c];
+};
+/** a igreja e a praça da vila ocupam a quadra entre as cruzes -22 e 22, acima da rua principal */
+export const IGREJA = { u0: -18, u1: 18, v0: 4.5, v1: 21.5 };
+const viasVila = (): Via[] => {
+  const out: Via[] = [];
+  VILA.ruas.forEach((v, i) => out.push({ nome: i === 1 ? "RUA PRINCIPAL" : i === 0 ? "RUA DO CRUZEIRO" : "RUA DA MATRIZ", pts: [vilaPt(-VILA.u, v), vilaPt(VILA.u, v)], meia: i === 1 ? 3.4 : 3, tipo: "asfalto", plano: 9, queda: 16, casas: 700 + i, det: 0.6 }));
+  VILA.cruzes.forEach((u, i) => out.push({ nome: ["RUA SÃO JOÃO", "RUA DAS PALMEIRAS", "RUA DA ESCOLA", "RUA DO SOL"][i], pts: [vilaPt(u, -VILA.v), vilaPt(u, VILA.v)], meia: 2.8, tipo: "asfalto", plano: 9, queda: 16, casas: 720 + i, det: 0.6 }));
+  return out;
+};
+const E0 = vilaPt(VILA.u, 0);
+export const ESTRADA: Via = { nome: "ESTRADA DA SERRA", pts: [[41, 1], [12, 1], [-25, 1.5], [-62, 4], [-100, 8], [-130, 13], [E0[0] + 4, E0[1] + 1]], meia: 3.4, tipo: "asfalto", calc: 0.8, plano: 12, queda: 38, zero: true, suave: true };
+export const LADEIRA: Via = { nome: "LADEIRA DO MORRO", pts: [[83.2, -35], [83.2, -45], [91, -54], [110, -59], [132, -63], [147, -71], [141, -80], [118, -85], [95, -89], [80, -97], [87, -107], [110, -112], [136, -115]], meia: 2.7, tipo: "concreto", calc: 1.0, plano: 4.5, queda: 8, casas: 600, det: 0.7, suave: true };
+export const ESCADARIA: Via = { nome: "ESCADARIA SÃO JORGE", pts: [[127.2, 33.6], [127.2, 50], [125.4, 62], [127.6, 76], [127.6, 86]], meia: 1.25, tipo: "escada", calc: 0.25, plano: 2.2, queda: 6, casas: 640, det: 0.7, suave: true };
+export const RODOVIA: Via = { nome: "RODOVIA", pts: [[318, 1], [560, 1]], meia: 3.2, tipo: "asfalto", calc: 1.8 };
+export const VIAS: Via[] = [
+  // as que já existem (feitas à mão em bairro.ts)
+  { nome: "RUA DA ESPERANÇA", pts: [[40, 1], [320, 1]], meia: 3.2, tipo: "asfalto", calc: 1.8, pronta: true },
+  ...TRAVESSAS.map((t): Via => ({ nome: t.nome, pts: [[(t.x0 + t.x1) / 2, -36], [(t.x0 + t.x1) / 2, 34]], meia: 3, tipo: "asfalto", calc: 1.8, pronta: true })),
+  { nome: RUA_TRAS.nome, pts: [[40, -24.8], [150, -24.8]], meia: 3, tipo: "asfalto", calc: 1.8, pronta: true },
+  { nome: RUA_CIMA.nome, pts: [[40, 22.8], [150, 22.8]], meia: 3, tipo: "asfalto", calc: 1.8, pronta: true },
+  // as novas
+  ESTRADA, LADEIRA, ESCADARIA, RODOVIA,
+  { nome: RUA_TRAS.nome, pts: [[150, -24.8], [237, -24.8]], meia: 3, tipo: "asfalto", calc: 1.8, casas: 660 },
+  { nome: RUA_CIMA.nome, pts: [[150, 22.8], [237, 22.8]], meia: 3, tipo: "asfalto", calc: 1.8, casas: 670 },
+  { nome: "RUA DO COMÉRCIO", pts: [[172, -34], [172, 34]], meia: 3, tipo: "asfalto", calc: 1.8, casas: 680 },
+  { nome: "RUA DAS FLORES", pts: [[204, -34], [204, 34]], meia: 3, tipo: "asfalto", calc: 1.8, casas: 690 },
+  ...viasVila(),
+];
+/** onde não se põe casa sorteada: praça, campinho, centro, posto, igreja ([x0, z0, x1, z1] no mundo) */
+export const RESERVAS: [number, number, number, number][] = [[132, -20, 150, -4], [132, 6, 150, 18], [236, -40, 312, 40], [4, -18, 30, -4.2]];
+/** o posto de gasolina na saída para a serra (lado de trás da estrada) */
+export const POSTO = { x0: 6, x1: 28, z0: -14, z1: -4.6 };
 export const POSTE: V3 = [110.6, 0.12, -2.55];
 export const POSTE2: V3 = [100.9, 0.12, -2.55];
 /** prédio da frente: a sala vazia do 2º andar (piso em y = 3,3), janela virada para a rua */
@@ -164,6 +214,8 @@ export const turnPara = (id: LugarId, cam: V3) => {
 // ---------------- CAMERAS: pontos de vista prontos ----------------
 export type Cam = { pos: V3; look: V3; fov: number; onde: string };
 const cm = (pos: V3, look: V3, fov: number, onde: string): Cam => ({ pos, look, fov, onde });
+/** ponto no sistema da vila (u ao longo da rua principal, v para o lado da igreja) */
+const vp = (u: number, y: number, v: number): V3 => { const [x, z] = vilaPt(u, v); return [x, y, z]; };
 export const CAMERAS = {
   "bairro.aereo": cm([103, 34, 16], [107, 0, -3], 50, "o bairro visto do alto"),
   "rua.geral": cm([103.5, 1.6, 4.0], [108.5, 1.4, -3.6], 50, "a rua, da calçada da frente: lan e casa do Ivou"),
@@ -192,6 +244,17 @@ export const CAMERAS = {
   "sala.geral": cm([113.4, FL + 1.6, 10.1], [111.6, FL + 0.9, 6.6], 58, "a sala vazia, vista da porta do fundo"),
   "sala.janela": cm([113.2, FL + 1.5, 8.2], [112.0, FL + 1.2, 6.2], 46, "a janela da sala"),
   "centro.aereo": cm([215, 45, 30], [250, 30, 0], 50, "o centro e a torre do vereador"),
+  // arredores
+  "bairro.estrada": cm([62, 24, 20], [-60, 4, 2], 55, "do alto: a Rua da Esperança vira a Estrada da Serra e passa no vão do morro"),
+  "estrada.posto": cm([42, 9, 18], [16, 0.5, -9], 55, "a saída para a serra: o posto e a borracharia"),
+  "estrada.corte": cm([-20, 2.2, -1.2], [-110, 4, 8], 50, "a estrada no corte do morro, indo para a Vila São Pedro"),
+  "bairro.ladeira": cm([150, 42, -36], [106, 12, -86], 55, "a Ladeira do Morro, com casas dos dois lados, vista do alto"),
+  "bairro.escadaria": cm([127.2, 1.9, 29.5], [126.8, 9, 72], 60, "a Escadaria São Jorge, vista de baixo"),
+  "avenida.ruaComercio": cm([172.2, 1.7, -31], [172, 3, 10], 55, "a Rua do Comércio, cortando a avenida"),
+  "rodovia": cm([328, 3.5, 7], [520, 2, -4], 55, "a rodovia saindo da cidade, com os galpões"),
+  "vila.aereo": cm([-150, 62, 80], [-245, 0, 0], 55, "a Vila São Pedro, o bairro vizinho, do alto"),
+  "vila.igreja": cm(vp(26, 5.5, -2.5), vp(0, 7, 13), 62, "a igreja matriz da Vila São Pedro, da rua principal"),
+  "vila.rua": cm(vp(70, 1.7, -1.8), vp(-20, 2.5, 1.5), 55, "a rua principal da Vila São Pedro"),
   "escritorio.geral": cm([252.7, OY + 1.6, 1.9], [249.2, OY + 0.9, -1.0], 64, "o escritório inteiro"),
   "escritorio.mesa": cm([250.9, OY + 1.55, 1.3], [249.6, OY + 1.2, -1.0], 48, "a mesa do vereador"),
   "escritorio.janela": cm([248.0, OY + 1.6, -0.6], [100, 2, 0], 40, "do janelão, o bairro lá longe"),
