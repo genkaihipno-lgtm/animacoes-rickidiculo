@@ -69,7 +69,7 @@ que seguir reto até outro bairro", com lógica da vida real. Entrou (`arredores
     - devolve o ponto de foco.
 - `pecas.ts` (materiais, `Obra`), `texturas.ts` (texturas pintadas), `casas.ts` (gerador de casas), `bairro.ts` (o bairro inteiro, a casa do Ivou, o esconderijo, a Dona Cida, o morro), `terreno.ts` (altura do chão e vias amostradas), `arredores.ts` (estrada, vila vizinha, ladeira, escadaria, ruas da avenida, rodovia).
 - Texturas e modelos novos em `public/mundo-ivou/` (ambientCG, Poly Haven e Kenney, todos CC0).
-- `Passeio.tsx`: composição **IvouMundo** (91 s), um voo sem corte por todos os lugares, com o nome de cada um.
+- `Passeio.tsx`: composição **IvouMundo** (110 s), um voo sem corte por todos os lugares, com o nome de cada um: começa na Vila São Pedro, vem pela Estrada da Serra, passa pela ladeira e pela escadaria e entra no bairro.
 
 ## Como usar numa parte nova
 1. No `story.ts` da parte, monte cada plano com `em(t, "lan.bancada")` ou com um ponto solto, e use `caminho(pontos, t)`.
