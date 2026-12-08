@@ -32,7 +32,7 @@ export type Corpo = { x?: number; y?: number; rot?: number; sx?: number; sy?: nu
 export type Fx = { rastro?: number; linhas?: number; linhasAng?: number; aura?: number; brilhoMao?: number; raio?: number; invis?: number; branco?: number; esticar?: number; zzz?: number; nuvem?: number; cinza?: number };
 export type TipoEvento = "poeira" | "choque" | "rachadura" | "faiscas" | "impacto" | "hitstop" | "tremor" | "pop" | "solta" | "pega" | "estalo";
 /** evento num quadro da ação. Posição: "pes" (padrão), "mao" (mão da frente), "maos", "corpo" */
-export type Evento = { f: number; tipo: TipoEvento; forca?: number; dur?: number; onde?: "pes" | "mao" | "maos" | "corpo"; dir?: number };
+export type Evento = { f: number; tipo: TipoEvento; forca?: number; dur?: number; onde?: "pes" | "pe" | "mao" | "maos" | "corpo"; dir?: number };
 export type Chave2 = { f: number; pose?: Pose; corpo?: Corpo; fx?: Fx; e?: Ease };
 export type Extra = { pose?: Pose; corpo?: Corpo; fx?: Fx };
 export type Acao2 = {
@@ -175,7 +175,7 @@ export const derrapar = (o: { de?: number } = {}): Acao2 => {
 };
 /** subir num degrau, cadeira ou caixa (h m de altura, avança dx m) */
 export const subir = (o: { h?: number; dx?: number } = {}): Acao2 => {
-  const h = (o.h ?? 0.45) * METRO, dx = (o.dx ?? 0.35) * METRO;
+  const h = (o.h ?? 0.45) * METRO, dx = (o.dx ?? 0.55) * METRO;
   return {
     nome: "subir", dur: 40,
     chaves: [K(0, PF()), K(4, PF({ lean: 4, headPitch: -6 })), K(10, PF({ legR: [70, 0.95], lean: 12, fwdL: [35, 50], fwdR: [-25, -10] }), undefined, undefined, E.outQuad),
@@ -199,12 +199,13 @@ export const empurrar = (o: { passo?: number } = {}): Acao2 => {
 export const carregar = (o: { peso?: number; super?: boolean } = {}): Acao2 => {
   const w = clamp(o.peso ?? 0.6, 0, 1), sup = !!o.super, s = sup ? 0.6 : 1 + w * 0.8;
   const pega = Math.round(14 * s), sobe = Math.round(pega + (sup ? 6 : 28 * s));
-  const fim = sup ? P34({ armL: [172, 4], armR: [172, 4], handL: "hold", handR: "hold", lean: -2, legL: [8, 0.05], legR: [8, 0.05] }) : P34({ armL: [24, -100], armR: [24, -100], handL: "hold", handR: "hold", lean: -4 - 4 * w, legL: [9, 0.12 + 0.1 * w], legR: [9, 0.12 + 0.1 * w] });
+  // segurar pelas bordas: as mãos ficam afastadas (a caixa cabe entre elas)
+  const fim = sup ? P34({ armL: [52, 0], armR: [52, 0], fwdL: [172, 172], fwdR: [172, 172], handL: "open", handR: "open", lean: -2, legL: [10, 0.05], legR: [10, 0.05] }) : P34({ armL: [39, -42], armR: [39, -42], handL: "hold", handR: "hold", lean: -4 - 4 * w, legL: [9, 0.12 + 0.1 * w], legR: [9, 0.12 + 0.1 * w] });
   return {
     nome: sup ? "superForca" : "carregar", dur: sobe + 26,
     chaves: [K(0, P34()), K(Math.round(pega * 0.6), P34({ headPitch: -8, lean: 6 })),
-      K(pega, P34({ legL: [16, 0.85], legR: [16, 0.85], lean: 22, armL: [26, 2], armR: [26, 2], handL: "open", handR: "open" }), undefined, undefined, E.inOut),
-      K(pega + 3, P34({ legL: [16, 0.85], legR: [16, 0.85], lean: 22, armL: [28, 2], armR: [28, 2], handL: "hold", handR: "hold" })),
+      K(pega, P34({ legL: [16, 0.85], legR: [16, 0.85], lean: 22, armL: [16, 0], armR: [16, 0], handL: "open", handR: "open" }), undefined, undefined, E.inOut),
+      K(pega + 3, P34({ legL: [16, 0.85], legR: [16, 0.85], lean: 22, armL: [16, 0], armR: [16, 0], handL: "hold", handR: "hold" })),
       K(sobe, fim, { sy: sup ? 1.04 : 1 }, undefined, sup ? E.outBack : E.inOut), K(sobe + 6, undefined, { sy: 1 }), K(sobe + 26, fim)],
     eventos: [{ f: pega + 2, tipo: "pega" }, ...(sup ? [{ f: sobe, tipo: "poeira" as const, forca: 0.8 }, { f: sobe, tipo: "tremor" as const, forca: 0.35 }] : [])],
     extra: (q) => { const esf = !sup && q > pega + 3 && q < sobe + 4 ? (0.6 + w) : 0; return { pose: { lean: esf * (sorteio(3, q) - 0.5) * 3, lift: esf * (sorteio(5, q) - 0.5) * 3 } }; },
@@ -219,13 +220,14 @@ export const arremessar = (): Acao2 => ({
     K(22, PF({ lean: 24, fwdL: [30, 10], fwdR: [-30, -20], handL: "open", legR: [22, 0.35], legL: [30, 0.05] }), undefined, undefined, E.outQuad), K(40, PF(), undefined, undefined, E.inOut)],
   eventos: [{ f: 15, tipo: "solta", onde: "mao" }],
 });
-/** chutar (perna da frente) */
+/** chutar (perna da frente): o pé encosta BAIXO na bola (q9) e a perna continua subindo (follow-through) */
 export const chutar = (): Acao2 => ({
-  nome: "chutar", dur: 36,
+  nome: "chutar", dur: 38,
   chaves: [K(0, PF()), K(7, PF({ legR: [-38, 0.75], lean: 8, fwdL: [45, 60], fwdR: [-35, -20], handL: "fist", handR: "fist" }), undefined, undefined, E.inOut),
-    K(9, PF({ legR: [88, 0], lean: -16, fwdL: [-45, -30], fwdR: [70, 70], handL: "fist", handR: "fist" }), { sx: 1.04 }, { esticar: 1 }, E.inQuad), K(11, undefined, { sx: 1 }, { esticar: 0 }),
-    K(18, PF({ legR: [70, 0.15], lean: -12, fwdL: [-40, -30], fwdR: [60, 60] })), K(26, PF({ legR: [12, 0.3], lean: 2 }), undefined, undefined, E.inOut), K(36, PF(), undefined, undefined, E.outQuad)],
-  eventos: [{ f: 9, tipo: "impacto", forca: 0.35, onde: "pes" }],
+    K(9, PF({ legR: [12, 0.12], lean: -4, fwdL: [-20, -10], fwdR: [50, 50], handL: "fist", handR: "fist" }), { sx: 1.03 }, { esticar: 1 }, E.inQuad),
+    K(12, PF({ legR: [86, 0], lean: -16, fwdL: [-45, -30], fwdR: [70, 70], handL: "fist", handR: "fist" }), { sx: 1 }, { esticar: 0 }, E.outQuad),
+    K(19, PF({ legR: [70, 0.15], lean: -12, fwdL: [-40, -30], fwdR: [60, 60] })), K(28, PF({ legR: [12, 0.3], lean: 2 }), undefined, undefined, E.inOut), K(38, PF(), undefined, undefined, E.outQuad)],
+  eventos: [{ f: 9, tipo: "impacto", forca: 0.35, onde: "pe" }],
 });
 /** tropeçar e cair de cara no chão (fica deitado; depois use `levantarDoChao`) */
 export const tropecar = (): Acao2 => ({
@@ -436,8 +438,8 @@ export type NomeAcaoPlus = keyof typeof ACOES_PLUS;
 
 // ---- desenhar ------------------------------------------------------------------------------------------------------------
 const telas = new Map<string, HTMLCanvasElement>();
-const tela = (w: number, h: number) => {
-  const k = `${w}x${h}`; let c = telas.get(k);
+const tela = (w: number, h: number, tag = "") => {
+  const k = `${w}x${h}${tag}`; let c = telas.get(k);
   if (!c) { c = document.createElement("canvas"); c.width = w; c.height = h; telas.set(k, c); }
   return c;
 };
@@ -454,7 +456,13 @@ export type OpDesenho = {
   /** cor da energia (aura, brilho, raio, rastro) */
   cor?: string; sombra?: boolean; alcanceRaio?: number; seed?: number;
 };
-export type InfoDesenho = { maos: [P2, P2]; cabeca: P2; centro: P2; pes: P2; corpo: Required<Corpo>; fx: Fx; q: number; juntas?: Juntas };
+/** pontos na TELA para prender objetos: `maos` = punhos, `palmas` = meio da mão (onde se segura), `dedos` = ponta dos
+ *  dedos (onde se empurra/toca), `frente` = índice (0/1) da mão e do pé que estão à frente na direção `d`,
+ *  `tornozelos`, `pontasPe` (bico do sapato: onde se chuta), `sola` = altura do chão sob os pés. */
+export type InfoDesenho = {
+  maos: [P2, P2]; palmas: [P2, P2]; dedos: [P2, P2]; cotovelos: [P2, P2]; tornozelos: [P2, P2]; pontasPe: [P2, P2]; frente: 0 | 1; frentePe: 0 | 1;
+  cabeca: P2; centro: P2; pes: P2; corpo: Required<Corpo>; fx: Fx; q: number; d: 1 | -1; juntas?: Juntas;
+};
 
 /** desenha o boneco fazendo a ação no quadro `f` (contado do início dela), com os efeitos.
  *  `x`, `chao` = posição dos pés na tela; `k` = escala do boneco. Devolve onde ficaram as mãos, a cabeça e o centro. */
@@ -505,15 +513,22 @@ export const desenharAcao = (g: CanvasRenderingContext2D, look: PaperLook, o: Op
   const maos: [P2, P2] = Jj ? [tl(Jj.punho[0]), tl(Jj.punho[1])] : [[px - 120 * k, py - 500 * k], [px + 120 * k, py - 500 * k]];
   const cabeca: P2 = Jj ? tl(Jj.cabeca) : [px, py - 800 * k], pes: P2 = [px, py];
   const maoFrente = d > 0 ? (maos[0][0] > maos[1][0] ? maos[0] : maos[1]) : (maos[0][0] < maos[1][0] ? maos[0] : maos[1]);
+  // mão: o antebraço serve de régua (136 px no boneco); palma a ~28, ponta dos dedos a ~78 do punho
+  const cot: [P2, P2] = Jj ? [tl(Jj.cotovelo[0]), tl(Jj.cotovelo[1])] : maos;
+  const ao = (i: 0 | 1, dist: number): P2 => { const [w, e] = [maos[i], cot[i]], L = Math.hypot(w[0] - e[0], w[1] - e[1]) || 1; return [w[0] + ((w[0] - e[0]) / L) * L * (dist / 136), w[1] + ((w[1] - e[1]) / L) * L * (dist / 136)]; };
+  const palmas: [P2, P2] = [ao(0, 28), ao(1, 28)], dedos: [P2, P2] = [ao(0, 80), ao(1, 80)];
+  const tor: [P2, P2] = Jj ? [tl(Jj.tornozelo[0]), tl(Jj.tornozelo[1])] : [pes, pes], joe: [P2, P2] = Jj ? [tl(Jj.joelho[0]), tl(Jj.joelho[1])] : tor;
+  const bico = (i: 0 | 1): P2 => { const L = Math.hypot(tor[i][0] - joe[i][0], tor[i][1] - joe[i][1]) || 1, giro = Math.abs(s.pose.turn ?? 0); return [tor[i][0] + d * L * 0.36 * giro, tor[i][1] + L * 0.12]; };
+  const frente: 0 | 1 = d * (dedos[1][0] - dedos[0][0]) > 0 ? 1 : 0, frentePe: 0 | 1 = d * (tor[1][0] - tor[0][0]) > 0 ? 1 : 0;
   // na frente do corpo: smear, brilho das mãos, raio, Zzz
-  if ((fx.esticar ?? 0) > 0.01) linhasVelocidade(g, maoFrente[0], maoFrente[1], d > 0 ? 0 : Math.PI, fx.esticar!, o.f, { n: 6, larg: 80 * k, alt: 120 * k, comp: 260 * k, cor: "rgba(255,255,255,0.95)", seed: seed + 5 });
-  if ((fx.brilhoMao ?? 0) > 0.01) for (const m of fx.raio && fx.raio > 0.01 ? [] : (fx.aura ?? 0) > 0 && (o.acao.nome === "raio") ? maos : [maoFrente]) brilho(g, m[0], m[1], 90 * k * fx.brilhoMao! * (1 + 0.1 * Math.sin(o.f * 1.3)), cor, fx.brilhoMao!);
-  if ((fx.raio ?? 0) > 0.01) { const m: P2 = [(maos[0][0] + maos[1][0]) / 2, (maos[0][1] + maos[1][1]) / 2]; raioEnergia(g, m[0], m[1], m[0] + d * (o.alcanceRaio ?? 1400 * k), m[1], 130 * k, cor, fx.raio!, o.f); }
+  if ((fx.esticar ?? 0) > 0.01) linhasVelocidade(g, dedos[frente][0], dedos[frente][1], d > 0 ? 0 : Math.PI, fx.esticar!, o.f, { n: 6, larg: 80 * k, alt: 120 * k, comp: 260 * k, cor: "rgba(255,255,255,0.95)", seed: seed + 5 });
+  if ((fx.brilhoMao ?? 0) > 0.01) for (const m of fx.raio && fx.raio > 0.01 ? [] : (fx.aura ?? 0) > 0 && (o.acao.nome === "raio") ? palmas : [palmas[frente]]) brilho(g, m[0], m[1], 90 * k * fx.brilhoMao! * (1 + 0.1 * Math.sin(o.f * 1.3)), cor, fx.brilhoMao!);
+  if ((fx.raio ?? 0) > 0.01) { const m: P2 = [(dedos[0][0] + dedos[1][0]) / 2, (dedos[0][1] + dedos[1][1]) / 2]; raioEnergia(g, m[0], m[1], m[0] + d * (o.alcanceRaio ?? 1400 * k), m[1], 130 * k, cor, fx.raio!, o.f); }
   if ((fx.zzz ?? 0) > 0.01) zzz(g, cabeca[0] + 60 * k * d, cabeca[1] - 60 * k, o.f, fx.zzz!, k * 3.2);
   // eventos (pelo quadro real, para as partículas seguirem durante o hit-stop)
   for (const ev of o.acao.eventos ?? []) {
     const idade = o.f - ev.f; if (idade < 0 || idade > 40) continue;
-    const onde: P2 = ev.onde === "mao" ? maoFrente : ev.onde === "maos" ? [(maos[0][0] + maos[1][0]) / 2, (maos[0][1] + maos[1][1]) / 2] : ev.onde === "corpo" ? (ev.tipo === "poeira" ? [centro[0], o.chao] : centro) : [px, o.chao];
+    const onde: P2 = ev.onde === "pe" ? (() => { const t = tor[frentePe]; const L = Math.hypot(t[0] - joe[frentePe][0], t[1] - joe[frentePe][1]); return [t[0] + d * L * 0.36, t[1] + L * 0.1] as P2; })() : ev.onde === "mao" ? dedos[frente] : ev.onde === "maos" ? [(dedos[0][0] + dedos[1][0]) / 2, (dedos[0][1] + dedos[1][1]) / 2] : ev.onde === "corpo" ? (ev.tipo === "poeira" ? [centro[0], o.chao] : centro) : [px, o.chao];
     const F = ev.forca ?? 0.6;
     if (ev.tipo === "poeira") poeira(g, onde[0], onde[1], idade, { forca: F * k * 2.2, dir: (ev.dir ?? 0) * d, seed: seed + ev.f });
     if (ev.tipo === "choque") anelChoque(g, onde[0], ev.onde === "mao" ? onde[1] : o.chao, idade, { raio: 700 * k * F, achatado: ev.onde === "mao" ? 1 : 0.22 });
@@ -522,5 +537,15 @@ export const desenharAcao = (g: CanvasRenderingContext2D, look: PaperLook, o: Op
     if (ev.tipo === "pop") brilho(g, onde[0], onde[1], 360 * k * (1 - idade / 10), "#bfe9ff", 1 - idade / 10);
     if (ev.tipo === "estalo") anelChoque(g, onde[0], onde[1], idade, { raio: 260 * k, achatado: 1, cor: "#9fd8ff", vida: 10 });
   }
-  return { maos, cabeca, centro, pes, corpo: s.corpo, fx, q: s.q, juntas: Jj };
+  return { maos, palmas, dedos, cotovelos: cot, tornozelos: tor, pontasPe: [bico(0), bico(1)], frente, frentePe, cabeca, centro, pes, corpo: s.corpo, fx, q: s.q, d, juntas: Jj };
+};
+
+/** mede onde ficam mãos e pés da ação num OUTRO quadro (sem desenhar): para pôr o objeto onde a mão VAI pegar,
+ *  a bola onde o pé VAI chutar, o degrau onde o pé VAI pisar. Use o mesmo `o` do desenho. */
+export const medirAcao = (g: CanvasRenderingContext2D, look: PaperLook, o: OpDesenho, fq: number): InfoDesenho => {
+  const c = tela(g.canvas.width, g.canvas.height, "medir"), h = c.getContext("2d")!;
+  h.setTransform(g.getTransform()); h.save(); h.globalAlpha = 0;
+  const r = desenharAcao(h, look, { ...o, f: fq, sombra: false });
+  h.restore(); h.setTransform(1, 0, 0, 1, 0, 0); h.clearRect(0, 0, c.width, c.height);
+  return r;
 };

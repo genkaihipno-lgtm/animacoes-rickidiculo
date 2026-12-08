@@ -4,7 +4,8 @@ import { continueRender, delayRender, useCurrentFrame } from "remotion";
 import { PaperLook } from "../videos/microondas/paper";
 import { IVOU } from "../videos/ivou5/cast";
 import { DAVI_SEM_LIMITE } from "../videos/davi9/cast";
-import { ACOES_PLUS, NomeAcaoPlus, Acao2, desenharAcao, quadroAcao, tremorDaAcao, impactoDaAcao, levitacao, METRO } from "./acoesPlus";
+import { ACOES_PLUS, NomeAcaoPlus, Acao2, OpDesenho, desenharAcao, medirAcao, quadroAcao, tremorDaAcao, impactoDaAcao, levitacao, METRO } from "./acoesPlus";
+import { caixa, caixaEmpurrada, caixaSegurada, bola, lancado, banana, pedra, sacoPancada, degrau, colchao, dentro } from "./aderecos";
 import { quadroDeImpacto } from "./efeitos2d";
 import { Pose } from "./movimento";
 import { NomeExpressao } from "./rosto";
@@ -29,26 +30,64 @@ const ROSTO: Partial<Record<NomeAcaoPlus, NomeExpressao>> = {
 const COR: Partial<Record<NomeAcaoPlus, string>> = { telecinese: "#b06bff", raio: "#3cc8ff", superVelocidade: "#ffcc33", arrancada: "#ffcc33", decolar: "#ff6a3c", pousoHeroi: "#ff6a3c", pairar: "#7fe0ff", teleporte: "#bfe9ff", congelarTempo: "#9fd8ff" };
 const BASE = (n: NomeAcaoPlus): Pose => ({ face: ROSTO[n] ?? "neutro", ...(n === "comer" ? { propR: "pao" } : {}) } as Pose);
 
-/** desenha uma ação numa célula (com objetos de cena: caixa, degrau, água) */
-const celula = (g: G, look: PaperLook, n: NomeAcaoPlus, a: Acao2, f: number, x: number, chao: number, k: number, cx0: number, cw: number) => {
-  const cor = COR[n];
-  const q0 = quadroAcao(a, f).q;
-  if (n === "subir") { g.fillStyle = "#a0703f"; g.fillRect(x + 0.12 * METRO * k, chao - 0.45 * METRO * k, 0.7 * METRO * k, 0.45 * METRO * k); }
-  if (n === "congelarTempo") { const c = quadroAcao(a, f).fx.cinza ?? 0; if (c > 0) { g.save(); g.globalCompositeOperation = "saturation"; g.globalAlpha = c; g.fillStyle = "#808080"; g.fillRect(cx0, chao - 700, cw, 760); g.restore(); } }
-  if (n === "telecinese") { // caixa levitando ao lado
-    const L = levitacao(q0, { altura: 260 }), bx = x + 330 * k + L.dx * k, by = chao + L.dy * k;
-    g.fillStyle = `rgba(30,22,15,${0.2 * L.sombra})`; g.beginPath(); g.ellipse(x + 330 * k, chao, 60 * k, 9 * k, 0, 0, Math.PI * 2); g.fill();
-    g.save(); g.translate(bx, by - 60 * k); g.rotate((L.rot * Math.PI) / 180); g.shadowColor = "#b06bff"; g.shadowBlur = 30 * (1 - L.sombra + 0.3); g.fillStyle = "#c98a4a"; g.fillRect(-60 * k, -60 * k, 120 * k, 120 * k); g.strokeStyle = "#8a5a2b"; g.lineWidth = 6 * k; g.strokeRect(-60 * k, -60 * k, 120 * k, 120 * k); g.restore();
+/** desenha uma ação numa célula, com os objetos de cena PRESOS ao corpo (aderecos.ts). Devolve os erros de contato
+ *  achados pela revisão automática (texto vazio = ok). */
+const celula = (g: G, look: PaperLook, n: NomeAcaoPlus, a: Acao2, f: number, x: number, chao: number, k: number, cx0: number, cw: number): string => {
+  const cor = COR[n], erros: string[] = [];
+  const o: OpDesenho = { acao: a, f, x, chao, k, base: BASE(n), cor, alcanceRaio: cw, seed: n.length };
+  const medir = (fq: number) => medirAcao(g, look, o, fq);
+  const ev = (t: string) => (a.eventos ?? []).find((e) => e.tipo === t)?.f ?? 0;
+  const q0 = quadroAcao(a, f).q, d = 1 as const;
+  const px = (v: number) => Math.round(v / k); // erro em px do boneco
+  // ---- atrás do boneco ----
+  if (n === "congelarTempo") { const c = quadroAcao(a, f).fx.cinza ?? 0; if (c > 0) { g.save(); g.globalCompositeOperation = "saturation"; g.globalAlpha = c; g.fillStyle = "#808080"; g.fillRect(cx0, chao - 2000 * k, cw, 2100 * k); g.restore(); } }
+  if (n === "subir") {
+    const ini = medir(0), fim = medir(a.dur), r = degrau(g, ini, fim, chao, k, 0.45 * METRO * k);
+    const sola = Math.max(fim.tornozelos[0][1], fim.tornozelos[1][1]) + 22 * k; // tornozelo -> sola
+    if (Math.abs(sola - r.y) > 14 * k) erros.push(`pé fora do degrau ${px(sola - r.y)}`);
+    if (ini.pontasPe.some((p) => dentro(p, r))) erros.push("pé dentro do degrau");
   }
-  const info = desenharAcao(g, look, { acao: a, f, x, chao, k, base: BASE(n), cor, alcanceRaio: cw, seed: n.length });
-  if (n === "carregar" || n === "superForca") {
-    const pegou = (a.eventos ?? []).find((e) => e.tipo === "pega")!.f, m: [number, number] = [(info.maos[0][0] + info.maos[1][0]) / 2, (info.maos[0][1] + info.maos[1][1]) / 2];
-    const [bx, by] = f >= pegou ? [m[0], m[1] + (n === "superForca" ? -70 * k : 40 * k)] : [x, chao - 80 * k];
-    g.fillStyle = n === "superForca" ? "#d33b3b" : "#c98a4a"; g.fillRect(bx - 110 * k, by - 80 * k, 220 * k, 160 * k); g.strokeStyle = "#5a3520"; g.lineWidth = 6 * k; g.strokeRect(bx - 110 * k, by - 80 * k, 220 * k, 160 * k);
+  if (n === "dormir") colchao(g, medir(f), chao, k);
+  if (n === "telecinese") { // caixa a um palmo da mão estendida, levitando
+    const m = medir(30), mao = m.dedos[m.frente], L = levitacao(q0, { altura: 260 }), base = mao[0] + d * 130 * k;
+    g.fillStyle = `rgba(30,22,15,${0.2 * L.sombra})`; g.beginPath(); g.ellipse(base, chao, 70 * k, 10 * k, 0, 0, Math.PI * 2); g.fill();
+    g.save(); g.shadowColor = "#b06bff"; g.shadowBlur = 40 * k * (1.3 - L.sombra); caixa(g, base + L.dx * k, chao - 70 * k + L.dy * k, 140 * k, 140 * k, k, { rot: L.rot }); g.restore();
   }
-  if (n === "empurrar") { const mx = Math.max(info.maos[0][0], info.maos[1][0]); g.fillStyle = "#c98a4a"; g.fillRect(mx, chao - 300 * k, 300 * k, 300 * k); g.strokeStyle = "#8a5a2b"; g.lineWidth = 6 * k; g.strokeRect(mx, chao - 300 * k, 300 * k, 300 * k); }
+  let saco = -1;
+  if (n === "soco") { const m = medir(ev("impacto")), ponta = m.dedos[m.frente]; saco = ponta[0]; const pausa = (a.eventos ?? []).find((e) => e.tipo === "hitstop")?.dur ?? 0; const s = sacoPancada(g, saco, chao - 1500 * k, chao, k, f - ev("impacto") - pausa, d); if (ponta[1] < s.y0 || ponta[1] > s.y0 + s.h) erros.push("punho fora do saco"); }
+  if (n === "tropecar") { const m = medir(4), tras = m.pontasPe[1 - m.frentePe]; pedra(g, tras[0] + d * 40 * k, chao, k); }
+  // ---- o boneco ----
+  const info = desenharAcao(g, look, o);
+  if (n === "carregar" || n === "superForca") { // caixa NA FRENTE do corpo; as mãos aparecem nas bordas (ou por baixo)
+    const pega = ev("pega"), sup = n === "superForca", cor = sup ? "#d33b3b" : undefined, modo = "lados" as const;
+    const mp = medir(pega), alt = sup ? 230 : 170;
+    // no chão: a caixa espera onde a caixa vai estar no quadro "pega" (sem pulo quando a mão chega)
+    const noPega = chao;
+    const larg = (Math.abs(mp.palmas[0][0] - mp.palmas[1][0]) - 36 * k) / k; // caixa rígida: largura do quadro em que pegou
+    const r = f < pega ? caixaSegurada(g, mp, k, { modo, noChao: noPega, cor, alt, larg }) : caixaSegurada(g, info, k, { modo, cor, alt, larg });
+    if (f < pega && noPega < chao - 4 * k) erros.push(`caixa flutuando ${px(chao - noPega)}`);
+    if (f >= pega && !info.palmas.every((p) => Math.abs(p[1] - (r.y + r.h / 2)) < r.h / 2 + 6 * k && Math.min(Math.abs(p[0] - r.x), Math.abs(p[0] - r.x - r.w)) < 30 * k)) erros.push("mão fora da borda");
+  }
+  // ---- na frente do boneco ----
+  if (n === "empurrar") { const r = caixaEmpurrada(g, info, chao, k); if (dentro(info.centro, r) || dentro(info.cabeca, r)) erros.push("corpo dentro da caixa"); const ponta = Math.max(info.dedos[0][0], info.dedos[1][0]); if (Math.abs(ponta - r.x) > 3 * k) erros.push(`mão longe ${px(r.x - ponta)}`); }
+  if (n === "arremessar") {
+    const sol = ev("solta"), r = 34 * k;
+    if (f < sol) { const p = info.palmas[info.frente]; bola(g, p[0], p[1], r, k); }
+    else { const m = medir(sol), p0 = m.palmas[m.frente], p = lancado(p0, [d * 110 * k, -55 * k], f - sol, 6.2 * k, chao, r); bola(g, p[0], p[1], r, k, (f - sol) * 0.4); }
+  }
+  if (n === "chutar") {
+    const imp = ev("impacto"), m = medir(imp), bico = m.pontasPe[m.frentePe], r = 62 * k, base: [number, number] = [bico[0] + d * r * 0.8, chao - r];
+    const p = f < imp ? base : lancado(base, [d * 150 * k, -80 * k], f - imp, 6.2 * k, chao, r);
+    bola(g, p[0], p[1], r, k, f < imp ? 0 : (f - imp) * 0.5);
+    if (Math.abs(bico[1] - (chao - r)) > r * 1.6) erros.push(`chute alto/baixo ${px(bico[1] - (chao - r))}`);
+  }
+  if (n === "escorregar") { // a casca está sob o pé da frente; no escorregão voa para trás girando e sai de cena
+    const m = medir(0), pe = m.tornozelos[m.frentePe], t = f - 3;
+    banana(g, t < 0 ? pe[0] + d * 10 * k : pe[0] + d * 10 * k - d * t * 34 * k, chao, k, t < 0 ? 0 : t * 30, t < 0 ? 0 : Math.max(0, 160 * k * Math.sin(Math.min(1, t / 16) * Math.PI)));
+  }
   if (n === "nadar") { g.fillStyle = "rgba(60,150,220,0.55)"; g.fillRect(cx0, chao - 430 * k, cw, 430 * k); }
-  return info;
+  if (n === "soco" && f >= ev("impacto") && f < ev("impacto") + 2) { const ponta = info.dedos[info.frente]; if (Math.abs(ponta[0] - saco) > 16 * k) erros.push(`soco longe ${px(saco - ponta[0])}`); }
+  return erros.join("; ");
 };
 /** faixa de deslocamento x da ação (para centralizar na célula) */
 const faixaX = (a: Acao2) => { let mn = 0, mx = 0; for (let f = 0; f <= a.dur; f += 2) { const x = quadroAcao(a, f).corpo.x; mn = Math.min(mn, x); mx = Math.max(mx, x); } return [mn, mx]; };
@@ -57,7 +96,9 @@ const faixaX = (a: Acao2) => { let mn = 0, mx = 0; for (let f = 0; f <= a.dur; f
 const NOMES = Object.keys(ACOES_PLUS) as NomeAcaoPlus[];
 const TIRA_N = 7, TW = 190, TH = 300, TK = 0.19, NOME_W = 210, METADE = Math.ceil(NOMES.length / 2);
 export const PLUS_W = 2 * (NOME_W + TIRA_N * TW) + 40, PLUS_H = 170 + METADE * TH;
+const ERROS: string[] = [];
 export const FolhaAcoesPlus: React.FC = () => useCanvas(PLUS_W, PLUS_H, (g) => {
+  ERROS.length = 0;
   g.fillStyle = "#f3ead8"; g.fillRect(0, 0, PLUS_W, PLUS_H);
   texto(g, "Ações plus: vida real e superpoderes (7 quadros de cada)", PLUS_W / 2, 100, 56);
   NOMES.forEach((n, i) => {
@@ -70,11 +111,14 @@ export const FolhaAcoesPlus: React.FC = () => useCanvas(PLUS_W, PLUS_H, (g) => {
       const dx = quadroAcao(a, f).corpo.x; // tira: cancela o deslocamento para caber
       g.save(); g.beginPath(); g.rect(cx, y0, TW, TH); g.clip();
       g.strokeStyle = "rgba(80,60,40,0.25)"; g.beginPath(); g.moveTo(cx, chao); g.lineTo(cx + TW, chao); g.stroke();
-      celula(g, look, n, a, f, cx + TW / 2 - dx * TK - (n === "telecinese" ? 30 : 0), chao, TK, cx, TW);
+      const erro = celula(g, look, n, a, f, cx + TW / 2 - dx * TK - (n === "telecinese" ? 30 : n === "soco" ? 25 : n === "empurrar" ? 60 : 0), chao, TK, cx, TW);
       g.restore(); texto(g, `q${f}`, cx + TW - 8, y0 + 24, 18, "#9a8a7a", "right");
+      if (erro) { texto(g, erro, cx + TW / 2, y0 + TH - 4, 15, "#d0201a"); ERROS.push(`${n} q${f}: ${erro}`); }
     }
   });
   g.globalAlpha = 0.35; texto(g, "@Rickidiculo", PLUS_W - 160, 60, 28); g.globalAlpha = 1;
+  texto(g, ERROS.length ? `revisão: ${ERROS.length} erro(s) de contato` : "revisão de contato: tudo ok", 40, 150, 30, ERROS.length ? "#d0201a" : "#2a8a3a", "left");
+  console.log("REVISAO_CONTATO", JSON.stringify(ERROS));
 }, []);
 
 // ---- vídeo: 12 células ------------------------------------------------------------------------------------------------

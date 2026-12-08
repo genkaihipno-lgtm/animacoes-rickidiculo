@@ -101,6 +101,30 @@ if (impactoDaAcao(a, f - f0)) quadroDeImpacto(g, 1080, 1920, 1);   // 1-2 q de t
 - superVelocidade({dist}), telecinese (o objeto vai com `levitacao(q)`), soco, superForca;
 - teleporte({dist}), ficarInvisivel/aparecer, raio (carga + disparo + recuo), crescer/encolher e congelarTempo (`fx.cinza` acinzenta a cena).
 
+**Objetos na mão e no pé (`aderecos.ts`): nunca em posição fixa**
+- `desenharAcao` devolve os pontos medidos do quadro:
+  - mão: `maos` (pulsos), `palmas`, `dedos` (pontas) e `frente` (qual mão está na frente);
+  - pé: `tornozelos`, `pontasPe` e `frentePe`;
+  - corpo: `cotovelos`, `cabeca` e `centro`.
+- **Objeto vai onde a mão está.** Use os adereços que já medem:
+  - `caixaEmpurrada`: a face fica nas pontas dos dedos e a altura alcança a mão;
+  - `caixaSegurada` modo "lados": as palmas nas bordas, com a largura rígida medida no quadro em que pega;
+  - `caixaSegurada` modo "emcima": a caixa sobre as mãos, acima da cabeça;
+  - `bola`, `banana`, `pedra`, `sacoPancada`, `degrau`, `colchao`.
+- **Objeto que vai ser pego ou chutado** espera onde a mão ou o pé VAI estar. `medirAcao(g, look, op, quadro)` mede outro quadro sem desenhar. Exemplos:
+  - a caixa espera no chão sob as palmas do quadro "pega";
+  - a bola espera no bico do pé do quadro do chute;
+  - o degrau fica sob os pés do fim da subida;
+  - o saco de pancada fica na ponta do punho no impacto.
+- **Objeto solto segue a física.** `lancado(p0, v, t, gr, chao, r)` faz a parábola com quiques a partir da palma no quadro "solta". O saco só balança depois do hit-stop.
+- **Efeitos nascem no ponto certo.** Brilho e impacto "mao" saem dos dedos da mão da frente. O impacto "pe" sai do bico do pé.
+- **Revisão automática.** A folha `BonecosAcoesPlus` confere cada quadro e escreve "revisão de contato: tudo ok" ou os erros em vermelho (`REVISAO_CONTATO` no console). Ela aponta:
+  - mão longe da caixa e mão fora da borda;
+  - caixa flutuando, ou corpo e cabeça dentro da caixa;
+  - pé dentro do degrau;
+  - punho fora do saco.
+  Toda cena nova com objeto passa por essa conferência antes do render.
+
 **Regras e números:**
 - **Quadros:** antecipação de 2 a 3 vezes o golpe, smear de 1-2 q e hold de 6 a 12 q.
 - **Hit-stop a 30 fps:** leve 2-3 q, médio 4-6 e forte 7-10. O relógio da AÇÃO para, mas partículas e câmera seguem.
