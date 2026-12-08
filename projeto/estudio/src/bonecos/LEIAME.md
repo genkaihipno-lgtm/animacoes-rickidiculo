@@ -13,7 +13,8 @@ Esta pasta é a base de atuação e aparência dos bonecos de papel recortado (`
 | `movimento.ts` | Curvas (`E`), molas em fórmula fechada (`mola`, `MOLAS`), 30 poses (`POSES`) e 18 ações com tempos em quadros (`ACOES`). Também tem a linha do tempo de ações com blend, a camada de vida (`vida`), o andar travado na distância (`andar`, `andarAte`), o IK de 2 ossos (`ik2`, `ikBraco`) e o olhar em escada. |
 | `fala.ts` | Visemas A-H/X com as regras para PT-BR, a trilha de boca a partir do `words.json` e os gestos automáticos nas palavras fortes. Também tem quem escuta acenando, o flash de sobrancelha e `rostoFalando`. |
 | `objetos.ts` | 16 objetos de mão (`OBJETOS`: celular, xicara, copo, garrafa, livro, sacola, chaves, caneta, microfone, folha, pao, moeda, guardaChuva, controle, lupa, vassoura) desenhados por cima da mão, com o polegar por cima. Xícara, copo, garrafa, sacola, chaves, guarda-chuva e vassoura ficam de pé; o resto segue os dedos. Também tem `luzTela` (luz do celular no rosto). |
-| `Folha.tsx` | As folhas de teste: `BonecosExpressoes`, `BonecosAparencias`, `BonecosMateriais`, `BonecosObjetos` (objetos, capuz, sentado, rabo) e `BonecosDemo` (15 s animados, grade 3×3). Também exporta `banco(g, x, chao, k)`, um banco simples para o boneco sentar. |
+| `anatomia.ts` | O braço em 3D projetado pelo giro (`bracoAnat`), com IK 3D (`ik3`) para a mão ir a um ponto do corpo (`MARCOS`: rosto, olhos, boca, queixo, testa, cabeca, nuca, orelha, peito, coracao, barriga, quadril, bolso, frente, costas, ombroOposto). Também tem a camada de cada parte do braço (`camadasBraco`), os limites das juntas (`LIMITES`, AAOS), o peso das partes (`MASSA`), `centroDeMassa` e `checarAnatomia`. Pesquisa: `reports/Anatomia de bonecos de papel.md`. |
+| `Folha.tsx` | As folhas de teste: `BonecosExpressoes`, `BonecosAparencias`, `BonecosMateriais`, `BonecosObjetos` (objetos, capuz, sentado, rabo), `BonecosAnatomia` (7 poses em 5 giros com a checagem automática embaixo) e `BonecosDemo` (15 s animados, grade 3×3). Também exporta `banco(g, x, chao, k)`, um banco simples para o boneco sentar. |
 
 ## Uso rápido
 ```ts
@@ -52,6 +53,24 @@ const VO: PaperLook = { skin: PELES[10].base, blushCol: PELES[10].blush, hair: C
 - `luzTela` (0..1): a luz azul da tela do celular no rosto.
 - `sentado` (0..1): de frente as coxas encurtam; de lado (`turn: ±1`) ficam na horizontal. O assento (adulto) fica ~200 px acima do chão do boneco; o banco é da cena. `POSES.sentado` e as ações `sentar` / `levantar` já animam esse campo.
 - `hairSwing` (−1..1) balança rabo, liso comprido e tranças. Para ele seguir o corpo sozinho: `hairSwing: cabeloAuto((q) => poseNoQuadro(q), f, deslocX?)` (mola do cabelo, f 2 z 0,3).
+
+## Anatomia (modo `anat`, ligado em todas as poses da biblioteca)
+- **O braço vive em 3D:** x para o lado, y para baixo e z para a frente do peito. O giro (`turn`) roda esse espaço: x_tela = x·cos ψ + z·sin ψ, com ψ = turn·90°. Por isso o braço que aponta para a câmera encurta em vez de girar, e braços cruzados viram "braços na frente do peito" no perfil.
+- **Camadas por profundidade,** cada parte do braço separada:
+  - 0 = atrás do tronco (mão nas costas, braço de trás);
+  - 1 = na frente do tronco (cruzar os braços, segurar o celular, mão no peito);
+  - 2 = na frente da cabeça (mão no rosto, no queixo).
+  - O lado de trás é o físico: virando para a direita, o braço do lado direito da tela vai para trás.
+- **Mão no lugar certo:** use `maoR: { em: "queixo" }` com o peso `maoRk` (0..1, que se mistura suave nas ações). O cotovelo vai para o lado natural de cada alvo. Poses com alvo: maosNaCintura e orgulhoso (quadril), pensando (queixo), chorandoRosto (olhos), cocandoCabeca e maosNaCabeca (cabeça), maoNoPeito (coração), celular (frente), rindoBarriga (barriga) e medo (boca).
+- **Sem `fwdL` / `fwdR`,** a mão que cairia dentro do tronco é levada sozinha para a frente do peito. O `andar` já manda o balanço dos braços para a frente e para trás.
+- **Perfil:** o joelho dobra para a frente (nunca para trás) e a cabeça fica um pouco à frente dos ombros.
+- **Proporções do boneco:** é cartoon de ~5,7 cabeças. Os marcos reais valem: cotovelo na cintura, punho perto da virilha, ponta dos dedos no meio da coxa.
+- **Checagem:** `paperHuman(..., { ...pose, juntas: (j) => erros = checarAnatomia(j) })`. Ela avisa:
+  - cotovelo ou joelho além do limite;
+  - mão abaixo do chão;
+  - cabeça solta do pescoço;
+  - centro de massa fora dos pés.
+- Bonecos antigos (sem `anat`) não mudam: o Ivou 5 foi conferido pixel a pixel.
 
 ## Regras que a biblioteca já segue
 - **Tudo é função do quadro.** Não há estado nem `Math.random`, porque o Remotion renderiza em blocos e fora de ordem.

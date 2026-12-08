@@ -98,21 +98,21 @@ export const hash = (n: number) => { const v = Math.sin(n * 127.1 + 311.7) * 437
 // legL/legR = [abertura, joelho 0..1]. As poses são parciais: misture com a base do personagem.
 export type Pose = Partial<PaperPose>;
 export const POSES = {
-  parado: { armL: [8, -6], armR: [8, -6], handL: "relaxed", handR: "relaxed", legL: [3, 0], legR: [3, 0], lean: 0, headTilt: 0, lift: 0 },
+  parado: { armL: [8, -6], armR: [8, -6], handL: "relaxed", handR: "relaxed", legL: [3, 0], legR: [3, 0], lean: 0, headTilt: 0, lift: 0, anat: true, maoLk: 0, maoRk: 0 },
   firme: { armL: [6, -4], armR: [6, -4], legL: [7, 0], legR: [7, 0] },
-  maosNaCintura: { armL: [34, -92], armR: [34, -92], handL: "fist", handR: "fist", legL: [6, 0], legR: [6, 0] },
+  maosNaCintura: { armL: [34, -92], armR: [34, -92], maoL: { em: "quadril" }, maoR: { em: "quadril" }, maoLk: 1, maoRk: 1, handL: "fist", handR: "fist", legL: [6, 0], legR: [6, 0] },
   bracosCruzados: { armL: [12, -104], armR: [14, -108], handL: "fist", handR: "fist", headTilt: -3 },
   apontando: { armR: [86, 6], handR: "point", lean: 2 },
   apontandoCima: { armR: [150, 4], handR: "point" },
   acenando: { armR: [148, 22], handR: "open" },
-  pensando: { armR: [18, -152], handR: "relaxed", armL: [14, -96], handL: "fist", headTilt: 6 },
-  cocandoCabeca: { armR: [142, 96], handR: "relaxed", headTilt: 9 },
+  pensando: { armR: [18, -152], maoR: { em: "queixo" }, maoRk: 1, handR: "fist", armL: [14, -96], handL: "fist", headTilt: 6 },
+  cocandoCabeca: { armR: [142, 96], maoR: { em: "cabeca" }, maoRk: 1, handR: "relaxed", headTilt: 9 },
   deOmbros: { armL: [30, 78], armR: [30, 78], handL: "open", handR: "open", headTilt: 6 },
   comemorando: { armL: [165, 12], armR: [165, 12], handL: "fist", handR: "fist", lift: -8 },
-  maosNaCabeca: { armL: [150, 102], armR: [150, 102], handL: "open", handR: "open" },
-  maoNoPeito: { armR: [14, -138], handR: "open" },
+  maosNaCabeca: { armL: [150, 102], armR: [150, 102], maoL: { em: "cabeca" }, maoR: { em: "cabeca" }, maoLk: 1, maoRk: 1, handL: "open", handR: "open" },
+  maoNoPeito: { armR: [14, -138], maoR: { em: "coracao" }, maoRk: 1, handR: "open" },
   suplicando: { armL: [40, -60], armR: [40, -60], handL: "open", handR: "open", headTilt: 8 },
-  celular: { armR: [14, -118], handR: "hold", armL: [12, -96], handL: "relaxed", headTilt: 4 },
+  celular: { armR: [14, -118], maoR: { em: "frente", dy: -10 }, maoRk: 1, handR: "hold", armL: [12, -96], handL: "relaxed", headTilt: 4 },
   digitando: { armL: [22, -82], armR: [22, -82], handL: "relaxed", handR: "relaxed" },
   contandoDedos: { armL: [26, -112], armR: [30, -96], handL: "open", handR: "point" },
   explicando: { armL: [24, -58], armR: [36, -42], handL: "open", handR: "open" },
@@ -121,13 +121,13 @@ export const POSES = {
   sentado: { sentado: 1, legL: [4, 0], legR: [4, 0], armL: [12, -40], armR: [12, -40], handL: "relaxed", handR: "relaxed" },
   pulando: { legL: [8, 0.35], legR: [8, 0.35], armL: [150, 20], armR: [150, 20], lift: -70, handL: "open", handR: "open" },
   susto: { armL: [62, 62], armR: [62, 62], handL: "open", handR: "open", lift: -36, lean: -6, legL: [10, 0.15], legR: [10, 0.15] },
-  rindoBarriga: { armL: [16, -118], armR: [18, -112], handL: "open", handR: "open", lean: 5 },
-  chorandoRosto: { armL: [30, -150], armR: [30, -150], handL: "open", handR: "open", headTilt: -4, lean: 6 },
+  rindoBarriga: { armL: [16, -118], armR: [18, -112], maoL: { em: "barriga" }, maoR: { em: "barriga" }, maoLk: 1, maoRk: 1, handL: "open", handR: "open", lean: 5 },
+  chorandoRosto: { armL: [30, -150], armR: [30, -150], maoL: { em: "olhos" }, maoR: { em: "olhos" }, maoLk: 1, maoRk: 1, handL: "open", handR: "open", headTilt: -4, lean: 6 },
   esforco: { armL: [70, -70], armR: [70, -70], handL: "fist", handR: "fist", legL: [12, 0.3], legR: [12, 0.3], lean: 4 },
   cansado: { armL: [4, -4], armR: [4, -4], lean: 7, headTilt: -6, legL: [5, 0.1], legR: [5, 0.1] },
-  orgulhoso: { armL: [34, -92], armR: [34, -92], handL: "fist", handR: "fist", lean: -4, headTilt: -4 },
+  orgulhoso: { armL: [34, -92], armR: [34, -92], maoL: { em: "quadril" }, maoR: { em: "quadril" }, maoLk: 1, maoRk: 1, handL: "fist", handR: "fist", lean: -4, headTilt: -4 },
   sorrateiro: { armL: [40, -86], armR: [44, -80], handL: "relaxed", handR: "relaxed", legL: [10, 0.45], legR: [10, 0.45], lean: 8 },
-  medo: { armL: [26, -126], armR: [28, -122], handL: "fist", handR: "fist", legL: [4, 0.2], legR: [4, 0.2], lean: -4 },
+  medo: { armL: [26, -126], armR: [28, -122], maoL: { em: "boca", dz: 30 }, maoR: { em: "boca", dz: 30 }, maoLk: 1, maoRk: 1, handL: "fist", handR: "fist", legL: [4, 0.2], legR: [4, 0.2], lean: -4 },
 } satisfies Record<string, Pose>;
 export type NomePose = keyof typeof POSES;
 
@@ -266,6 +266,8 @@ export const andar = (distM: number, modo: Passo = "normal", dir: -1 | 0 | 1 = 1
     // no rig, o MESMO valor nos dois lados dá balanço oposto na tela (o lado esquerdo é espelhado)
     legL: [d * c.perna * s, kL], legR: [d * c.perna * s, kR],
     armL: [-d * c.braco * s, d * c.cot * 0.3 + (modo === "correr" || modo === "trote" ? -d * 70 : 0)], armR: [-d * c.braco * s, -d * c.cot * 0.3 + (modo === "correr" || modo === "trote" ? d * 70 : 0)],
+    // modo anat (braço em 3D): de lado o balanço é para a frente/para trás, braço oposto à perna
+    fwdL: [c.braco * s, c.braco * s + c.cot * 0.3 + 8], fwdR: [-c.braco * s, -c.braco * s + c.cot * 0.3 + 8],
     lift: bob, lean: d * c.lean, headTilt: d * 1.5 * Math.sin(ph * 2),
   };
 };

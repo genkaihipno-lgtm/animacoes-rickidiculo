@@ -7,3 +7,4 @@ export * from "./aparencia";
 export * from "./movimento";
 export * from "./fala";
 export * from "./objetos";
+export * from "./anatomia";

@@ -7,8 +7,9 @@ import { paperHuman, paperHead, PaperLook, PaperPose } from "../videos/microonda
 import { IVOU } from "../videos/ivou5/cast";
 import { EXPRESSOES, NOMES_EXPRESSOES, rosto, linhaRosto, NomeExpressao } from "./rosto";
 import { PELES, CABELOS, BRASIL } from "./aparencia";
-import { POSES, pose, linhaAcoes, somaPose, vida, andar, NomeAcao, FPS, Pose, cabeloAuto } from "./movimento";
+import { POSES, pose, linhaAcoes, somaPose, vida, andar, NomeAcao, NomePose, FPS, Pose, cabeloAuto } from "./movimento";
 import { OBJETOS, Objeto } from "./objetos";
+import { checarAnatomia, Juntas } from "./anatomia";
 import { trilhaVisemas, rostoFalando, Palavra, gestosDaFala, gestoNoQuadro } from "./fala";
 import { Material } from "./papel";
 
@@ -150,7 +151,31 @@ export const FolhaObjetos: React.FC = () => useCanvas(OBJ_W, OBJ_H, (g) => {
   EXTRA.forEach(([n, look, ps, b], i) => cel(16 + i, n, look, ps, b));
 });
 
-// ---- 5. demonstração animada das ações ------------------------------------------------------------------------------------
+// ---- 5. anatomia: as mesmas poses girando (frente -> perfil), para conferir camadas e juntas --------------------------------
+const ANAT_POSES: [string, NomePose][] = [["braços cruzados", "bracosCruzados"], ["celular", "celular"], ["pensando", "pensando"], ["mãos no rosto", "chorandoRosto"], ["mão no peito", "maoNoPeito"], ["apontando", "apontando"], ["mãos na cintura", "maosNaCintura"]];
+const ANAT_GIROS = [0, 0.35, 0.65, 1, -0.65];
+export const ANAT_CW = 300, ANAT_CH = 560, ANAT_K = 0.48;
+export const ANAT_W = 220 + ANAT_GIROS.length * ANAT_CW, ANAT_H = 150 + ANAT_POSES.length * ANAT_CH;
+export const FolhaAnatomia: React.FC = () => useCanvas(ANAT_W, ANAT_H, (g) => {
+  fundo(g, ANAT_W, ANAT_H);
+  titulo(g, "Anatomia: cada pose girando (turn 0 / 0,35 / 0,65 / 1 / -0,65)", ANAT_W / 2, 90, 46);
+  ANAT_POSES.forEach(([nome, np], r) => {
+    const chao = 150 + r * ANAT_CH + 500;
+    g.fillStyle = "#2a2433"; g.font = "bold 30px Arial"; g.textAlign = "left"; g.fillText(nome, 16, chao - 220);
+    ANAT_GIROS.forEach((t, c) => {
+      const cx = 220 + c * ANAT_CW + ANAT_CW / 2;
+      sombraChao(g, cx, chao, 70);
+      g.save(); g.translate(cx - 300 * ANAT_K, chao - 975 * ANAT_K); g.scale(ANAT_K, ANAT_K);
+      let jj: Juntas | null = null;
+      paperHuman(new Pen(g), np === "celular" ? ELENCO[13][1] : IVOU, { ...pose(np), turn: t, face: "neutro", fase: 0.3, juntas: (j) => { jj = j; }, ...(np === "celular" ? { propR: "celular" as const } : {}) } as PaperPose); g.restore();
+      const erros = jj ? checarAnatomia(jj) : ["sem juntas"];
+      erros.forEach((e, i) => titulo(g, e, cx, chao + 34 + i * 22, 18, "#c5283d"));
+      if (!erros.length) titulo(g, "ok", cx, chao + 34, 18, "#2e8b57");
+    });
+  });
+});
+
+// ---- 6. demonstração animada das ações ------------------------------------------------------------------------------------
 export const DEMO_W = 1080, DEMO_H = 1920, DEMO_FRAMES = 15 * FPS;
 const FRASE: Palavra[] = [
   ["Isso", 0.3, 0.6], ["aqui", 0.62, 0.95], ["é", 1.0, 1.12], ["a", 1.14, 1.2], ["biblioteca", 1.22, 1.9], ["NOVA", 2.0, 2.5], ["dos", 2.9, 3.05], ["bonecos.", 3.08, 3.7],
@@ -199,7 +224,7 @@ export const DemoAcoes: React.FC = () => {
     g.restore();
     sombraChao(g, px, 1040, 90);
     g.save(); g.translate(px - 300 * 0.62, 1040 - 975 * 0.62); g.scale(0.62, 0.62);
-    paperHuman(new Pen(g), ELENCO[4][1], { ...andar(dist, "normal", 1), face: linhaRosto([{ f: 0, rosto: "determinado", k: 0.7 }], f), blink: vida(f, { seed: 11 }).blink, fase: f / FPS } as PaperPose);
+    paperHuman(new Pen(g), ELENCO[4][1], { ...andar(dist, "normal", 1), anat: true, face: linhaRosto([{ f: 0, rosto: "determinado", k: 0.7 }], f), blink: vida(f, { seed: 11 }).blink, fase: f / FPS } as PaperPose);
     g.restore();
     titulo(g, "fala + gestos  |  andar travado na distância", DEMO_W / 2, 1100, 30, "#5a4a3a");
     // grade de 9 ações

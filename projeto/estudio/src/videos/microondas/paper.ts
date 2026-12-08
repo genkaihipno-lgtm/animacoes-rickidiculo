@@ -16,6 +16,7 @@ import {
   Chapeu, chapeu, Oculos, oculos, Brinco, brinco, fone, OURO,
 } from "../../bonecos/aparencia";
 import { Objeto, objetoNaMao, luzTela } from "../../bonecos/objetos";
+import { AlvoMao, Braco3, CorpoGeo, Juntas, bracoAnat, camadasBraco } from "../../bonecos/anatomia";
 
 export type PExpr = "neutral" | "smile" | "grin" | "laugh" | "surprise" | "shock" | "angry" | "sad" | "worried" | "nervous" | "smug" | "effort";
 export type HairStyle = "curto" | "cachos" | "coque" | "espetado" | "careca" | CabeloNovo;
@@ -114,6 +115,14 @@ export type PaperPose = {
   luzTela?: number;
   /** sentado (0 em pé .. 1 sentado): de frente as coxas encurtam; de lado ficam na horizontal. O assento é da cena. */
   sentado?: number;
+  /** anatomia (src/bonecos/anatomia.ts): braço em 3D projetado pelo giro, camadas por profundidade, joelho para a frente no perfil */
+  anat?: boolean;
+  /** inclinação para a frente (graus) de [braço, antebraço]; sem ela a biblioteca inclina sozinha o braço que cruzaria o tronco */
+  fwdL?: [number, number]; fwdR?: [number, number];
+  /** mão vai até um ponto do corpo (IK 3D): { em: "rosto" | "queixo" | "quadril" | ... }, com peso maoLk / maoRk (0..1) */
+  maoL?: AlvoMao; maoR?: AlvoMao; maoLk?: number; maoRk?: number;
+  /** recebe as juntas do quadro desenhado (para checarAnatomia / centroDeMassa) */
+  juntas?: (j: Juntas) => void;
 };
 
 const FACE = "#1b1420"; // traços do rosto (o único lugar com linha escura)
@@ -208,35 +217,57 @@ const drawBody = (p: Pen, L: PaperLook, o: PaperPose) => {
   const SW = 108 * B.sw * (1 - 0.42 * at), WW = 64 * B.ww * (1 - 0.25 * at), HW = 80 * B.hw * (1 - 0.3 * at);
   const sh = (s: number): P2 => [tx(shY) + s * (SW - 22) * (1 - 0.75 * at) + t * 8, shY + 16];
   const hipJ = (s: number): P2 => [tx(hipY) + s * 44 * B.hw * narrow, hipY + 12];
-  const far = t > 0.15 ? -1 : t < -0.15 ? 1 : 0;
+  const anat = !!o.anat, frenteA = t >= 0 ? 1 : -1;
+  // lado de trás: no modo anat é o físico (virando para a direita, o lado direito da tela vai para trás)
+  const far = anat ? (t > 0.15 ? 1 : t < -0.15 ? -1 : 0) : t > 0.15 ? -1 : t < -0.15 ? 1 : 0;
+  let CG: CorpoGeo | null = null;
+  type GeoB = { S0: P2; E: P2; W: P2; ua: number; fa: number; b3: Braco3 | null };
+  const ang2 = (a: P2, b: P2, fb: number) => (Math.hypot(b[0] - a[0], b[1] - a[1]) < 5 ? fb : Math.atan2(b[0] - a[0], b[1] - a[1]));
+  const geoBraco = (s: number, a: [number, number]): GeoB => {
+    if (!anat || !CG) {
+      const S0 = sh(s), ua = s * rad(a[0]) * (1 - 0.25 * at), E = add(S0, 150 * B.arm, ua), fa = ua + s * rad(a[1]), W = add(E, 136 * B.arm, fa);
+      return { S0, E, W, ua, fa, b3: null };
+    }
+    const alvo = s < 0 ? o.maoL : o.maoR, k = (s < 0 ? o.maoLk : o.maoRk) ?? (alvo ? 1 : 0);
+    const b3 = bracoAnat(s, a, s < 0 ? o.fwdL : o.fwdR, alvo, k, CG);
+    const ua = ang2(b3.S, b3.E, s * rad(a[0])), fa = ang2(b3.E, b3.W, ua + s * rad(a[1]));
+    return { S0: b3.S, E: b3.E, W: b3.W, ua, fa, b3 };
+  };
+  const pernas: { H: P2; K: P2; A: P2 }[] = [];
   const dim = (c: string, back: boolean) => (back ? (ehQuente(c) ? escureceQuente(c) : mul(c, [0.8, 0.82, 0.9])) : c);
   const sleeveCol = L.jacket ?? L.shirt;
 
-  const drawArm = (s: number, a: [number, number], hk: HandK) => {
-    const S0 = sh(s), ua = s * rad(a[0]) * (1 - 0.25 * at), E = add(S0, 150 * B.arm, ua), fa = ua + s * rad(a[1]), W = add(E, 136 * B.arm, fa);
+  /** parte: 0 = braço inteiro, 1 = só braço de cima (+ manga), 2 = só antebraço e mão */
+  const drawArm = (s: number, a: [number, number], hk: HandK, G0?: GeoB, parte: 0 | 1 | 2 = 0) => {
+    const G = G0 ?? geoBraco(s, a), { S0, E, W, ua, fa } = G;
     const back = s === far, sk = dim(L.skin, back), sl = dim(sleeveCol, back);
-    if (L.bionic === s) { bionicArm(p, S0, E, W, ua, fa, hk, s, back, light, o.blades ?? 0); return; }
-    if (L.bengala && s === 1) { line(p, [add(W, 20, fa), [W[0] + 14, sole - 4]], 11, "#6b4a2e"); line(p, [add(W, 20, fa), [W[0] + 14, sole - 4]], 3, "#8a6442"); }
-    const prop = s < 0 ? o.propL : o.propR;
-    hand(p, W, fa, hk, s, sk, light);
-    if (prop) objetoNaMao(p, prop, W, fa, s, light, s < 0 ? o.propCorL : o.propCorR, o.fase ?? 0, sk);
-    if (L.relogio && s === 1) line(p, [add(add(W, -14, fa), 19 * lw, fa + Math.PI / 2), add(add(W, -14, fa), 19 * lw, fa - Math.PI / 2)], 11, L.relogio);
-    if (L.jacket) {
-      // manga comprida em 2 peças: antebraço embaixo, braço por cima (a junta do cotovelo aparece redonda)
-      piece(p, capsule([E, add(W, -8, fa)], [46 * lw, 40 * lw]), sl, light);
-      piece(p, capsule([S0, E], [54 * lw, 48 * lw]), sl, light);
-      line(p, [add(add(W, -10, fa), 20, fa + Math.PI / 2), add(add(W, -10, fa), 20, fa - Math.PI / 2)], 5, mul(sl, [0.72, 0.72, 0.82])); // punho
-    } else {
-      const fore = capsule([E, add(W, -4, fa)], [40 * lw, 34 * lw]);
-      piece(p, fore, sk, light);
-      if (L.tatuagem && s === -1) { const m0 = add(E, 60 * B.arm, fa); line(p, ellP(m0[0], m0[1], 9, 9, 0, 5), 2.2, "#2b3a5e"); line(p, [add(m0, -16, fa), add(m0, 16, fa)], 1.6, "#2b3a5e"); }
-      piece(p, capsule([S0, E], [46 * lw, 42 * lw]), sk, light);
-      // manga curta: peça por cima do ombro, cobrindo ~45 % do braço
-      if (!L.tank) {
-        const manga = capsule([add(S0, -6, ua), add(S0, 70 * B.arm, ua)], [60 * lw, 56 * lw]);
-        piece(p, manga, sl, light);
-        if (L.estampa) p.clip(manga, () => estampa(p, L.estampa!, L.shirt, L.shirt2 ?? "#f8f4ea", S0[1] - 60, S0[1] + 110));
-        if (L.time) line(p, [add(add(S0, 62 * B.arm, ua), 28 * lw, ua + Math.PI / 2), add(add(S0, 62 * B.arm, ua), 28 * lw, ua - Math.PI / 2)], 6, L.shirt2 ?? "#ffd400");
+    if (L.bionic === s) { if (parte !== 1) bionicArm(p, S0, E, W, ua, fa, hk, s, back, light, o.blades ?? 0); return; }
+    const noBraco = (d: number): P2 => (G.b3 ? [S0[0] + ((E[0] - S0[0]) * d) / (150 * B.arm), S0[1] + ((E[1] - S0[1]) * d) / (150 * B.arm)] : add(S0, d, ua));
+    if (parte !== 1) {
+      if (L.bengala && s === 1) { line(p, [add(W, 20, fa), [W[0] + 14, sole - 4]], 11, "#6b4a2e"); line(p, [add(W, 20, fa), [W[0] + 14, sole - 4]], 3, "#8a6442"); }
+      const prop = s < 0 ? o.propL : o.propR;
+      hand(p, W, fa, hk, s, sk, light);
+      if (prop) objetoNaMao(p, prop, W, fa, s, light, s < 0 ? o.propCorL : o.propCorR, o.fase ?? 0, sk);
+      if (L.relogio && s === 1) line(p, [add(add(W, -14, fa), 19 * lw, fa + Math.PI / 2), add(add(W, -14, fa), 19 * lw, fa - Math.PI / 2)], 11, L.relogio);
+      if (L.jacket) {
+        piece(p, capsule([E, add(W, -8, fa)], [46 * lw, 40 * lw]), sl, light);
+        line(p, [add(add(W, -10, fa), 20, fa + Math.PI / 2), add(add(W, -10, fa), 20, fa - Math.PI / 2)], 5, mul(sl, [0.72, 0.72, 0.82])); // punho
+      } else {
+        piece(p, capsule([E, add(W, -4, fa)], [40 * lw, 34 * lw]), sk, light);
+        if (L.tatuagem && s === -1) { const m0 = add(E, 60 * B.arm, fa); line(p, ellP(m0[0], m0[1], 9, 9, 0, 5), 2.2, "#2b3a5e"); line(p, [add(m0, -16, fa), add(m0, 16, fa)], 1.6, "#2b3a5e"); }
+      }
+    }
+    if (parte !== 2) {
+      // braço de cima por cima do antebraço (a junta do cotovelo aparece redonda)
+      if (L.jacket) piece(p, capsule([S0, E], [54 * lw, 48 * lw]), sl, light);
+      else {
+        piece(p, capsule([S0, E], [46 * lw, 42 * lw]), sk, light);
+        if (!L.tank) { // manga curta: peça por cima do ombro, cobrindo ~45 % do braço
+          const manga = capsule([noBraco(-6), noBraco(70 * B.arm)], [60 * lw, 56 * lw]);
+          piece(p, manga, sl, light);
+          if (L.estampa) p.clip(manga, () => estampa(p, L.estampa!, L.shirt, L.shirt2 ?? "#f8f4ea", S0[1] - 60, S0[1] + 110));
+          if (L.time) { const q = noBraco(62 * B.arm); line(p, [add(q, 28 * lw, ua + Math.PI / 2), add(q, 28 * lw, ua - Math.PI / 2)], 6, L.shirt2 ?? "#ffd400"); }
+        }
       }
     }
   };
@@ -248,6 +279,11 @@ const drawBody = (p: Pen, L: PaperLook, o: PaperPose) => {
       const Ks: P2 = [H0[0] + frente * THIGH * 0.95 * at + s * 16 * (1 - at), H0[1] + coxaY], As: P2 = [Ks[0] + frente * 8 * at + s * 4 * (1 - at), sole - ANK];
       K[0] = lerp(K[0], Ks[0], sent); K[1] = lerp(K[1], Ks[1], sent); A[0] = lerp(A[0], As[0], sent);
     }
+    if (anat && fl > 0 && sent < 1) { // de lado o joelho dobra para a frente (nunca para trás) e o tornozelo fica embaixo do quadril
+      const q = (1 - sent) * at * fl;
+      K[0] += frenteA * THIGH * 0.42 * q - s * 10 * fl * at; A[0] -= frenteA * SHIN * 0.1 * q;
+    }
+    pernas[s < 0 ? 0 : 1] = { H: H0, K: [K[0], K[1]], A: [A[0], A[1]] };
     const back = s === far, pc = dim(L.pants, back), sk = dim(L.skin, back);
     // pé
     const dir = at > 0.2 ? Math.sign(t) : s * 0.35, len = 50 + 30 * at;
@@ -285,7 +321,18 @@ const drawBody = (p: Pen, L: PaperLook, o: PaperPose) => {
   };
 
   // ordem: mochila e cabelo comprido -> membros de trás -> quadril -> pernas da frente -> pescoço -> tronco -> braços da frente -> cabeça
-  const HR = HEAD_R * B.head, N: P2 = [tx(neckY) + t * 6, neckY - 6];
+  const HR = HEAD_R * B.head, N: P2 = [tx(neckY) + t * 6 + (anat ? frenteA * at * 8 : 0), neckY - 6];
+  if (anat) CG = { ombroX: 108 * B.sw - 22, ombroY: shY + 16, ombroZ: -6, braco: 150 * B.arm, antebraco: 136 * B.arm, shY, waistY, hipY, HW: 80 * B.hw, hy: N[1] - HR, R: HR, eixo: (y) => tx(y) + t * 8, psi: (t * Math.PI) / 2 };
+  const GB: [GeoB, GeoB] = [geoBraco(-1, armL), geoBraco(1, armR)];
+  const hkDe = (s: number) => ((s < 0 ? o.handL : o.handR) ?? "relaxed") as HandK;
+  const CAM = GB.map((g, i) => (anat && g.b3 && CG ? camadasBraco(g.b3, i ? 1 : -1, far, CG, [N[0], N[1] - HR]) : null));
+  const passe = (n: 0 | 1 | 2) => { // desenha as partes dos braços que estão na camada n (o de trás primeiro)
+    for (const s of far ? [far, -far] : [-1, 1]) {
+      const i = s < 0 ? 0 : 1, c = CAM[i]!, a = s < 0 ? armL : armR;
+      if (c.baixo === n && c.cima === n) drawArm(s, a, hkDe(s), GB[i], 0);
+      else { if (c.baixo === n) drawArm(s, a, hkDe(s), GB[i], 2); if (c.cima === n) drawArm(s, a, hkDe(s), GB[i], 1); }
+    }
+  };
   for (const [cor, extra] of [[L.mochila, 0], [L.mochilaTermica, 34]] as [string | undefined, number][]) {
     if (!cor) continue;
     const bx = tx(shY + 90) - t * (60 + extra), hw0 = (SW + 16 + extra) * (1 - 0.45 * at) + extra * at, y0 = shY - 6 - extra * 1.4, y1 = waistY + 16;
@@ -293,7 +340,8 @@ const drawBody = (p: Pen, L: PaperLook, o: PaperPose) => {
     line(p, [[bx - hw0 + 8, y0 + 40], [bx + hw0 - 8, y0 + 40]], 3, mul(cor, [0.7, 0.7, 0.78]));
   }
   cabeloNuca(p, L, N[0], N[1] - HR, HR, t, light, o.hairSwing ?? 0);
-  if (far) { drawLeg(far, far < 0 ? legL : legR); drawArm(far, far < 0 ? armL : armR, (far < 0 ? o.handL : o.handR) ?? "relaxed"); }
+  if (anat) { if (far) drawLeg(far, far < 0 ? legL : legR); passe(0); }
+  else if (far) { drawLeg(far, far < 0 ? legL : legR); drawArm(far, far < 0 ? armL : armR, (far < 0 ? o.handL : o.handR) ?? "relaxed"); }
   for (const s of [-1, 1]) if (s !== far) drawLeg(s, s < 0 ? legL : legR);
   const pelvis: P2[] = [[tx(waistY + 26) - HW * 0.96, waistY + 26], [tx(waistY + 26) + HW * 0.96, waistY + 26], [hipJ(1)[0] + 34 * narrow, hipY + 26], [tx(hipY), hipY + 34], [hipJ(-1)[0] - 34 * narrow, hipY + 26]];
   if (L.skirt || L.vestido) { // saia: trapézio do quadril até acima do joelho, com pregas (vestido: mais comprido, cor da blusa)
@@ -405,10 +453,16 @@ const drawBody = (p: Pen, L: PaperLook, o: PaperPose) => {
     p.poly(ellP(qx, qy, 12, 12), "#ffe28a", 0); p.poly(ellP(qx, qy, 6, 6), "#fffbe8", 0);
     line(p, ellP(qx, qy, 20, 20), 3, "#9aa3b2");
   }
-  if (far) { const s = -far; drawArm(s, s < 0 ? armL : armR, (s < 0 ? o.handL : o.handR) ?? "relaxed"); }
+  if (anat) passe(1);
+  else if (far) { const s = -far; drawArm(s, s < 0 ? armL : armR, (s < 0 ? o.handL : o.handR) ?? "relaxed"); }
   else for (const s of [-1, 1]) drawArm(s, s < 0 ? armL : armR, (s < 0 ? o.handL : o.handR) ?? "relaxed");
   if (B.head !== 1) { p.g.save(); p.g.translate(N[0], N[1]); p.g.scale(B.head, B.head); p.g.translate(-N[0], -N[1]); }
   try { paperHead(p, L, o, [N[0], N[1] - HEAD_R], t, light, true); } finally { if (B.head !== 1) p.g.restore(); }
+  if (anat) passe(2); // mão no rosto: na frente da cara
+  if (o.juntas && pernas[0] && pernas[1]) o.juntas({
+    ombro: [GB[0].S0, GB[1].S0], cotovelo: [GB[0].E, GB[1].E], punho: [GB[0].W, GB[1].W], quadril: [pernas[0].H, pernas[1].H], joelho: [pernas[0].K, pernas[1].K],
+    tornozelo: [pernas[0].A, pernas[1].A], pescoco: [tx(neckY), neckY], cabeca: [N[0], N[1] - HR], R: HR, chao: sole, braco3: [GB[0].b3, GB[1].b3],
+  });
   if (o.field) forceField(p, cx, (sole + neckY - HEAD_R * 2) / 2, o.field, o.fieldHit ?? 0);
 };
 

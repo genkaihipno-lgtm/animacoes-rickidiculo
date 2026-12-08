@@ -17,6 +17,7 @@ No projeto do estúdio, `projeto/estudio/src/bonecos/` (LEIAME lá; pesquisa em 
 - **Vida** `somaPose(pose, vida(f, {seed}))`: respiração ~105 q, troca de peso 5,3 s + 7,9 s, piscadas com semente, sacadas.
 - **Andar** `andar(distM, modo, dir)` com fase pela distância (pé não escorrega) e `andarAte(caminho, vel, f)` com rampa de 0,4 s.
 - **IK** `ik2` / `ikBraco` (margem 0,98). **Olhar em escada** `olharEscada`.
+- **Anatomia** (`anatomia.ts`, modo `anat`): braço em 3D projetado pelo giro, camadas por profundidade (atrás do tronco / na frente / na frente do rosto), mão a um ponto do corpo com IK 3D (`maoR: { em: "queixo" }`, `maoRk` 0..1), joelho para a frente no perfil, `checarAnatomia` (limites AAOS, chão, cabeça, centro de massa). Nunca deixar braço atrás do corpo sem motivo: conferir na folha `BonecosAnatomia`.
 - **Objetos, sentar e cabelo**: `propL/propR` (16 objetos de `objetos.ts`, mão "hold", polegar por cima), `luzTela`, `sentado` 0..1 (ações `sentar`/`levantar` já animam; de lado `turn: ±1` + banco da cena), `hairSwing: cabeloAuto((q) => pose(q), f)` para rabo/tranças seguirem o corpo com mola.
 - **Rosto**: `PaperPose.face` = um dos 60 nomes de `EXPRESSOES` ou um `Rosto`; `rosto(nome, intensidade, assimetria)`, `misturaRosto`, `linhaRosto` (ordem olhar → sobrancelha → pálpebra → boca → símbolos).
 - **Fala**: `trilhaVisemas(words)` (regras PT-BR da seção 4, boca 2 q adiantada, mínimo 2 q), `rostoFalando(emocao, trilha, f)`, `gestosDaFala` (golpe 2 q antes da tônica, 1 gesto grande a cada ~2,5 s), `ouvinte` (aceno na pausa), `flashSobrancelha`.
