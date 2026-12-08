@@ -1,4 +1,4 @@
-# Ivou parte 5: "o tapa-olho" (roteiro v3, esperando aprovação)
+# Ivou parte 5: "o tapa-olho" (roteiro v3, APROVADO em 07/12/2026)
 
 - **Estilo:** 2D em mundo 3D (boneco de papel recortado), reaproveitando a lan house, a rua e o escritório da parte 4.
 - **Duração estimada:** cerca de 2 min 50 s (limite do dono: 3 min).

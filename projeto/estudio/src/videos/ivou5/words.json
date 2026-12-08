@@ -1,0 +1,2232 @@
+[
+{
+"text": "A",
+"start": 0.0,
+"end": 0.14
+},
+{
+"text": "conta",
+"start": 0.14,
+"end": 0.36
+},
+{
+"text": "da",
+"start": 0.36,
+"end": 0.5
+},
+{
+"text": "sombra",
+"start": 0.5,
+"end": 1.0
+},
+{
+"text": "levou",
+"start": 1.0,
+"end": 1.34
+},
+{
+"text": "o",
+"start": 1.34,
+"end": 1.46
+},
+{
+"text": "Ivou",
+"start": 1.46,
+"end": 1.74
+},
+{
+"text": "até",
+"start": 1.74,
+"end": 1.98
+},
+{
+"text": "uma",
+"start": 1.98,
+"end": 2.18
+},
+{
+"text": "sala",
+"start": 2.18,
+"end": 2.46
+},
+{
+"text": "vazia,",
+"start": 2.46,
+"end": 3.04
+},
+{
+"text": "do",
+"start": 3.24,
+"end": 3.38
+},
+{
+"text": "outro",
+"start": 3.38,
+"end": 3.62
+},
+{
+"text": "lado",
+"start": 3.62,
+"end": 3.88
+},
+{
+"text": "da",
+"start": 3.88,
+"end": 4.08
+},
+{
+"text": "rua.",
+"start": 4.08,
+"end": 4.32
+},
+{
+"text": "No",
+"start": 4.74,
+"end": 4.9
+},
+{
+"text": "chão,",
+"start": 4.9,
+"end": 5.24
+},
+{
+"text": "a",
+"start": 5.5,
+"end": 5.64
+},
+{
+"text": "marca",
+"start": 5.64,
+"end": 5.92
+},
+{
+"text": "de",
+"start": 5.92,
+"end": 6.1
+},
+{
+"text": "um",
+"start": 6.1,
+"end": 6.2
+},
+{
+"text": "tripé.",
+"start": 6.2,
+"end": 6.56
+},
+{
+"text": "E",
+"start": 6.94,
+"end": 7.06
+},
+{
+"text": "no",
+"start": 7.06,
+"end": 7.16
+},
+{
+"text": "lixo,",
+"start": 7.16,
+"end": 7.5
+},
+{
+"text": "um",
+"start": 7.82,
+"end": 7.92
+},
+{
+"text": "recibo:",
+"start": 7.92,
+"end": 8.42
+},
+{
+"text": "Gabinete",
+"start": 8.82,
+"end": 9.36
+},
+{
+"text": "do",
+"start": 9.36,
+"end": 9.58
+},
+{
+"text": "Vereador.",
+"start": 9.58,
+"end": 10.0
+},
+{
+"text": "O",
+"start": 10.6,
+"end": 10.74
+},
+{
+"text": "Ivou,",
+"start": 10.74,
+"end": 11.12
+},
+{
+"text": "um",
+"start": 11.3,
+"end": 11.44
+},
+{
+"text": "moleque",
+"start": 11.44,
+"end": 11.76
+},
+{
+"text": "do",
+"start": 11.76,
+"end": 11.88
+},
+{
+"text": "bairro,",
+"start": 11.88,
+"end": 12.26
+},
+{
+"text": "ganhou",
+"start": 12.48,
+"end": 12.82
+},
+{
+"text": "a",
+"start": 12.82,
+"end": 12.94
+},
+{
+"text": "inteligência",
+"start": 12.94,
+"end": 13.56
+},
+{
+"text": "do",
+"start": 13.56,
+"end": 13.72
+},
+{
+"text": "Evil",
+"start": 13.72,
+"end": 14.12
+},
+{
+"text": "Morty.",
+"start": 14.12,
+"end": 14.52
+},
+{
+"text": "E",
+"start": 14.52,
+"end": 14.98
+},
+{
+"text": "tá",
+"start": 14.98,
+"end": 15.12
+},
+{
+"text": "saindo",
+"start": 15.12,
+"end": 15.5
+},
+{
+"text": "do",
+"start": 15.5,
+"end": 15.66
+},
+{
+"text": "sistema,",
+"start": 15.66,
+"end": 16.16
+},
+{
+"text": "passo",
+"start": 16.5,
+"end": 16.74
+},
+{
+"text": "a",
+"start": 16.74,
+"end": 16.88
+},
+{
+"text": "passo.",
+"start": 16.88,
+"end": 17.2
+},
+{
+"text": "No",
+"start": 17.72,
+"end": 17.88
+},
+{
+"text": "dia",
+"start": 17.88,
+"end": 18.04
+},
+{
+"text": "seguinte,",
+"start": 18.04,
+"end": 18.32
+},
+{
+"text": "um",
+"start": 18.74,
+"end": 18.86
+},
+{
+"text": "convite.",
+"start": 18.86,
+"end": 19.36
+},
+{
+"text": "O",
+"start": 19.74,
+"end": 19.86
+},
+{
+"text": "vereador",
+"start": 19.86,
+"end": 20.28
+},
+{
+"text": "queria",
+"start": 20.28,
+"end": 20.58
+},
+{
+"text": "conhecer",
+"start": 20.58,
+"end": 21.06
+},
+{
+"text": "a",
+"start": 21.06,
+"end": 21.3
+},
+{
+"text": "Curva.",
+"start": 21.3,
+"end": 21.7
+},
+{
+"text": "E",
+"start": 21.92,
+"end": 22.18
+},
+{
+"text": "o",
+"start": 22.18,
+"end": 22.26
+},
+{
+"text": "Ivou",
+"start": 22.26,
+"end": 22.48
+},
+{
+"text": "pensou:",
+"start": 22.48,
+"end": 22.94
+},
+{
+"text": "preciso",
+"start": 23.28,
+"end": 23.64
+},
+{
+"text": "saber",
+"start": 23.64,
+"end": 24.04
+},
+{
+"text": "o",
+"start": 24.04,
+"end": 24.22
+},
+{
+"text": "que",
+"start": 24.22,
+"end": 24.36
+},
+{
+"text": "ele",
+"start": 24.36,
+"end": 24.5
+},
+{
+"text": "quer",
+"start": 24.5,
+"end": 24.8
+},
+{
+"text": "antes",
+"start": 24.8,
+"end": 25.3
+},
+{
+"text": "dele",
+"start": 25.3,
+"end": 25.52
+},
+{
+"text": "abrir",
+"start": 25.52,
+"end": 25.76
+},
+{
+"text": "a",
+"start": 25.76,
+"end": 25.9
+},
+{
+"text": "boca.",
+"start": 25.9,
+"end": 26.16
+},
+{
+"text": "Mas",
+"start": 26.16,
+"end": 26.72
+},
+{
+"text": "como",
+"start": 26.72,
+"end": 27.18
+},
+{
+"text": "ler",
+"start": 27.18,
+"end": 27.38
+},
+{
+"text": "alguém",
+"start": 27.38,
+"end": 27.68
+},
+{
+"text": "que",
+"start": 27.68,
+"end": 27.86
+},
+{
+"text": "treinou",
+"start": 27.86,
+"end": 28.2
+},
+{
+"text": "a",
+"start": 28.2,
+"end": 28.32
+},
+{
+"text": "vida",
+"start": 28.32,
+"end": 28.66
+},
+{
+"text": "inteira",
+"start": 28.66,
+"end": 29.14
+},
+{
+"text": "pra",
+"start": 29.14,
+"end": 29.32
+},
+{
+"text": "não",
+"start": 29.32,
+"end": 29.54
+},
+{
+"text": "ser",
+"start": 29.54,
+"end": 29.76
+},
+{
+"text": "lido?",
+"start": 29.76,
+"end": 30.1
+},
+{
+"text": "Com",
+"start": 30.6,
+"end": 30.74
+},
+{
+"text": "sucata",
+"start": 30.74,
+"end": 31.14
+},
+{
+"text": "da",
+"start": 31.14,
+"end": 31.32
+},
+{
+"text": "lan",
+"start": 31.32,
+"end": 31.46
+},
+{
+"text": "house,",
+"start": 31.46,
+"end": 31.8
+},
+{
+"text": "o",
+"start": 32.04,
+"end": 32.14
+},
+{
+"text": "Ivou",
+"start": 32.14,
+"end": 32.42
+},
+{
+"text": "montou",
+"start": 32.42,
+"end": 32.78
+},
+{
+"text": "um",
+"start": 32.78,
+"end": 32.94
+},
+{
+"text": "tapa-olho.",
+"start": 32.94,
+"end": 33.58
+},
+{
+"text": "Por",
+"start": 34.0,
+"end": 34.08
+},
+{
+"text": "que",
+"start": 34.08,
+"end": 34.22
+},
+{
+"text": "tapar",
+"start": 34.22,
+"end": 34.58
+},
+{
+"text": "um",
+"start": 34.58,
+"end": 34.7
+},
+{
+"text": "olho",
+"start": 34.7,
+"end": 34.86
+},
+{
+"text": "bom?",
+"start": 34.86,
+"end": 35.12
+},
+{
+"text": "Dentro",
+"start": 35.56,
+"end": 35.98
+},
+{
+"text": "tem",
+"start": 35.98,
+"end": 36.18
+},
+{
+"text": "uma",
+"start": 36.18,
+"end": 36.34
+},
+{
+"text": "tela:",
+"start": 36.34,
+"end": 36.68
+},
+{
+"text": "um",
+"start": 37.14,
+"end": 37.28
+},
+{
+"text": "olho",
+"start": 37.28,
+"end": 37.56
+},
+{
+"text": "vê",
+"start": 37.56,
+"end": 37.74
+},
+{
+"text": "a",
+"start": 37.74,
+"end": 37.88
+},
+{
+"text": "rua,",
+"start": 37.88,
+"end": 38.08
+},
+{
+"text": "o",
+"start": 38.38,
+"end": 38.52
+},
+{
+"text": "outro",
+"start": 38.52,
+"end": 38.82
+},
+{
+"text": "vê",
+"start": 38.82,
+"end": 39.14
+},
+{
+"text": "os",
+"start": 39.14,
+"end": 39.28
+},
+{
+"text": "dados.",
+"start": 39.28,
+"end": 39.52
+},
+{
+"text": "Primeiro:",
+"start": 40.02,
+"end": 40.48
+},
+{
+"text": "ele",
+"start": 40.88,
+"end": 40.96
+},
+{
+"text": "segue",
+"start": 40.96,
+"end": 41.32
+},
+{
+"text": "o",
+"start": 41.32,
+"end": 41.5
+},
+{
+"text": "olhar.",
+"start": 41.5,
+"end": 41.78
+},
+{
+"text": "Gente",
+"start": 42.26,
+"end": 42.46
+},
+{
+"text": "que",
+"start": 42.46,
+"end": 42.64
+},
+{
+"text": "não",
+"start": 42.64,
+"end": 42.74
+},
+{
+"text": "mexe",
+"start": 42.74,
+"end": 43.04
+},
+{
+"text": "o",
+"start": 43.04,
+"end": 43.12
+},
+{
+"text": "corpo",
+"start": 43.12,
+"end": 43.48
+},
+{
+"text": "já",
+"start": 43.48,
+"end": 43.72
+},
+{
+"text": "escreve",
+"start": 43.72,
+"end": 44.16
+},
+{
+"text": "só",
+"start": 44.16,
+"end": 44.46
+},
+{
+"text": "com",
+"start": 44.46,
+"end": 44.64
+},
+{
+"text": "os",
+"start": 44.64,
+"end": 44.82
+},
+{
+"text": "olhos.",
+"start": 44.82,
+"end": 45.04
+},
+{
+"text": "Segundo:",
+"start": 45.46,
+"end": 45.96
+},
+{
+"text": "controle",
+"start": 46.36,
+"end": 46.74
+},
+{
+"text": "à",
+"start": 46.74,
+"end": 46.94
+},
+{
+"text": "distância.",
+"start": 46.94,
+"end": 47.46
+},
+{
+"text": "O",
+"start": 47.8,
+"end": 47.9
+},
+{
+"text": "robozinho",
+"start": 47.9,
+"end": 48.42
+},
+{
+"text": "vai",
+"start": 48.42,
+"end": 48.66
+},
+{
+"text": "pra",
+"start": 48.66,
+"end": 48.82
+},
+{
+"text": "onde",
+"start": 48.82,
+"end": 49.06
+},
+{
+"text": "o",
+"start": 49.06,
+"end": 49.18
+},
+{
+"text": "Ivou",
+"start": 49.18,
+"end": 49.48
+},
+{
+"text": "olha.",
+"start": 49.48,
+"end": 49.8
+},
+{
+"text": "Em",
+"start": 50.16,
+"end": 50.28
+},
+{
+"text": "dois",
+"start": 50.28,
+"end": 50.42
+},
+{
+"text": "mil",
+"start": 50.42,
+"end": 50.55
+},
+{
+"text": "e",
+"start": 50.55,
+"end": 50.68
+},
+{
+"text": "um,",
+"start": 50.68,
+"end": 50.82
+},
+{
+"text": "um",
+"start": 51.14,
+"end": 51.24
+},
+{
+"text": "médico",
+"start": 51.24,
+"end": 51.54
+},
+{
+"text": "em",
+"start": 51.54,
+"end": 51.72
+},
+{
+"text": "Nova",
+"start": 51.72,
+"end": 51.86
+},
+{
+"text": "York",
+"start": 51.86,
+"end": 52.28
+},
+{
+"text": "operou",
+"start": 52.28,
+"end": 52.74
+},
+{
+"text": "uma",
+"start": 52.74,
+"end": 52.88
+},
+{
+"text": "paciente",
+"start": 52.88,
+"end": 53.28
+},
+{
+"text": "na",
+"start": 53.28,
+"end": 53.48
+},
+{
+"text": "França...",
+"start": 53.48,
+"end": 54.04
+},
+{
+"text": "por",
+"start": 54.24,
+"end": 54.5
+},
+{
+"text": "controle",
+"start": 54.5,
+"end": 54.92
+},
+{
+"text": "remoto.",
+"start": 54.92,
+"end": 55.44
+},
+{
+"text": "Terceiro:",
+"start": 55.44,
+"end": 56.4
+},
+{
+"text": "leitura.",
+"start": 56.62,
+"end": 57.2
+},
+{
+"text": "A",
+"start": 57.6,
+"end": 57.7
+},
+{
+"text": "pupila",
+"start": 57.7,
+"end": 58.02
+},
+{
+"text": "cresce",
+"start": 58.02,
+"end": 58.6
+},
+{
+"text": "quando",
+"start": 58.6,
+"end": 58.78
+},
+{
+"text": "a",
+"start": 58.78,
+"end": 58.9
+},
+{
+"text": "cabeça",
+"start": 58.9,
+"end": 59.26
+},
+{
+"text": "faz",
+"start": 59.26,
+"end": 59.52
+},
+{
+"text": "força.",
+"start": 59.52,
+"end": 59.96
+},
+{
+"text": "Não",
+"start": 60.38,
+"end": 60.46
+},
+{
+"text": "lê",
+"start": 60.46,
+"end": 60.64
+},
+{
+"text": "pensamento...",
+"start": 60.64,
+"end": 61.22
+},
+{
+"text": "mostra",
+"start": 61.6,
+"end": 61.96
+},
+{
+"text": "esforço.",
+"start": 61.96,
+"end": 62.68
+},
+{
+"text": "Em",
+"start": 63.0,
+"end": 63.16
+},
+{
+"text": "dois",
+"start": 63.16,
+"end": 63.26
+},
+{
+"text": "mil",
+"start": 63.26,
+"end": 63.35
+},
+{
+"text": "e",
+"start": 63.35,
+"end": 63.45
+},
+{
+"text": "vinte",
+"start": 63.45,
+"end": 63.55
+},
+{
+"text": "e",
+"start": 63.55,
+"end": 63.64
+},
+{
+"text": "quatro,",
+"start": 63.64,
+"end": 63.74
+},
+{
+"text": "um",
+"start": 64.34,
+"end": 64.4
+},
+{
+"text": "homem",
+"start": 64.4,
+"end": 64.56
+},
+{
+"text": "paralisado",
+"start": 64.56,
+"end": 65.3
+},
+{
+"text": "mexeu",
+"start": 65.3,
+"end": 65.72
+},
+{
+"text": "o",
+"start": 65.72,
+"end": 65.88
+},
+{
+"text": "cursor",
+"start": 65.88,
+"end": 66.18
+},
+{
+"text": "só",
+"start": 66.18,
+"end": 66.56
+},
+{
+"text": "pensando,",
+"start": 66.56,
+"end": 67.04
+},
+{
+"text": "com",
+"start": 67.04,
+"end": 67.48
+},
+{
+"text": "um",
+"start": 67.48,
+"end": 67.78
+},
+{
+"text": "chip",
+"start": 67.78,
+"end": 67.88
+},
+{
+"text": "no",
+"start": 67.88,
+"end": 68.06
+},
+{
+"text": "cérebro.",
+"start": 68.06,
+"end": 68.56
+},
+{
+"text": "O",
+"start": 68.9,
+"end": 69.04
+},
+{
+"text": "Ivou",
+"start": 69.04,
+"end": 69.36
+},
+{
+"text": "ligou",
+"start": 69.36,
+"end": 69.76
+},
+{
+"text": "o",
+"start": 69.76,
+"end": 69.92
+},
+{
+"text": "tapa-olho",
+"start": 69.92,
+"end": 70.38
+},
+{
+"text": "direto",
+"start": 70.38,
+"end": 70.96
+},
+{
+"text": "no",
+"start": 70.96,
+"end": 71.1
+},
+{
+"text": "nervo",
+"start": 71.1,
+"end": 71.56
+},
+{
+"text": "do",
+"start": 71.56,
+"end": 71.68
+},
+{
+"text": "olho.",
+"start": 71.68,
+"end": 71.94
+},
+{
+"text": "E",
+"start": 72.24,
+"end": 72.42
+},
+{
+"text": "alguma",
+"start": 72.42,
+"end": 72.84
+},
+{
+"text": "coisa",
+"start": 72.84,
+"end": 73.28
+},
+{
+"text": "quebrou.",
+"start": 73.28,
+"end": 73.76
+},
+{
+"text": "Até",
+"start": 74.1,
+"end": 74.34
+},
+{
+"text": "ontem,",
+"start": 74.34,
+"end": 74.78
+},
+{
+"text": "ele",
+"start": 74.92,
+"end": 75.0
+},
+{
+"text": "calculava",
+"start": 75.0,
+"end": 75.48
+},
+{
+"text": "rápido.",
+"start": 75.48,
+"end": 75.9
+},
+{
+"text": "Agora,",
+"start": 76.28,
+"end": 76.66
+},
+{
+"text": "sumiu",
+"start": 77.02,
+"end": 77.54
+},
+{
+"text": "o",
+"start": 77.54,
+"end": 77.7
+},
+{
+"text": "\"não",
+"start": 77.7,
+"end": 77.84
+},
+{
+"text": "sei\".",
+"start": 77.84,
+"end": 78.2
+},
+{
+"text": "A",
+"start": 78.64,
+"end": 78.72
+},
+{
+"text": "Wikipédia",
+"start": 78.72,
+"end": 79.14
+},
+{
+"text": "inteira,",
+"start": 79.14,
+"end": 79.76
+},
+{
+"text": "só",
+"start": 79.94,
+"end": 80.14
+},
+{
+"text": "o",
+"start": 80.14,
+"end": 80.26
+},
+{
+"text": "texto,",
+"start": 80.26,
+"end": 80.52
+},
+{
+"text": "cabe",
+"start": 80.88,
+"end": 81.02
+},
+{
+"text": "num",
+"start": 81.02,
+"end": 81.16
+},
+{
+"text": "cartão",
+"start": 81.16,
+"end": 81.6
+},
+{
+"text": "de",
+"start": 81.6,
+"end": 81.7
+},
+{
+"text": "memória.",
+"start": 81.7,
+"end": 82.16
+},
+{
+"text": "E",
+"start": 82.16,
+"end": 82.54
+},
+{
+"text": "inteligência",
+"start": 82.54,
+"end": 83.06
+},
+{
+"text": "artificial",
+"start": 83.06,
+"end": 83.64
+},
+{
+"text": "pequena",
+"start": 83.64,
+"end": 84.14
+},
+{
+"text": "já",
+"start": 84.14,
+"end": 84.36
+},
+{
+"text": "roda",
+"start": 84.36,
+"end": 84.7
+},
+{
+"text": "no",
+"start": 84.7,
+"end": 84.8
+},
+{
+"text": "celular,",
+"start": 84.8,
+"end": 85.24
+},
+{
+"text": "sem",
+"start": 85.42,
+"end": 85.74
+},
+{
+"text": "internet.",
+"start": 85.74,
+"end": 86.18
+},
+{
+"text": "O",
+"start": 86.66,
+"end": 86.8
+},
+{
+"text": "Ivou",
+"start": 86.8,
+"end": 87.12
+},
+{
+"text": "juntou",
+"start": 87.12,
+"end": 87.52
+},
+{
+"text": "os",
+"start": 87.52,
+"end": 87.7
+},
+{
+"text": "dois...",
+"start": 87.7,
+"end": 87.92
+},
+{
+"text": "dentro",
+"start": 88.32,
+"end": 88.74
+},
+{
+"text": "do",
+"start": 88.74,
+"end": 88.98
+},
+{
+"text": "olho.",
+"start": 88.98,
+"end": 89.22
+},
+{
+"text": "Robótica,",
+"start": 89.6,
+"end": 90.24
+},
+{
+"text": "TI,",
+"start": 90.46,
+"end": 90.72
+},
+{
+"text": "história,",
+"start": 91.08,
+"end": 91.48
+},
+{
+"text": "geografia.",
+"start": 91.78,
+"end": 92.38
+},
+{
+"text": "Psicologia,",
+"start": 92.68,
+"end": 93.26
+},
+{
+"text": "direito,",
+"start": 93.54,
+"end": 93.76
+},
+{
+"text": "economia.",
+"start": 94.18,
+"end": 94.72
+},
+{
+"text": "Medicina,",
+"start": 95.0,
+"end": 95.58
+},
+{
+"text": "astronomia,",
+"start": 95.76,
+"end": 96.5
+},
+{
+"text": "engenharia.",
+"start": 96.7,
+"end": 97.26
+},
+{
+"text": "Tudo.",
+"start": 97.66,
+"end": 97.86
+},
+{
+"text": "O",
+"start": 98.34,
+"end": 98.48
+},
+{
+"text": "tapa-olho",
+"start": 98.48,
+"end": 99.02
+},
+{
+"text": "responde",
+"start": 99.02,
+"end": 99.56
+},
+{
+"text": "antes",
+"start": 99.56,
+"end": 99.94
+},
+{
+"text": "dele",
+"start": 99.94,
+"end": 100.18
+},
+{
+"text": "terminar",
+"start": 100.18,
+"end": 100.6
+},
+{
+"text": "de",
+"start": 100.6,
+"end": 100.76
+},
+{
+"text": "pensar.",
+"start": 100.76,
+"end": 101.08
+},
+{
+"text": "Na",
+"start": 101.5,
+"end": 101.68
+},
+{
+"text": "quinta,",
+"start": 101.68,
+"end": 102.02
+},
+{
+"text": "o",
+"start": 102.26,
+"end": 102.32
+},
+{
+"text": "vereador",
+"start": 102.32,
+"end": 102.68
+},
+{
+"text": "foi",
+"start": 102.68,
+"end": 102.96
+},
+{
+"text": "direto:",
+"start": 102.96,
+"end": 103.46
+},
+{
+"text": "a",
+"start": 103.78,
+"end": 103.88
+},
+{
+"text": "prefeitura",
+"start": 103.88,
+"end": 104.42
+},
+{
+"text": "quer",
+"start": 104.42,
+"end": 104.64
+},
+{
+"text": "adotar",
+"start": 104.64,
+"end": 105.18
+},
+{
+"text": "a",
+"start": 105.18,
+"end": 105.3
+},
+{
+"text": "Curva.",
+"start": 105.3,
+"end": 105.7
+},
+{
+"text": "Todo",
+"start": 106.06,
+"end": 106.22
+},
+{
+"text": "mês,",
+"start": 106.22,
+"end": 106.52
+},
+{
+"text": "cada",
+"start": 106.82,
+"end": 107.0
+},
+{
+"text": "morador",
+"start": 107.0,
+"end": 107.46
+},
+{
+"text": "ganha",
+"start": 107.46,
+"end": 107.82
+},
+{
+"text": "uma",
+"start": 107.82,
+"end": 107.96
+},
+{
+"text": "renda",
+"start": 107.96,
+"end": 108.32
+},
+{
+"text": "em",
+"start": 108.32,
+"end": 108.4
+},
+{
+"text": "Curva,",
+"start": 108.4,
+"end": 108.82
+},
+{
+"text": "paga",
+"start": 108.96,
+"end": 109.2
+},
+{
+"text": "pela",
+"start": 109.2,
+"end": 109.4
+},
+{
+"text": "prefeitura.",
+"start": 109.4,
+"end": 110.02
+},
+{
+"text": "Igual",
+"start": 110.02,
+"end": 110.54
+},
+{
+"text": "Maricá",
+"start": 110.62,
+"end": 110.96
+},
+{
+"text": "faz",
+"start": 110.96,
+"end": 111.2
+},
+{
+"text": "com",
+"start": 111.2,
+"end": 111.32
+},
+{
+"text": "a",
+"start": 111.32,
+"end": 111.38
+},
+{
+"text": "mumbuca,",
+"start": 111.38,
+"end": 111.82
+},
+{
+"text": "pra",
+"start": 111.98,
+"end": 112.15
+},
+{
+"text": "noventa",
+"start": 112.15,
+"end": 112.31
+},
+{
+"text": "e",
+"start": 112.31,
+"end": 112.48
+},
+{
+"text": "três",
+"start": 112.48,
+"end": 112.64
+},
+{
+"text": "mil",
+"start": 112.64,
+"end": 113.28
+},
+{
+"text": "pessoas.",
+"start": 113.28,
+"end": 113.74
+},
+{
+"text": "O",
+"start": 114.2,
+"end": 114.32
+},
+{
+"text": "aplicativo",
+"start": 114.32,
+"end": 114.92
+},
+{
+"text": "vai",
+"start": 114.92,
+"end": 115.12
+},
+{
+"text": "pra",
+"start": 115.12,
+"end": 115.26
+},
+{
+"text": "um",
+"start": 115.26,
+"end": 115.36
+},
+{
+"text": "servidor",
+"start": 115.36,
+"end": 115.76
+},
+{
+"text": "de",
+"start": 115.76,
+"end": 115.96
+},
+{
+"text": "verdade,",
+"start": 115.96,
+"end": 116.38
+},
+{
+"text": "com",
+"start": 116.68,
+"end": 116.8
+},
+{
+"text": "cópia.",
+"start": 116.8,
+"end": 117.26
+},
+{
+"text": "E",
+"start": 117.5,
+"end": 117.58
+},
+{
+"text": "o",
+"start": 117.58,
+"end": 117.62
+},
+{
+"text": "dinheiro",
+"start": 117.62,
+"end": 117.86
+},
+{
+"text": "novo...",
+"start": 117.86,
+"end": 118.3
+},
+{
+"text": "roda",
+"start": 118.3,
+"end": 118.84
+},
+{
+"text": "no",
+"start": 118.84,
+"end": 118.96
+},
+{
+"text": "bairro.",
+"start": 118.96,
+"end": 119.34
+},
+{
+"text": "Mas...",
+"start": 119.64,
+"end": 120.06
+},
+{
+"text": "o",
+"start": 120.06,
+"end": 120.66
+},
+{
+"text": "tapa-olho",
+"start": 120.66,
+"end": 121.32
+},
+{
+"text": "via",
+"start": 121.32,
+"end": 121.54
+},
+{
+"text": "outra",
+"start": 121.54,
+"end": 121.9
+},
+{
+"text": "coisa.",
+"start": 121.9,
+"end": 122.32
+},
+{
+"text": "Quando",
+"start": 122.74,
+"end": 122.9
+},
+{
+"text": "o",
+"start": 122.9,
+"end": 123.02
+},
+{
+"text": "vereador",
+"start": 123.02,
+"end": 123.3
+},
+{
+"text": "falou",
+"start": 123.3,
+"end": 123.78
+},
+{
+"text": "\"a",
+"start": 124.08,
+"end": 124.18
+},
+{
+"text": "senha",
+"start": 124.18,
+"end": 124.6
+},
+{
+"text": "fica",
+"start": 124.6,
+"end": 124.9
+},
+{
+"text": "com",
+"start": 124.9,
+"end": 125.1
+},
+{
+"text": "a",
+"start": 125.1,
+"end": 125.18
+},
+{
+"text": "prefeitura\"...",
+"start": 125.18,
+"end": 125.7
+},
+{
+"text": "a",
+"start": 126.12,
+"end": 126.28
+},
+{
+"text": "pupila",
+"start": 126.28,
+"end": 126.64
+},
+{
+"text": "dele",
+"start": 126.64,
+"end": 126.94
+},
+{
+"text": "dobrou.",
+"start": 126.94,
+"end": 127.48
+},
+{
+"text": "Quem",
+"start": 127.84,
+"end": 128.0
+},
+{
+"text": "paga",
+"start": 128.0,
+"end": 128.34
+},
+{
+"text": "a",
+"start": 128.34,
+"end": 128.54
+},
+{
+"text": "conta",
+"start": 128.54,
+"end": 128.82
+},
+{
+"text": "manda",
+"start": 128.82,
+"end": 129.34
+},
+{
+"text": "no",
+"start": 129.34,
+"end": 129.44
+},
+{
+"text": "dinheiro.",
+"start": 129.44,
+"end": 129.84
+},
+{
+"text": "E",
+"start": 130.18,
+"end": 130.3
+},
+{
+"text": "em",
+"start": 130.3,
+"end": 130.42
+},
+{
+"text": "ano",
+"start": 130.42,
+"end": 130.62
+},
+{
+"text": "de",
+"start": 130.62,
+"end": 130.74
+},
+{
+"text": "eleição,",
+"start": 130.74,
+"end": 131.12
+},
+{
+"text": "a",
+"start": 131.42,
+"end": 131.46
+},
+{
+"text": "lei",
+"start": 131.46,
+"end": 131.62
+},
+{
+"text": "proíbe",
+"start": 131.62,
+"end": 132.08
+},
+{
+"text": "a",
+"start": 132.08,
+"end": 132.2
+},
+{
+"text": "prefeitura",
+"start": 132.2,
+"end": 132.68
+},
+{
+"text": "de",
+"start": 132.68,
+"end": 132.84
+},
+{
+"text": "criar",
+"start": 132.84,
+"end": 133.1
+},
+{
+"text": "benefício",
+"start": 133.1,
+"end": 133.6
+},
+{
+"text": "novo.",
+"start": 133.6,
+"end": 134.0
+},
+{
+"text": "Porque",
+"start": 134.2,
+"end": 134.48
+},
+{
+"text": "dinheiro",
+"start": 134.48,
+"end": 134.8
+},
+{
+"text": "na",
+"start": 134.8,
+"end": 135.08
+},
+{
+"text": "mão,",
+"start": 135.08,
+"end": 135.38
+},
+{
+"text": "perto",
+"start": 135.62,
+"end": 135.8
+},
+{
+"text": "da",
+"start": 135.8,
+"end": 136.04
+},
+{
+"text": "urna,",
+"start": 136.04,
+"end": 136.4
+},
+{
+"text": "vira",
+"start": 136.62,
+"end": 136.84
+},
+{
+"text": "voto.",
+"start": 136.84,
+"end": 137.32
+},
+{
+"text": "E",
+"start": 137.32,
+"end": 137.68
+},
+{
+"text": "se",
+"start": 137.68,
+"end": 137.76
+},
+{
+"text": "o",
+"start": 137.76,
+"end": 137.84
+},
+{
+"text": "prefeito",
+"start": 137.84,
+"end": 138.2
+},
+{
+"text": "mudar...",
+"start": 138.2,
+"end": 138.6
+},
+{
+"text": "quem",
+"start": 139.06,
+"end": 139.18
+},
+{
+"text": "garante",
+"start": 139.18,
+"end": 139.62
+},
+{
+"text": "que",
+"start": 139.62,
+"end": 139.74
+},
+{
+"text": "a",
+"start": 139.74,
+"end": 139.84
+},
+{
+"text": "Curva",
+"start": 139.84,
+"end": 140.14
+},
+{
+"text": "continua?",
+"start": 140.14,
+"end": 140.6
+},
+{
+"text": "O",
+"start": 141.16,
+"end": 141.22
+},
+{
+"text": "Ivou",
+"start": 141.22,
+"end": 141.56
+},
+{
+"text": "fez",
+"start": 141.56,
+"end": 141.76
+},
+{
+"text": "a",
+"start": 141.76,
+"end": 141.9
+},
+{
+"text": "cara",
+"start": 141.9,
+"end": 142.14
+},
+{
+"text": "de",
+"start": 142.14,
+"end": 142.24
+},
+{
+"text": "paisagem:",
+"start": 142.24,
+"end": 142.82
+},
+{
+"text": "\"vou",
+"start": 143.3,
+"end": 143.42
+},
+{
+"text": "pensar.\"",
+"start": 143.42,
+"end": 143.72
+},
+{
+"text": "E",
+"start": 144.32,
+"end": 144.42
+},
+{
+"text": "você?",
+"start": 144.42,
+"end": 144.68
+},
+{
+"text": "Deixaria",
+"start": 145.0,
+"end": 145.52
+},
+{
+"text": "a",
+"start": 145.52,
+"end": 145.66
+},
+{
+"text": "prefeitura",
+"start": 145.66,
+"end": 146.12
+},
+{
+"text": "pagar",
+"start": 146.12,
+"end": 146.44
+},
+{
+"text": "o",
+"start": 146.44,
+"end": 146.66
+},
+{
+"text": "teu",
+"start": 146.66,
+"end": 146.74
+},
+{
+"text": "bairro...",
+"start": 146.74,
+"end": 147.24
+},
+{
+"text": "se",
+"start": 147.24,
+"end": 147.5
+},
+{
+"text": "a",
+"start": 147.5,
+"end": 147.62
+},
+{
+"text": "senha",
+"start": 147.62,
+"end": 147.9
+},
+{
+"text": "ficasse",
+"start": 147.9,
+"end": 148.26
+},
+{
+"text": "com",
+"start": 148.26,
+"end": 148.46
+},
+{
+"text": "ela?",
+"start": 148.46,
+"end": 148.68
+},
+{
+"text": "Aí",
+"start": 149.06,
+"end": 149.34
+},
+{
+"text": "o",
+"start": 149.34,
+"end": 149.48
+},
+{
+"text": "tapa-olho",
+"start": 149.48,
+"end": 149.92
+},
+{
+"text": "apitou.",
+"start": 149.92,
+"end": 150.36
+},
+{
+"text": "Na",
+"start": 150.64,
+"end": 150.76
+},
+{
+"text": "lan",
+"start": 150.76,
+"end": 150.92
+},
+{
+"text": "house,",
+"start": 150.92,
+"end": 151.24
+},
+{
+"text": "o",
+"start": 151.4,
+"end": 151.5
+},
+{
+"text": "robozinho",
+"start": 151.5,
+"end": 151.92
+},
+{
+"text": "avisou:",
+"start": 151.92,
+"end": 152.36
+},
+{
+"text": "alguém",
+"start": 152.64,
+"end": 153.02
+},
+{
+"text": "entrou",
+"start": 153.02,
+"end": 153.4
+},
+{
+"text": "como",
+"start": 153.4,
+"end": 153.64
+},
+{
+"text": "administrador.",
+"start": 153.64,
+"end": 154.56
+},
+{
+"text": "De",
+"start": 154.82,
+"end": 154.98
+},
+{
+"text": "um",
+"start": 154.98,
+"end": 155.08
+},
+{
+"text": "celular...",
+"start": 155.08,
+"end": 155.58
+},
+{
+"text": "aqui",
+"start": 155.92,
+"end": 156.2
+},
+{
+"text": "no",
+"start": 156.2,
+"end": 156.36
+},
+{
+"text": "centro.",
+"start": 156.36,
+"end": 156.78
+},
+{
+"text": "Só",
+"start": 157.24,
+"end": 157.4
+},
+{
+"text": "o",
+"start": 157.4,
+"end": 157.54
+},
+{
+"text": "Ivou",
+"start": 157.54,
+"end": 157.96
+},
+{
+"text": "tinha",
+"start": 157.96,
+"end": 158.08
+},
+{
+"text": "a",
+"start": 158.08,
+"end": 158.08
+},
+{
+"text": "senha.",
+"start": 158.08,
+"end": 158.6
+},
+{
+"text": "Então...",
+"start": 158.8,
+"end": 159.1
+},
+{
+"text": "quem",
+"start": 159.56,
+"end": 159.7
+},
+{
+"text": "deu?",
+"start": 159.7,
+"end": 159.98
+},
+{
+"text": "Segue",
+"start": 160.44,
+"end": 160.72
+},
+{
+"text": "aí,",
+"start": 160.72,
+"end": 160.96
+},
+{
+"text": "na",
+"start": 160.96,
+"end": 161.24
+},
+{
+"text": "parte",
+"start": 161.24,
+"end": 161.5
+},
+{
+"text": "seis.",
+"start": 161.5,
+"end": 161.88
+}
+]
