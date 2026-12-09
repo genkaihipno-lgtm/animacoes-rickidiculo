@@ -110,12 +110,12 @@ export const impactoDaAcao = (a: Acao2, f: number) => {
 };
 
 // ---- atalhos de pose ---------------------------------------------------------------------------------------------------
-const P = (n: NomePose = "parado", x: Pose = {}): Pose => pose(n, x);
+export const P = (n: NomePose = "parado", x: Pose = {}): Pose => pose(n, x);
 /** de perfil, olhando para a direita */
-const PF = (x: Pose = {}, n: NomePose = "parado"): Pose => pose(n, { turn: 1, fwdL: [4, 4], fwdR: [4, 4], ...x });
+export const PF = (x: Pose = {}, n: NomePose = "parado"): Pose => pose(n, { turn: 1, fwdL: [4, 4], fwdR: [4, 4], ...x });
 /** 3/4 */
-const P34 = (x: Pose = {}, n: NomePose = "parado"): Pose => pose(n, { turn: 0.35, ...x });
-const K = (f: number, p?: Pose, corpo?: Corpo, fx?: Fx, e?: Ease): Chave2 => ({ f, pose: p, corpo, fx, e });
+export const P34 = (x: Pose = {}, n: NomePose = "parado"): Pose => pose(n, { turn: 0.35, ...x });
+export const K = (f: number, p?: Pose, corpo?: Corpo, fx?: Fx, e?: Ease): Chave2 => ({ f, pose: p, corpo, fx, e });
 const parabola = (u: number) => 4 * u * (1 - u);
 const pernasCorrendo = (dist: number, modo: "correr" | "trote" = "correr"): Pose => { const a = andar(dist, modo, 1); return { legL: a.legL, legR: a.legR, fwdL: a.fwdL, fwdR: a.fwdR }; };
 

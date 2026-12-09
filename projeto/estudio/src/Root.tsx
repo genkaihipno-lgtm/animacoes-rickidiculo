@@ -1,3 +1,4 @@
+import { CenaTeste, CenaTesteRevisao, CENA_W, CENA_H, CENA_FRAMES } from "./bonecos/CenaTeste";
 import React from "react";
 import { Composition } from "remotion";
 import { PisaShort, PISA_FRAMES } from "./videos/pisa/Pisa";
@@ -40,6 +41,8 @@ export const Root: React.FC = () => (
     <Composition id="Sonda" component={Sonda} durationInFrames={1} fps={30} width={2400} height={1200} />
     <Composition id="BonecosAcoesPlus" component={FolhaAcoesPlus} durationInFrames={1} fps={30} width={PLUS_W} height={PLUS_H} />
     <Composition id="BonecosAcoesPlusDemo" component={DemoAcoesPlus} durationInFrames={PLUSV_FRAMES} fps={30} width={PLUSV_W} height={PLUSV_H} />
+    <Composition id="CenaTeste" component={CenaTeste} durationInFrames={CENA_FRAMES} fps={30} width={CENA_W} height={CENA_H} />
+    <Composition id="CenaTesteRevisao" component={CenaTesteRevisao} durationInFrames={1} fps={30} width={CENA_W} height={CENA_H} />
     <Composition id="DemoCasimir" component={DemoCasimir} durationInFrames={CASIMIR_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="BonecosDemo" component={DemoAcoes} durationInFrames={DEMO_FRAMES} fps={30} width={DEMO_W} height={DEMO_H} />
     <Composition id="Microondas" component={Microondas} durationInFrames={MICRO_FRAMES} fps={30} width={1080} height={1920} />

@@ -124,6 +124,7 @@ if (impactoDaAcao(a, f - f0)) quadroDeImpacto(g, 1080, 1920, 1);   // 1-2 q de t
   - pé dentro do degrau;
   - punho fora do saco.
   Toda cena nova com objeto passa por essa conferência antes do render.
+- **Cena modelo:** `CenaTeste.tsx` (15 s, Ivou e Davi) junta empurrar, aparecer, telecinese, chutar, soco, esquiva e uma caixa que cai do céu. A bola rola da tampa inclinada e para no bico do pé, porque a velocidade é calculada para isso. O chute leva a bola até o punho do Davi no quadro do soco, e a devolução mira a cabeça do Ivou, por isso ele precisa se abaixar. A composição `CenaTesteRevisao` varre os 450 quadros (`REVISAO_CENA`).
 
 **Regras e números:**
 - **Quadros:** antecipação de 2 a 3 vezes o golpe, smear de 1-2 q e hold de 6 a 12 q.
