@@ -19,7 +19,7 @@ type G = CanvasRenderingContext2D;
 type P2 = [number, number];
 export const CENA_W = 1080, CENA_H = 1920, CENA_FRAMES = 450;
 const CHAO = 1180, KK = 0.42, R = 62 * KK;
-const XI0 = 90, XD = 910;
+const XI0 = -50, XD = 910;
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const cl = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const rotP = (p: P2, graus: number): P2 => { const a = (graus * Math.PI) / 180; return [p[0] * Math.cos(a) - p[1] * Math.sin(a), p[0] * Math.sin(a) + p[1] * Math.cos(a)]; };
@@ -130,8 +130,8 @@ const bolaEm = (g: G, f: number, caixaInfo?: InfoDesenho): { p: P2; rot: number 
 const cam = (f: number): { s: number; x: number; y: number } => {
   if (f < FIM_PUSH) { const t = E.inOut(f / FIM_PUSH); return { s: lerp(1.18, 1.02, t), x: lerp(330, 470, t), y: CHAO - 230 }; }
   if (f < CORTE2) { const t = E.inOut(cl((f - 140) / 40)); return { s: lerp(1.5, 1.0, t), x: lerp(780, 540, t), y: lerp(CHAO - 220, CHAO - 330, t) }; }
-  if (f < QUEDA0) { const t = cl((f - CORTE2) / (QUEDA0 - CORTE2)); return { s: lerp(1.3, 1.22, t), x: lerp(520, 545, t), y: CHAO - 250 }; }
-  const t = E.inOut(cl((f - QUEDA0) / 40)); return { s: lerp(1.22, 1.14, t), x: 555, y: CHAO - 270 };
+  if (f < QUEDA0) { const t = cl((f - CORTE2) / (QUEDA0 - CORTE2)); return { s: lerp(1.24, 1.2, t), x: lerp(565, 575, t), y: CHAO - 250 }; }
+  const t = E.inOut(cl((f - QUEDA0) / 40)); return { s: lerp(1.2, 1.12, t), x: 575, y: CHAO - 270 };
 };
 const IMPACTOS = [{ f: IMP_K, forca: 0.3 }, { f: F_HIT, forca: 0.6 }];
 
@@ -215,6 +215,14 @@ export const CenaTesteRevisao: React.FC = () => useCanvas((g) => {
     if (cx.visivel && f >= QUEDA0) { const r = { x: cx.c[0] - cx.r.w / 2, y: cx.c[1] - cx.r.h / 2, w: cx.r.w, h: cx.r.h }; for (const m of [mi, md]) for (const p of [m.cabeca, m.centro, ...m.dedos, ...m.pontasPe]) if (dentro(p, r)) { erros.push(`q${f}: caixa caindo em cima de ${m === mi ? "Ivou" : "Davi"}`); break; } }
     if (f === F_HIT) { const dd = Math.hypot(md.dedos[md.frente][0] - b!.p[0], md.dedos[md.frente][1] - b!.p[1]); if (Math.abs(dd - R * 0.9) > 4) erros.push(`soco não encosta na bola ${px(dd)}`); }
   }
+  // 2b) pé de apoio não escorrega no empurrar (o pé mais baixo nos dois quadros fica parado)
+  let escorrega = 0, piorQ = 0;
+  for (let f = 1; f < FIM_PUSH; f++) { // o pé de apoio é o que menos anda; ele tem que ficar parado
+    const a = medir(g, ivou(f - 1), f - 1), b = medir(g, ivou(f), f), dx = Math.min(...[0, 1].map((i) => Math.abs(b.tornozelos[i][0] - a.tornozelos[i][0])));
+    if (dx > escorrega) { escorrega = dx; piorQ = f; }
+  }
+  console.log("ESCORREGA", escorrega.toFixed(2), piorQ);
+  if (escorrega > 2.5) erros.push(`pé escorregando no empurrar ${escorrega.toFixed(1)} px (q${piorQ})`);
   // 3) sem a esquiva, a bola acertaria a cabeça (a esquiva tem motivo)
   const ce = cabecaEmPe(g), bv = bolaEm(g, F_BACK + T2)!; if (Math.hypot(bv.p[0] - ce[0], bv.p[1] - ce[1]) > R + 40) erros.push("a bola nem passaria perto da cabeça");
   g.fillStyle = "#fff"; g.fillRect(0, 0, CENA_W, CENA_H); texto(g, erros.length ? `${erros.length} erro(s)` : "revisão da cena: tudo ok", CENA_W / 2, 200, 50, erros.length ? "#d0201a" : "#2a8a3a");

@@ -186,13 +186,32 @@ export const subir = (o: { h?: number; dx?: number } = {}): Acao2 => {
   };
 };
 /** empurrar algo pesado (loop de 30 q; avança `passo` m por ciclo) */
+/** passada com o pé de apoio TRAVADO no chão: cada perna fica parada no chão (o ângulo sai do asin da distância pé-quadril)
+ *  enquanto o corpo anda, e na outra metade do ciclo volta para a frente com o joelho dobrado. `dist` em m, `S` = passo (m),
+ *  `atras` = quanto os pés ficam atrás do quadril (m). Devolve legL/legR no padrão de perfil (legR > 0 frente, legL > 0 trás). */
+export const passadaTravada = (dist: number, S = 0.3, atras = 0.1): Pose => {
+  const L = HIP * 0.98 * 0.67, perna = (fase: number): [number, number] => {
+    const u = (((fase % 1) + 1) % 1); // 0..0,5 apoio, 0,5..1 balanço
+    let xr: number, joelho: number;
+    if (u < 0.5) { xr = S / 2 - (u / 0.5) * S; joelho = 0.05; }
+    else { const v = (u - 0.5) / 0.5, e = 0.5 - 0.5 * Math.cos(v * Math.PI); xr = -S / 2 + e * S; joelho = 0.05 + 0.55 * Math.sin(v * Math.PI); }
+    return [(Math.asin(clamp(((xr - atras) * METRO) / L, -0.9, 0.9)) * 180) / Math.PI, joelho];
+  };
+  const f = dist / (2 * S), r = perna(f), l = perna(f + 0.5);
+  return { legR: r, legL: [-l[0], l[1]] };
+};
 export const empurrar = (o: { passo?: number } = {}): Acao2 => {
-  const passo = (o.passo ?? 0.22) * METRO;
+  // passos de verdade: pé de apoio travado no chão (`passadaTravada`), tronco inclinado e braços esticados na caixa.
+  // `passo` = velocidade em m/s.
+  const vel = o.passo ?? 0.33;
+  const corpo = PF({ lean: 28, fwdL: [78, 84], fwdR: [74, 80], handL: "open", handR: "open", legR: [0, 0], legL: [0, 0] });
   return {
     nome: "empurrar", dur: 30, loop: true,
-    chaves: [K(0, PF({ lean: 28, fwdL: [78, 84], fwdR: [74, 80], handL: "open", handR: "open", legR: [26, 0.45], legL: [34, 0.05] })),
-      K(15, PF({ lean: 30, fwdL: [80, 86], fwdR: [76, 82], handL: "open", handR: "open", legR: [14, 0.25], legL: [44, 0.12] })), K(30, PF({ lean: 28, fwdL: [78, 84], fwdR: [74, 80], handL: "open", handR: "open", legR: [26, 0.45], legL: [34, 0.05] }))],
-    extra: (q, bruto) => ({ corpo: { x: (bruto / 30) * passo }, pose: { lean: Math.sin(bruto * 0.9) * 0.8 } }),
+    chaves: [K(0, corpo), K(30, corpo)],
+    extra: (q, bruto) => {
+      const dist = (bruto / 30) * vel, pa = passadaTravada(dist);
+      return { corpo: { x: dist * METRO }, pose: { ...pa, lean: Math.sin((dist / 0.3) * Math.PI) * 1.2 } };
+    },
   };
 };
 /** levantar e carregar peso (peso 0 leve .. 1 muito pesado; `super` = força sobre-humana, ergue acima da cabeça) */
