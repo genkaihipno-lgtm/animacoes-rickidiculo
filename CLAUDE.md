@@ -38,6 +38,7 @@ Esta pasta guarda os projetos de vídeos animados do TikTok (perfil **@Rickidicu
 15. Voz clara e em destaque, música e efeitos em volumes confortáveis.
 16. Ele autorizou baixar VFX, iluminação e outros recursos das referências. Também liberou Poly Haven, Kenney, Quaternius, ambientCG, OpenGameArt, Freesound, Incompetech e Google Drive.
 17. Pedido mais recente (05/12/2026): mais realismo e detalhe. Os objetos no tamanho certo (a mosca-robô tem de 2 a 7 mm). Os personagens se mexem mais e com lógica (para alcançar um copo no alto, o professor precisa subir em algo). Abusar do movimento de câmera, principalmente com coisas pequenas, e usar lupa nas demonstrações.
+18. Pedido de 09/12/2026: **cada personagem (ou série) tem o próprio mundo**, pronto e reaproveitado em todas as partes. São a casa, o bairro, os lugares onde as coisas acontecem e onde as invenções são feitas, tudo ligado para a câmera ir de um lugar ao outro sem corte. O modelo é o mundo do Ivou (`projeto/estudio/src/mundos/ivou/`, com lugares e câmeras com nome em `mapa.ts`). Personagem novo ganha o mundo dele antes do primeiro vídeo. Série que ainda não tem (ex.: o Davi) ganha quando for produzir a próxima parte. Lugar novo que a história pedir é acrescentado no mundo, não montado avulso na cena.
 
 ## Notebook
 Windows, GPU integrada Intel UHD Graphics (o render 3D é lento: prefira renderizar em blocos).

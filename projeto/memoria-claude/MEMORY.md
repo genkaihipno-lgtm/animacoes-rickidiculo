@@ -4,3 +4,4 @@
 - [GitHub do projeto](github-repositorio.md) — repo privado genkaihipno-lgtm/animacoes-rickidiculo; commit + push a cada etapa
 - [Kit para compartilhar](kit-para-compartilhar.md) — zips com tudo para outras IAs/celular em projeto/kit-para-compartilhar (máx. 30 MB cada)
 - [Usuário: criador de vídeos curtos](usuario-criador-de-videos.md) — brasileiro, faz Shorts/Reels animados no Windows, prefere explicação simples
+- [Mundo próprio por personagem](mundo-proprio-por-personagem.md) — regra 09/12: cada série tem seu mundo reaproveitado (modelo: mundos/ivou); falta o do Davi
