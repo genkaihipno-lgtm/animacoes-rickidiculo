@@ -17,3 +17,5 @@ A pasta-fonte do kit foi montada no scratchpad, que pode sumir. Para refazer, us
 
 **Why:** o envio para o celular aceita no máximo 30 MB por arquivo; por isso o kit é dividido e a biblioteca (2,6 GB) vai só como script de download.
 **How to apply:** depois de cada vídeo novo ou mudança de regra/skill, oferecer atualizar o kit (cada zip < 30 MB) e reenviar. Nada de vídeos ou quadros das referências dentro dele. Ver [[estilo-papel-recortado]].
+
+**Atualização 08/12/2026:** o kit foi refeito a partir do HEAD do GitHub (`git archive`, nada de arquivo solto de outras sessões). Agora inclui `APRENDIZADOS-BONECOS-E-ACOES.md`, `pesquisas/` (os 4 relatórios e as notas) e o código novo de bonecos e demos. Os exemplos vão em dois zips: `exemplos-bonecos-videos.zip` e `exemplos-bonecos-folhas.zip`, porque um só passava de 30 MB. Tudo foi para o release `kit-2026-12-08`; os sons continuam no `kit-2026-12-06`.

@@ -12,7 +12,8 @@ Este kit faz vídeos verticais animados (TikTok, Reels, Shorts) no estilo dos v�
    - `capas-e-retencao`: capa e retenção.
    - `video-animado-tiktok` e `video-mapas-3d`: os outros estilos do canal.
 3. `docs/MEMORIA-PROJETOS.md`: as séries (Davi, Ivou...) e o que já aconteceu em cada parte.
-4. `exemplos/davi-parte9/`: um vídeo completo de 4 min, do roteiro à capa. O `LEIAME.md` dessa pasta explica cada arquivo. Use como modelo.
+4. `APRENDIZADOS-BONECOS-E-ACOES.md`: tudo sobre os bonecos de papel. Traz as 37 ações (vida real e superpoderes) e os objetos presos às mãos e aos pés. Também cobre andar sem o pé escorregar, a revisão automática de contato e as demonstrações científicas. O código fica em `estudio/src/bonecos/` e `estudio/src/demos/`. As pesquisas completas estão em `pesquisas/`.
+5. `exemplos/davi-parte9/`: um vídeo completo de 4 min, do roteiro à capa. O `LEIAME.md` dessa pasta explica cada arquivo. Use como modelo.
 
 ## O fluxo de um vídeo (resumo)
 1. Perguntar o tipo de animação e o tempo de cada um. Escrever o roteiro e esperar o "ok".
@@ -35,6 +36,8 @@ O celular não roda o render sozinho (precisa de Node, Chrome e ffmpeg). Dá par
 
 ## O que vem em cada pacote
 - `kit-animacoes-rickidiculo.zip` (este): código do estúdio, skills, regras, memória das séries, exemplo completo da parte 9 (narração, roteiro, scripts, efeitos) e os modelos/texturas que ela usa (`estudio/public/davi9`).
+- `exemplos-bonecos-videos.zip`: os vídeos de teste (a cena de 15 s com Ivou e Davi, as 37 ações, a demonstração do efeito Casimir e as ações básicas dos bonecos).
+- `exemplos-bonecos-folhas.zip`: as folhas em imagem (ações com a revisão de contato, expressões, aparências, objetos e anatomia antes e depois).
 - `sons-parte9-1/2/3.zip`: as músicas (Incompetech) e os sons do Freesound que a parte 9 usou. Descompacte todos dentro da pasta `projeto/` (eles criam `projeto/biblioteca/...`).
 - `animated-23d-xavier.zip`: o kit original de templates (Torre de Pisa, ponte, Santos Dumont 3D), licença MIT.
 - `kenney-particle-pack.zip`: partículas (fogo, fumaça, brilho) do Kenney, CC0.

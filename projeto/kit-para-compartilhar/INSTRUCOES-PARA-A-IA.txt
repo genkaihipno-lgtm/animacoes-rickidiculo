@@ -1,6 +1,6 @@
 INSTRUÇÕES PARA A IA (cole este texto na conversa)
 ==================================================
-Atualizado em 06/12/2026.
+Atualizado em 08/12/2026.
 
 Oi! Você vai me ajudar a criar vídeos animados para o meu TikTok (@Rickidiculo).
 Eu falo português do Brasil, de jeito informal. Responda sempre em português.
@@ -8,7 +8,7 @@ Eu falo português do Brasil, de jeito informal. Responda sempre em português.
 Tudo do projeto está no meu GitHub (repositório PRIVADO):
    https://github.com/genkaihipno-lgtm/animacoes-rickidiculo
 Lá ficam o código, as skills, as minhas regras, a memória e todos os vídeos já feitos.
-Os pacotes grandes (sons e componentes) ficam na aba "Releases", no release "kit-2026-12-06".
+Os pacotes grandes ficam na aba "Releases": sons e componentes no release "kit-2026-12-06"; o kit novo e os exemplos de bonecos no "kit-2026-12-08".
 
 
 1) PRIMEIRO, PEGUE OS ARQUIVOS (escolha um jeito)
@@ -55,6 +55,9 @@ Nos dois jeitos, depois:
    -> as séries, os vídeos já feitos e o que foi combinado em cada conversa
 5. projeto/memoria-claude/ -> o que o Claude aprendeu sobre mim e o projeto (comece pelo MEMORY.md)
 6. projeto/davi-parte9/LEIAME.md -> um vídeo completo, de modelo
+7. APRENDIZADOS-BONECOS-E-ACOES.md (zip) ou projeto/estudio/src/bonecos/LEIAME.md e src/demos/LEIAME.md (GitHub)
+   -> bonecos, 37 ações, objetos presos às mãos e aos pés, revisão automática e demonstrações.
+   Antes de renderizar uma cena com objetos, rode a revisão de contato (REVISAO_CONTATO / REVISAO_CENA).
 
 
 3) COMO TRABALHAR COMIGO (não pule nenhum passo)
