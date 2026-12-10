@@ -19,3 +19,5 @@ A pasta-fonte do kit foi montada no scratchpad, que pode sumir. Para refazer, us
 **How to apply:** depois de cada vídeo novo ou mudança de regra/skill, oferecer atualizar o kit (cada zip < 30 MB) e reenviar. Nada de vídeos ou quadros das referências dentro dele. Ver [[estilo-papel-recortado]].
 
 **Atualização 08/12/2026:** o kit foi refeito a partir do HEAD do GitHub (`git archive`, nada de arquivo solto de outras sessões). Agora inclui `APRENDIZADOS-BONECOS-E-ACOES.md`, `pesquisas/` (os 4 relatórios e as notas) e o código novo de bonecos e demos. Os exemplos vão em dois zips: `exemplos-bonecos-videos.zip` e `exemplos-bonecos-folhas.zip`, porque um só passava de 30 MB. Tudo foi para o release `kit-2026-12-08`; os sons continuam no `kit-2026-12-06`.
+
+**Atualização 10/12/2026:** pacote de lutas à parte, `kit-lutas-anime.zip` (9,5 MB), com a pasta bonecos inteira do HEAD, as skills de animação, a pesquisa de lutas, o vídeo e a folha de teste e o `LUTAS-COMECE-AQUI.md`. Instala por cima do kit principal. Está no release `kit-2026-12-10`. O zip principal não foi refeito porque já tem 24,8 MB e o limite é 30 MB.
