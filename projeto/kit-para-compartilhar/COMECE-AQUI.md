@@ -37,6 +37,7 @@ O celular não roda o render sozinho (precisa de Node, Chrome e ffmpeg). Dá par
 ## O que vem em cada pacote
 - `kit-animacoes-rickidiculo.zip` (este): código do estúdio, skills, regras, memória das séries, exemplo completo da parte 9 (narração, roteiro, scripts, efeitos) e os modelos/texturas que ela usa (`estudio/public/davi9`).
 - `exemplos-bonecos-videos.zip`: os vídeos de teste (a cena de 15 s com Ivou e Davi, as 37 ações, a demonstração do efeito Casimir e as ações básicas dos bonecos).
+- `kit-lutas-anime.zip`: lutas no estilo anime (só técnica): golpes, armas de ficção científica com a pegada certa, poderes, explosões, voo, a habilidade nova Estalo Estelar, câmera de luta, a pesquisa e um vídeo de teste de 20 s. Leia o `LUTAS-COMECE-AQUI.md` que vem dentro.
 - `exemplos-bonecos-folhas.zip`: as folhas em imagem (ações com a revisão de contato, expressões, aparências, objetos e anatomia antes e depois).
 - `sons-parte9-1/2/3.zip`: as músicas (Incompetech) e os sons do Freesound que a parte 9 usou. Descompacte todos dentro da pasta `projeto/` (eles criam `projeto/biblioteca/...`).
 - `animated-23d-xavier.zip`: o kit original de templates (Torre de Pisa, ponte, Santos Dumont 3D), licença MIT.

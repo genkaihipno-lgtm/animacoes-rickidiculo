@@ -1,6 +1,6 @@
 INSTRUÇÕES PARA A IA (cole este texto na conversa)
 ==================================================
-Atualizado em 08/12/2026.
+Atualizado em 10/12/2026.
 
 Oi! Você vai me ajudar a criar vídeos animados para o meu TikTok (@Rickidiculo).
 Eu falo português do Brasil, de jeito informal. Responda sempre em português.
@@ -8,7 +8,7 @@ Eu falo português do Brasil, de jeito informal. Responda sempre em português.
 Tudo do projeto está no meu GitHub (repositório PRIVADO):
    https://github.com/genkaihipno-lgtm/animacoes-rickidiculo
 Lá ficam o código, as skills, as minhas regras, a memória e todos os vídeos já feitos.
-Os pacotes grandes ficam na aba "Releases": sons e componentes no release "kit-2026-12-06"; o kit novo e os exemplos de bonecos no "kit-2026-12-08".
+Os pacotes grandes ficam na aba "Releases": sons e componentes no release "kit-2026-12-06"; o kit novo e os exemplos de bonecos no "kit-2026-12-08"; o pacote de lutas no "kit-2026-12-10".
 
 
 1) PRIMEIRO, PEGUE OS ARQUIVOS (escolha um jeito)
@@ -58,6 +58,9 @@ Nos dois jeitos, depois:
 7. APRENDIZADOS-BONECOS-E-ACOES.md (zip) ou projeto/estudio/src/bonecos/LEIAME.md e src/demos/LEIAME.md (GitHub)
    -> bonecos, 37 ações, objetos presos às mãos e aos pés, revisão automática e demonstrações.
    Antes de renderizar uma cena com objetos, rode a revisão de contato (REVISAO_CONTATO / REVISAO_CENA).
+8. LUTAS-COMECE-AQUI.md (no kit-lutas-anime.zip ou em projeto/kit-para-compartilhar/) -> lutas estilo anime
+   (só técnica, nada copiado de anime): golpes, armas sci-fi com a pegada certa, poderes, explosões, voo,
+   a habilidade nova Estalo Estelar e a câmera de luta. Rode a revisão (REVISAO_LUTA / REVISAO_LUTA_CENA).
 
 
 3) COMO TRABALHAR COMIGO (não pule nenhum passo)
