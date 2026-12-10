@@ -1,4 +1,6 @@
 import { CenaTeste, CenaTesteRevisao, CENA_W, CENA_H, CENA_FRAMES } from "./bonecos/CenaTeste";
+import { FolhaLuta, LUTA_W, LUTA_H } from "./bonecos/FolhaLuta";
+import { LutaTeste, LutaTesteRevisao, LUTA_V_W, LUTA_V_H, LUTA_V_FRAMES } from "./bonecos/LutaTeste";
 import React from "react";
 import { Composition } from "remotion";
 import { PisaShort, PISA_FRAMES } from "./videos/pisa/Pisa";
@@ -43,6 +45,9 @@ export const Root: React.FC = () => (
     <Composition id="BonecosAcoesPlusDemo" component={DemoAcoesPlus} durationInFrames={PLUSV_FRAMES} fps={30} width={PLUSV_W} height={PLUSV_H} />
     <Composition id="CenaTeste" component={CenaTeste} durationInFrames={CENA_FRAMES} fps={30} width={CENA_W} height={CENA_H} />
     <Composition id="CenaTesteRevisao" component={CenaTesteRevisao} durationInFrames={1} fps={30} width={CENA_W} height={CENA_H} />
+    <Composition id="BonecosLuta" component={FolhaLuta} durationInFrames={1} fps={30} width={LUTA_W} height={LUTA_H} />
+    <Composition id="LutaTeste" component={LutaTeste} durationInFrames={LUTA_V_FRAMES} fps={30} width={LUTA_V_W} height={LUTA_V_H} />
+    <Composition id="LutaTesteRevisao" component={LutaTesteRevisao} durationInFrames={1} fps={30} width={LUTA_V_W} height={LUTA_V_H} />
     <Composition id="DemoCasimir" component={DemoCasimir} durationInFrames={CASIMIR_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="BonecosDemo" component={DemoAcoes} durationInFrames={DEMO_FRAMES} fps={30} width={DEMO_W} height={DEMO_H} />
     <Composition id="Microondas" component={Microondas} durationInFrames={MICRO_FRAMES} fps={30} width={1080} height={1920} />

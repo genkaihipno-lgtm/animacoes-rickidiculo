@@ -132,5 +132,15 @@ Simular sempre a dt fixo, com pré-roll de 1-2 s; render determinístico (Remoti
 21. Exagero igual à ficha do personagem.
 22. Revisão final quadro a quadro (contatos, cortes de áudio, fora de cena), descrita em frases; corrigir antes de enviar.
 
+## 6b. Lutas (pesquisa `reports/Lutas e poderes de anime.md`; código em `src/bonecos/luta.ts`)
+- **Fases de todo golpe**: guarda -> antecipação (2-3× o golpe) -> ativo 1-2 q -> hold/hit-stop -> recuperação (a mais longa). O peso está na preparação e na volta, não no golpe.
+- **Tempos a 30 fps** (antecipação / ativo / hold / recuperação): jab 2-3/1-2/2/4-6; direto 5-8/2/3-4/8-10 (quadril e ombro giram 1-2 q antes do braço); gancho de baixo 6-8/2/4-6/8-12; chute giratório 6-10/2-3/4/10-12 com 1 q de smear no arco; bloqueio = hit-stop e DEPOIS desliza 4-8 q; esquiva para baixo 2-3 descendo, hold enquanto o golpe passa, 4 subindo.
+- **Força** (leve / médio / pesado / final): hit-stop 2-3 / 4-6 / 7-8 / 10-15 q; quadro de impacto 0 / 0-1 / 1-2 / 2-4 q; trauma +0,2 / 0,4 / 0,7 / 1,0. Reação proporcional: leve = cabeça 10-20° em 2 q; médio = tronco dobra 25-40° e desliza; pesado = sai do chão, parábola de 12-20 q, squash de 1 q, quique de 10-20%, fica caído 10-30 q.
+- **Legibilidade**: eixo de 180° (cada lutador sempre do mesmo lado da tela), cor própria de cada lutador, golpes de perfil, a cabeça de quem apanha nunca vira antes do punho chegar, ação perto do centro do quadro, insertos de 3-8 q alternados com planos legíveis de 12-24 q.
+- **Voo**: decolagem 8-12 q de antecipação + impulso 2-4 + subida com ease-out forte; inclinar ANTES de curvar (45-60° nas curvas fechadas); freada com as pernas à frente; no ar o golpe precisa de apoio emprestado (torção do tronco, jato, agarrar o rival, parede).
+- **Poder**: carga em etapas (firma os pés -> energia sugada -> tremor e aura crescendo -> pico segurado) -> disparo com recuo (os pés deslizam) -> sustenta -> dissipa. Explosão: clarão, onda de choque antes do fogo, máximo em 4-5 q, o miolo não encolhe de repente.
+- **Pegada de arma**: lâmina de duas mãos = a da frente guia junto à guarda, a de trás no pomo dá força; bastão em terços; lança: a da frente guia, a de trás empurra; pistola com o cano no eixo do antebraço; rifle com a coronha no ombro; escudo no antebraço. A arma é desenhada a partir das mãos (`desenharArma`), nunca solta.
+- **Habilidade nova**: parte de um número real, tem regra de uma frase, custo e fraqueza tirados da própria ciência, um aviso visual sempre igual (6-12 q) e deixa marca no mundo. Exemplo pronto: Estalo Estelar (camarão-pistola).
+
 ## 7. Lacunas (calibrar na prática)
 Sem fonte: porcentagem de squash/exagero, atraso exato olhos→cabeça, respiração em idle, quadros de pulo/empurrar/levantar da cama, visemas PT-BR e precisão do Rhubarb `phonetic` em narração brasileira. Calibrar cada preset num plano de teste e anotar o que passa no olho. Relatório completo: /home/claude/reports/Princípios e mecânica da animação.md.

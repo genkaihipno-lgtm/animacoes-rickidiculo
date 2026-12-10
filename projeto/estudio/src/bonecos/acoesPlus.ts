@@ -29,7 +29,9 @@ const HIP = 415; // quadril acima da sola (px do boneco): pivô dos giros
  *  sx/sy = esticar/achatar (pivô nos pés). chao 0..1 = encosta o ponto mais baixo no chão (deitado, ajoelhado). */
 export type Corpo = { x?: number; y?: number; rot?: number; sx?: number; sy?: number; alpha?: number; chao?: number };
 /** camadas de efeito (0..1) */
-export type Fx = { rastro?: number; linhas?: number; linhasAng?: number; aura?: number; brilhoMao?: number; raio?: number; invis?: number; branco?: number; esticar?: number; zzz?: number; nuvem?: number; cinza?: number };
+export type Fx = { rastro?: number; linhas?: number; linhasAng?: number; aura?: number; brilhoMao?: number; raio?: number; invis?: number; branco?: number; esticar?: number; zzz?: number; nuvem?: number; cinza?: number;
+  /** giro do pulso que segura a arma (graus): 0 = lâmina para o lado do polegar, ~70 = alinhada ao antebraço (fim do corte) */
+  punho?: number };
 export type TipoEvento = "poeira" | "choque" | "rachadura" | "faiscas" | "impacto" | "hitstop" | "tremor" | "pop" | "solta" | "pega" | "estalo";
 /** evento num quadro da ação. Posição: "pes" (padrão), "mao" (mão da frente), "maos", "corpo" */
 export type Evento = { f: number; tipo: TipoEvento; forca?: number; dur?: number; onde?: "pes" | "pe" | "mao" | "maos" | "corpo"; dir?: number };
@@ -45,7 +47,7 @@ export type Acao2 = {
 // ---- montar e amostrar -------------------------------------------------------------------------------------------------
 const NUM_CORPO: (keyof Corpo)[] = ["x", "y", "rot", "sx", "sy", "alpha", "chao"];
 const PADRAO_CORPO: Required<Corpo> = { x: 0, y: 0, rot: 0, sx: 1, sy: 1, alpha: 1, chao: 0 };
-const NUM_FX: (keyof Fx)[] = ["rastro", "linhas", "linhasAng", "aura", "brilhoMao", "raio", "invis", "branco", "esticar", "zzz", "nuvem", "cinza"];
+const NUM_FX: (keyof Fx)[] = ["rastro", "linhas", "linhasAng", "aura", "brilhoMao", "raio", "invis", "branco", "esticar", "zzz", "nuvem", "cinza", "punho"];
 type ChaveCheia = { f: number; pose: Pose; corpo: Required<Corpo>; fx: Fx; e?: Ease };
 const cheias = new WeakMap<Acao2, ChaveCheia[]>();
 /** completa cada chave com o que vinha da anterior (pose, corpo e fx "seguram" até mudar) */
@@ -474,12 +476,14 @@ export type OpDesenho = {
   acao: Acao2; f: number; x: number; chao: number; k: number; d?: 1 | -1; base?: Pose; passo?: number;
   /** cor da energia (aura, brilho, raio, rastro) */
   cor?: string; sombra?: boolean; alcanceRaio?: number; seed?: number;
+  /** não desenhar a aura/o raio padrão (a cena usa auraChama / feixe de efeitosLuta.ts) */
+  semAura?: boolean; semRaio?: boolean;
 };
 /** pontos na TELA para prender objetos: `maos` = punhos, `palmas` = meio da mão (onde se segura), `dedos` = ponta dos
  *  dedos (onde se empurra/toca), `frente` = índice (0/1) da mão e do pé que estão à frente na direção `d`,
  *  `tornozelos`, `pontasPe` (bico do sapato: onde se chuta), `sola` = altura do chão sob os pés. */
 export type InfoDesenho = {
-  maos: [P2, P2]; palmas: [P2, P2]; dedos: [P2, P2]; cotovelos: [P2, P2]; tornozelos: [P2, P2]; pontasPe: [P2, P2]; frente: 0 | 1; frentePe: 0 | 1;
+  maos: [P2, P2]; palmas: [P2, P2]; dedos: [P2, P2]; cotovelos: [P2, P2]; ombros: [P2, P2]; tornozelos: [P2, P2]; pontasPe: [P2, P2]; frente: 0 | 1; frentePe: 0 | 1;
   cabeca: P2; centro: P2; pes: P2; corpo: Required<Corpo>; fx: Fx; q: number; d: 1 | -1; juntas?: Juntas;
 };
 
@@ -515,7 +519,7 @@ export const desenharAcao = (g: CanvasRenderingContext2D, look: PaperLook, o: Op
   // atrás do corpo: sombra, linhas, aura, rastro
   if (o.sombra !== false && fx.nuvem === undefined) sombraAltura(g, px, o.chao, 95 * k * Math.max(s.corpo.sx, 0.3) * (s.corpo.rot ? 1 + Math.abs(Math.sin((s.corpo.rot * Math.PI) / 180)) * 1.6 : 1), alt * k);
   if ((fx.linhas ?? 0) > 0.01) linhasVelocidade(g, centro[0], centro[1], (fx.linhasAng ?? 0) + (d < 0 && Math.abs(Math.cos(fx.linhasAng ?? 0)) > 0.5 ? Math.PI : 0), fx.linhas!, o.f, { larg: 420 * k, alt: 900 * k, comp: 520 * k, seed });
-  if ((fx.aura ?? 0) > 0.01) aura(g, centro[0], centro[1] - 120 * k, 260 * k * s.corpo.sx, 560 * k * s.corpo.sy, cor, fx.aura!, o.f, seed);
+  if (!o.semAura && (fx.aura ?? 0) > 0.01) aura(g, centro[0], centro[1] - 120 * k, 260 * k * s.corpo.sx, 560 * k * s.corpo.sy, cor, fx.aura!, o.f, seed);
   if ((fx.rastro ?? 0) > 0.01) for (let i = 4; i >= 1; i--) tingido(quadroAcao(o.acao, o.f - i * 2, d, o.passo ?? 1), (fx.rastro! * 0.5 * (5 - i)) / 5, cor, 0.55);
   // corpo
   const invis = fx.invis ?? 0, alpha = s.corpo.alpha * (1 - 0.94 * invis);
@@ -542,7 +546,7 @@ export const desenharAcao = (g: CanvasRenderingContext2D, look: PaperLook, o: Op
   // na frente do corpo: smear, brilho das mãos, raio, Zzz
   if ((fx.esticar ?? 0) > 0.01) linhasVelocidade(g, dedos[frente][0], dedos[frente][1], d > 0 ? 0 : Math.PI, fx.esticar!, o.f, { n: 6, larg: 80 * k, alt: 120 * k, comp: 260 * k, cor: "rgba(255,255,255,0.95)", seed: seed + 5 });
   if ((fx.brilhoMao ?? 0) > 0.01) for (const m of fx.raio && fx.raio > 0.01 ? [] : (fx.aura ?? 0) > 0 && (o.acao.nome === "raio") ? palmas : [palmas[frente]]) brilho(g, m[0], m[1], 90 * k * fx.brilhoMao! * (1 + 0.1 * Math.sin(o.f * 1.3)), cor, fx.brilhoMao!);
-  if ((fx.raio ?? 0) > 0.01) { const m: P2 = [(dedos[0][0] + dedos[1][0]) / 2, (dedos[0][1] + dedos[1][1]) / 2]; raioEnergia(g, m[0], m[1], m[0] + d * (o.alcanceRaio ?? 1400 * k), m[1], 130 * k, cor, fx.raio!, o.f); }
+  if (!o.semRaio && (fx.raio ?? 0) > 0.01) { const m: P2 = [(dedos[0][0] + dedos[1][0]) / 2, (dedos[0][1] + dedos[1][1]) / 2]; raioEnergia(g, m[0], m[1], m[0] + d * (o.alcanceRaio ?? 1400 * k), m[1], 130 * k, cor, fx.raio!, o.f); }
   if ((fx.zzz ?? 0) > 0.01) zzz(g, cabeca[0] + 60 * k * d, cabeca[1] - 60 * k, o.f, fx.zzz!, k * 3.2);
   // eventos (pelo quadro real, para as partículas seguirem durante o hit-stop)
   for (const ev of o.acao.eventos ?? []) {
@@ -556,7 +560,7 @@ export const desenharAcao = (g: CanvasRenderingContext2D, look: PaperLook, o: Op
     if (ev.tipo === "pop") brilho(g, onde[0], onde[1], 360 * k * (1 - idade / 10), "#bfe9ff", 1 - idade / 10);
     if (ev.tipo === "estalo") anelChoque(g, onde[0], onde[1], idade, { raio: 260 * k, achatado: 1, cor: "#9fd8ff", vida: 10 });
   }
-  return { maos, palmas, dedos, cotovelos: cot, tornozelos: tor, pontasPe: [bico(0), bico(1)], frente, frentePe, cabeca, centro, pes, corpo: s.corpo, fx, q: s.q, d, juntas: Jj };
+  return { maos, palmas, dedos, cotovelos: cot, ombros: Jj ? [tl(Jj.ombro[0]), tl(Jj.ombro[1])] : [centro, centro], tornozelos: tor, pontasPe: [bico(0), bico(1)], frente, frentePe, cabeca, centro, pes, corpo: s.corpo, fx, q: s.q, d, juntas: Jj };
 };
 
 /** mede onde ficam mãos e pés da ação num OUTRO quadro (sem desenhar): para pôr o objeto onde a mão VAI pegar,

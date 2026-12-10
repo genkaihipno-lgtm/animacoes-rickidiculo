@@ -5,6 +5,7 @@ Esta pasta é a base de atuação e aparência dos bonecos de papel recortado (`
 **Tudo é opcional.** Quem não usa os campos novos continua igual: o Ivou, o Davi e o elenco das partes antigas não mudam.
 
 ## Arquivos
+- `luta.ts`, `armas.ts`, `efeitosLuta.ts`, `cameraLuta.ts`: lutas, armas de ficção científica com a pegada certa, poderes, explosões e câmera de luta (seção "Lutas" abaixo). `FolhaLuta.tsx` (`BonecosLuta`) e `LutaTeste.tsx` (`LutaTeste`, `LutaTesteRevisao`): folha e vídeo de teste.
 - `acoesPlus.ts`: ações da vida real e superpoderes (corpo inteiro + efeitos + eventos); `efeitos2d.ts`: poeira, choque, rachadura, aura, brilho, raio, faíscas, nuvem de briga, Zzz, tremor por trauma, hit-stop e quadro de impacto. `FolhaPlus.tsx`: folha e vídeo de teste.
 | Arquivo | O que tem |
 |---|---|
@@ -139,6 +140,54 @@ if (impactoDaAcao(a, f - f0)) quadroDeImpacto(g, 1080, 1920, 1);   // 1-2 q de t
 - **Animar em dois** (estilo Spider-Verse): `passo: 2` no `desenharAcao`. Só o boneco anda em 2s; os efeitos seguem em 1s.
 - **Determinismo:** tudo é função do quadro, com sorteio `mulberry32` (`sorteio`) e molas e parábolas em forma fechada.
 - **Conferência:** folha `BonecosAcoesPlus` (7 quadros de cada ação) e vídeo `BonecosAcoesPlusDemo`.
+
+## Lutas, armas e poderes (`luta.ts`, `armas.ts`, `efeitosLuta.ts`, `cameraLuta.ts`)
+Pesquisa: `reports/Lutas e poderes de anime.md` (notas em `research_notes/Lutas e poderes de anime/`). Só técnica: nada de
+nome, personagem ou visual de anime. Os lutadores são os personagens do canal.
+
+**Força decide tudo junto** (`FORCA`): leve = hit-stop 3 q, trauma 0,2, recuo 6 cm, reação leve; médio = 5 q, 0,4, 30 cm,
+reação média; pesado = 8 q, 1 quadro de impacto, 0,7, lançado; final = 12 q, 3 quadros de impacto, 1,0, lançado.
+O hit-stop congela OS DOIS (acerto e bloqueio igual); projétil congela só a vítima. A reação começa no contato.
+
+| Grupo | Ações (todas olhando para a direita; `d = -1` espelha) |
+|---|---|
+| Golpes | `guarda` (loop), `jab`, `direto`, `uppercut({ avanco })`, `chuteGiratorio`, `voadora({ dist })`, `investida({ dist })` |
+| Defesa | `bloqueio({ chega, forca })` (congela e DEPOIS desliza), `esquivaTras`, `esquivaBaixo({ segura })` |
+| Reações | `reacaoLeve`, `reacaoMedia`, `lancado({ dist, alt, caido })` (parábola, squash, quique, fica caído, levanta) |
+| Armas | `corteDuasMaos` (com giro do pulso `fx.punho`), `estocada`, `tiroPistola` (+ `quadrosTiro`), `tiroRifle`, `bloqueioEscudo`, `lancarDisco` |
+| Voo de combate | `guardaAerea`, `investidaAerea` (cone de vapor), `socoAereo` (força vem da torção, sem chão), `mergulho` (cratera) |
+| Poderes | `carregarPoder` (6 etapas), `disparoFeixe` (um braço esticado, a outra mão no pulso, pés deslizam no recuo), `lancarOrbe`, `powerUp` |
+| Habilidade nova | `estaloEstelar` + `bolhaCavitacao`: o estalo cria uma bolha que implode com clarão (ciência: camarão-pistola). Aviso igual sempre: dedos brilham 8 q antes |
+| Partitura | `emSequencia(nome, [ações])` (combo), `semPausa` (hit-stop global), `errando` (golpe que erra: sem impacto) |
+
+**Armas** (`armas.ts`, todas inventadas): `laminaLuz`, `laminaCurva`, `bastaoPulso`, `lancaIons`, `pistolaRaio`, `rifleFeixe`,
+`escudoHex`, `manoplaPulso`, `discoVolta` (+ `discoNoAr`). `desenharArma(g, tipo, info, k, { mao, pele, cor, f, tiro, giro })`
+desenha A PARTIR DAS MÃOS do boneco, então a pegada sai certa por construção:
+- lâmina: a mão da frente junto à guarda, a de trás perto do pomo, lâmina para o lado do polegar e girando com `fx.punho`
+  (0 na guarda, ~75 no fim do corte: a lâmina segue o antebraço);
+- bastão e lança: o cabo passa PELAS DUAS PALMAS (mãos afastadas 0,18-0,85 m; a da frente guia, a de trás empurra);
+- pistola: cano no eixo do antebraço, no tiro a ponta sobe 10-20°; rifle: a coronha vai sempre até o bolso do ombro;
+- escudo: placa comprida ao longo do antebraço, do lado de fora; manopla: o punho inteiro dentro.
+A função devolve `erros` (mão de trás fora do cabo, mãos juntas/afastadas demais, braço encolhido para o rifle).
+
+**Efeitos** (`efeitosLuta.ts`, tudo função do quadro e com "boil" em dois): `smearArco`, `rastroCorte` (4-7 q), `estrelaAcerto`,
+`quadroImpactoAnime` (inverter, silhueta, preto, branco; 1-3 q e no máximo 1-3 golpes por vídeo), `linhasFoco`, `explosao`
+(clarão 1-2 q, onda de choque ANTES do fogo, tamanho máximo em 4-5 q, o miolo se desfaz por buracos e não encolhe,
+fumaça em 2 ondas, destroços em cubos), `cratera` (fica), `raioEletrico` (ciclo 2-1-3 q), `feixe` (halo, cor, miolo branco,
+espiral, tampa na mão, anel na ponta), `cargaParticulas` (sugadas para a mão), `auraChama` (labaredas + anel sólido no chão),
+`orbeEnergia`, `coneVapor`, `bolhaCavitacao`. Em `desenharAcao`, `semAura` / `semRaio` desligam a aura e o raio antigos.
+
+**Câmera** (`cameraLuta.ts`): `PLANOS` (aberto, encarada, contra-plongée, holandês, whip pan, crash zoom, follow, inserto),
+`camChaves`, `camDupla` (segue os dois e afasta quando se separam), `tranco` (vai NA DIREÇÃO do golpe), `tremorLuta`
+(trauma + tranco), `crashZoom`, `borraoPan`, `emDois` (boneco em dois, câmera em um), `aplicarCam`.
+
+**Modelo de cena: `LutaTeste.tsx`** (20 s). A luta é uma PARTITURA (`PARTITURA`: quem, ação, início no tempo de luta)
+mais a lista `GOLPES` (contato, força, direção, quadros de impacto). `tempoLuta(f)` tira os hit-stops do relógio. O x de
+cada lutador soma o deslocamento das ações anteriores. Estrutura: aberto -> troca (investida x bloqueio, direto x bloqueio,
+chute x esquiva) -> golpe pesado (gancho, impacto, lançado, câmera segue o voo) -> respiro -> power-up (contra-plongée) ->
+feixe x escudo -> habilidade nova (inserto na mão) -> choque final (punhos se encontram no meio, 3 quadros de impacto,
+fundo escurece, explosão enorme, cratera que fica) -> silêncio e pergunta. `LutaTesteRevisao` confere: golpe dentro do
+corpo do outro (ou punhos se encontrando), ninguém cortado na tela (fora dos planos solo), ninguém dentro do outro.
 
 ## Regras que a biblioteca já segue
 - **Tudo é função do quadro.** Não há estado nem `Math.random`, porque o Remotion renderiza em blocos e fora de ordem.
