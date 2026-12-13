@@ -6,7 +6,7 @@ projeto/estudio/out/
 **/blocos/
 **/qa/
 video_mudo.mp4
-mix.wav
+mix*.wav
 voice.wav
 
 # Vídeos prontos: grandes demais para o repositório (vão para os Releases do GitHub quando precisar enviar)

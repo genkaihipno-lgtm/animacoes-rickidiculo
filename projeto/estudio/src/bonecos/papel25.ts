@@ -30,6 +30,7 @@ export const POSE0 = {
   lx: 24, ly: -274, lz: 18, rx: 24, ry: -274, rz: 18,
   lPunho: 0.3, rPunho: 0.3,               // 0 = aberta, 1 = fechada
   lPalma: 0, rPalma: 0,                   // 0 = palma para o corpo, 1 = palma para baixo (soco)
+  lAponta: 0, rAponta: 0,                 // 1 = só o indicador esticado
   lTam: 1, rTam: 1,                       // exagero do tamanho da mão
   // pés: giro próprio (graus), distância para fora, para a frente e altura
   peL: 0, peR: 0, lAbre: 46, rAbre: 46, lFrente: 0, rFrente: 0, lSobe: 0, rSobe: 0,
@@ -270,12 +271,13 @@ export const boneco25 = (g: CanvasRenderingContext2D, L: PaperLook, P: Pose25, C
     const n = V3().addScaledVector(C.peito.X, -s * (1 - pal)).addScaledVector(C.peito.Y, -pal).addScaledVector(C.peito.Z, -0.12 * (1 - pal)); n.addScaledVector(d, -n.dot(d)).normalize();
     const w = d.clone().cross(n).multiplyScalar(-s), at = (a: number, b: number, c: number) => pj(C.punho[i].clone().addScaledVector(d, a * tam * M).addScaledVector(w, b * tam * M).addScaledVector(n, c * tam * M));
     const pele = metal ? cor(METAL, W.d) : cor(L.skin, W.d, true), kt = MA.k * tam, partes: { d: number; pts: P2[]; r: number }[] = [];
-    const DEDOS = [32, 37, 34, 26], m2 = (a: P2, b: P2): P2 => [lerp(a[0], b[0], fe), lerp(a[1], b[1], fe)];
+    const DEDOS = [32, 37, 34, 26], ap = i ? P.rAponta : P.lAponta;
     const fimP = lerp(34, 25, fe), rP = lerp(17, 20, fe) * tam;
     partes.push({ d: at(18, 0, 0).d, pts: envolve([[at(4, 0, 0), 18 * tam], [at(fimP, 5, 0), rP], [at(fimP, -6, 0), rP]]), r: 3.2 });
     for (let k = 0; k < 4; k++) {
-      const off = 15.5 - k * 10.6, A0 = m2([42, 0], [31, -11]), A1 = m2([42 + DEDOS[k] * 0.55, 3], [43, -3]), A2 = m2([42 + DEDOS[k], 9], [34, 13]), rr = lerp(6, 8.2, fe) * tam;
-      partes.push({ d: at(A1[0], off, A1[1]).d - 0.004, pts: envolve([[at(A0[0], off, A0[1]), rr], [at(A1[0], off * lerp(1.12, 1, fe), A1[1]), rr * 0.97], [at(A2[0], off * lerp(1.25, 1, fe), A2[1]), rr * 0.9]]), r: 2.8 });
+      const fk = k ? fe : fe * (1 - ap), m2 = (a: P2, b: P2): P2 => [lerp(a[0], b[0], fk), lerp(a[1], b[1], fk)];
+      const off = 15.5 - k * 10.6, A0 = m2([42, 0], [31, -11]), A1 = m2([42 + DEDOS[k] * 0.55, 3], [43, -3]), A2 = m2([42 + DEDOS[k], 9], [34, 13]), rr = lerp(6, 8.2, fk) * tam;
+      partes.push({ d: at(A1[0], off, A1[1]).d - 0.004, pts: envolve([[at(A0[0], off, A0[1]), rr], [at(A1[0], off * lerp(1.12, 1, fk), A1[1]), rr * 0.97], [at(A2[0], off * lerp(1.25, 1, fk), A2[1]), rr * 0.9]]), r: 2.8 });
     }
     const t1 = at(lerp(30, 24, fe), lerp(30, 15, fe), lerp(8, 18, fe));
     partes.push({ d: t1.d - 0.008, pts: envolve([[at(12, 15, 6), 8.5 * tam], [t1, 7.6 * tam], [at(lerp(46, 38, fe), lerp(34, -2, fe), lerp(8, 21, fe)), 6.8 * tam]]), r: 2.8 });

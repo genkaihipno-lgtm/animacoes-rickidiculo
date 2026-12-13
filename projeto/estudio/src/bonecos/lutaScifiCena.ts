@@ -6,7 +6,7 @@
 // diz quantos px vale 1 metro naquela distância, então o boneco fica do tamanho certo em qualquer ângulo.
 import * as THREE from "three";
 import { IVOU } from "../videos/ivou5/cast";
-import { DAVI_SEM_LIMITE } from "../videos/davi9/cast";
+import { DAVI_CIBER, DAVI_SEM_LIMITE } from "../videos/davi9/cast";
 import { Acao2, InfoDesenho, K, METRO, PF, desenharAcao } from "./acoesPlus";
 import * as L from "./luta";
 import * as S from "./efeitosScifi";
@@ -16,9 +16,14 @@ import { andar, E } from "./movimento";
 import { acaoViva, curvaColuna, entortar } from "./fluido";
 import { clamp, lerp } from "./papel";
 import type { NomeExpressao } from "./rosto";
+import { Pose25, boneco25, esqueleto, sombra25 } from "./papel25";
+import { chaves25, estrelas, infoDe, traduz } from "./ponte25";
 
 type G = CanvasRenderingContext2D;
 type P2 = [number, number];
+/** v25 = os lutadores com esqueleto 3D (composição Luta25) e câmeras que andam mais em volta deles; false = a luta original */
+export const MODO = { v25: false };
+const ou = <T,>(antes: T, novo: T): T => (MODO.v25 ? novo : antes);
 export type V3 = [number, number, number];
 export const SC_W = 1080, SC_H = 1920, SC_FRAMES = 360;
 const IV = "#ffb02e", DA = "#39e0d0", CHAO = 0.05, MURO = 132.15; // MURO = face do muro atrás do gol da esquerda
@@ -62,12 +67,19 @@ const corpo = (x: number, z = -13, larg = 0.35, alt = 1.8): V3[] => [[x - larg, 
 /** movimento lento entre dois enquadramentos */
 const entre = (a: Cam3, b: Cam3, u: number): Cam3 => ({ pos: mixV(a.pos, b.pos, u), look: mixV(a.look, b.look, u), fov: lerp(a.fov, b.fov, u), roll: lerp(a.roll ?? 0, b.roll ?? 0, u) });
 
+/** só no 2.5D: a câmera anda em volta da luta de az0 até az1, sempre com os pontos dentro da área segura */
+const volta = (a: V3[], b: V3[], az0: number, az1: number, el: number, fov: number, r0: number, r1: number, u: number, caixa?: number[]): Cam3 =>
+  enquadrar(a.map((p, i) => mixV(p, b[i], u)), lerp(az0, az1, u), el, fov, lerp(r0, r1, u), caixa);
+/** só no 2.5D: câmera numa roda em volta de um ponto (metros, graus) */
+const roda = (o: V3, az: number, d: number, alt: number, fov: number, roll = 0): Cam3 => ({ pos: [o[0] + Math.sin((az * Math.PI) / 180) * d, alt, o[2] + Math.cos((az * Math.PI) / 180) * d], look: o, fov, roll });
+
 // ---- contexto de desenho de um quadro -----------------------------------------------------------------------------------------
 type OpLut = {
   x: number; z: number; y?: number; d: 1 | -1; a: Acao2; q: number; rosto?: NomeExpressao; rot?: number;
   /** fuligem 0..1 (estrago que fica) */
   sujo?: number; passo?: number; semSombra?: boolean; /** respiração e troca de peso: 0 nada, 1 normal, 2 ofegante */ vida?: number;
   modo?: (g: G, c: HTMLCanvasElement, i: InfoDesenho, k: number) => void;
+  /** só no 2.5D: pose própria do boneco novo, por cima da traduzida */ p25?: Partial<Pose25>;
 };
 type Ctx = {
   g: G; f: number; pj: (p: V3) => P2; pm: (p: V3) => number; luzes: S.Luz2[];
@@ -130,6 +142,31 @@ const voando = (): Acao2 => ({
   extra: (q) => ({ pose: { fwdL: [Math.sin(q * 1.7) * 16, Math.sin(q * 1.7 - 1) * 24], fwdR: [Math.sin(q * 1.7 + 2) * 16, Math.sin(q * 1.7 + 1) * 24], legR: [Math.sin(q * 1.5) * 10, 0], legL: [Math.sin(q * 1.5 + 2) * 10, 0] } }),
 });
 /** bate e amassa, treme, tenta se soltar, um braço cai, o outro cai, escorrega. q 0 = batida */
+/** 2.5D: dobrado em volta da pancada, voando de costas com braços e pernas ficando para trás */
+const voando25 = (q: number): Partial<Pose25> => {
+  const b = (n: number) => Math.sin(q * 1.7 + n) * 14, P = chaves25([
+    [0, { frente: 8, y: -20, lx: 40, ly: -120, lz: 190, rx: 40, ry: -140, rz: 170, lFrente: 60, rFrente: 30, lSobe: 0, rSobe: 0, cabFrente: -10 }],
+    [2, { frente: 46, y: -60, lx: 70, ly: 20, lz: 260, rx: 80, ry: -10, rz: 250, lFrente: 250, rFrente: 290, lSobe: 190, rSobe: 130, cabFrente: 24 }],
+    [5, { frente: 30, y: -70, lx: 120, ly: 60, lz: 230, rx: 130, ry: 30, rz: 220, lFrente: 280, rFrente: 250, lSobe: 250, rSobe: 180, cabFrente: 14 }],
+    [8, { frente: -12, y: -40, lx: 190, ly: 120, lz: 60, rx: 190, ry: 100, rz: 80, lFrente: 190, rFrente: 120, lSobe: 120, rSobe: 60, cabFrente: -14 }]], q);
+  return { ...P, torcao: b(0) * 0.6, cabGiro: 0, lPunho: 0, rPunho: 0, lAponta: 0, rAponta: 0, lPalma: 0.5, rPalma: 0.5, lAbre: 70 + b(1), rAbre: 70 + b(2), ly: P.ly! + b(3), ry: P.ry! + b(4) };
+};
+/** 2.5D: estatelado no muro, de frente para o campo; os membros caem um de cada vez */
+const grudado25 = (q: number): Partial<Pose25> => ({
+  torcao: 0, cabGiro: 0, lPunho: 0, rPunho: 0, lAponta: 0, rAponta: 0, lPalma: 0, rPalma: 0, ...chaves25([
+    [0, { frente: -16, y: -30, lx: 150, ly: 40, lz: 60, rx: 150, ry: 40, rz: 60, lFrente: 60, rFrente: 60, lSobe: 60, rSobe: 60, lAbre: 70, rAbre: 70, cabFrente: -26, cabLado: 0, lado: 0 }],
+    [2, { frente: 0, y: -8, lx: 200, ly: 170, lz: 6, rx: 200, ry: 170, rz: 6, lFrente: 10, rFrente: 10, lSobe: 16, rSobe: 16, lAbre: 170, rAbre: 170, cabFrente: -14 }],
+    [8, { lx: 214, ly: 130, rx: 214, ry: 130, cabLado: -14, cabFrente: 0, lado: 0 }], [12, { cabLado: 13, lado: 6, rx: 200, ry: 90, lFrente: 40, lSobe: 50, lAbre: 120 }],
+    [15, { cabLado: -12, lado: -6, lx: 190, ly: 160, rFrente: 46, rSobe: 60, rAbre: 110, lSobe: 10 }], [18, { cabLado: 15, lado: 8, rx: 60, ry: -230, rz: 30, rSobe: 10 }],
+    [21, { cabLado: -16, cabFrente: 14, lado: -7, rx: 40, ry: -262, lx: 150, ly: 200 }], [25, { cabLado: 4, cabFrente: 24, lado: 3, frente: 10, lx: 70, ly: -210, lz: 40, lFrente: 60, rFrente: 50 }]], q),
+});
+/** 2.5D, no fim: depois da chinelada ele vira para a câmera (a cabeça primeiro), dá de ombros e mostra o sorriso amarelo */
+const disfarca25 = (q: number): Partial<Pose25> | undefined => {
+  if (q < 17) return undefined;
+  const u = (a: number, b: number) => u01(q, a, b, suave), so = (a: number, b: number) => 34 * Math.sin(Math.PI * u01(q, a, b)), v = u(19, 27), k = u(22, 29);
+  return { giro: 90 - 130 * v, torcao: 0, cabGiro: -50 * u(17, 20) * (1 - v), peL: 90 - 130 * u(19, 24), peR: 90 - 130 * u(22, 27), lSobe: so(19, 24), rSobe: so(22, 27), lFrente: 0, rFrente: 0, lAbre: 46, rAbre: 46, frente: 2, cabFrente: -2,
+    lx: lerp(30, 112, k), rx: lerp(30, 112, k), ly: lerp(-230, -78, k), ry: lerp(-230, -78, k), lz: lerp(60, 96, k), rz: lerp(60, 96, k), lPunho: 0.1, rPunho: 0.1, lPalma: -0.9 * k, rPalma: -0.9 * k, cabLado: 10 * k, lado: 4 * k };
+};
 const G0 = { turn: 0.1, armL: [112, 34], armR: [112, 34], handL: "open", handR: "open", legL: [26, 0.1], legR: [26, 0.1], lean: 0, lift: 0, headTilt: 0, headPitch: 0 } as Pz;
 const grudado = (): Acao2 => ({
   nome: "grudado", dur: 400, chaves: [K(0, { ...G0, armL: [70, 10], armR: [70, 10] }, { sx: 1.22, sy: 0.84 }), K(1, { ...G0, armL: [134, 20], armR: [134, 20], legL: [40, 0.1], legR: [40, 0.1] }, { sx: 1.3, sy: 0.8 }), K(3, G0, { sx: 1, sy: 1 }), K(9, { ...G0, headTilt: -14 }), K(12, { ...G0, headTilt: 12, lean: 5, armR: [100, 50], legL: [18, 0.5] }),
@@ -266,7 +303,8 @@ const tiroEm = (f: number) => TIROS.map((q) => f - q).find((t) => t >= 0 && t < 
 
 /** 1) caminha no meio dos tiros: vira papel vegetal só na hora em que o tiro passa */
 const atravessar: Plano = {
-  de: 0, ate: 36, nome: "atravessar", cam: (u) => entre(enquadrar([...corpo(138.7), ...corpo(144.4)], -69, 4, 50, -0.02), enquadrar([...corpo(138.7), ...corpo(143.4)], -64, 4, 50, -0.05), u),
+  de: 0, ate: 36, nome: "atravessar", cam: (u, f) => ou<(u: number, f: number) => Cam3>((u) => entre(enquadrar([...corpo(138.7), ...corpo(144.4)], -69, 4, 50, -0.02), enquadrar([...corpo(138.7), ...corpo(143.4)], -64, 4, 50, -0.05), u),
+    (q) => volta([...corpo(138.7), ...corpo(144.4)], [...corpo(138.8), ...corpo(143.4)], -76, -62, 4, 50, -0.02, -0.07, suave(q)))(u, f),
   luz: (f) => { const t = tiroEm(f); return [{ pos: [139.8, 1.35, -12.4], cor: IV, raio: 6, k: t < 2 ? 2.2 : t < 5 ? 0.8 : 0 }]; },
   pinta: (c, f) => {
     const t = tiroEm(f), kv = t < 5 ? 1 : t < 8 ? (8 - t) / 3 : 0;
@@ -277,7 +315,8 @@ const atravessar: Plano = {
 };
 /** 2) de perto: carrega a esfera */
 const carregar: Plano = {
-  de: 36, ate: 61, nome: "carga", cam: (u) => ({ pos: mixV([140.5, 1.35, -10.3], [140.1, 1.35, -10.7], suave(u)), look: [lerp(139.1, 138.95, suave(u)), 1.22, -13], fov: lerp(43, 47, suave(u)), roll: 0.02 + 0.03 * u }),
+  de: 36, ate: 61, nome: "carga", cam: (u, f) => ou<(u: number, f: number) => Cam3>((u) => ({ pos: mixV([140.5, 1.35, -10.3], [140.1, 1.35, -10.7], suave(u)), look: [lerp(139.1, 138.95, suave(u)), 1.22, -13], fov: lerp(43, 47, suave(u)), roll: 0.02 + 0.03 * u }),
+    (q) => roda([lerp(139.05, 138.95, q), 1.2, -13], lerp(74, 18, suave(q)), lerp(3.9, 2.5, suave(Math.min(1, q * 1.6))), 1.35, 45, 0.02 + 0.05 * q))(u, f),
   luz: (f) => [{ pos: [139.5, 1.3, -12.6], cor: IV, raio: 7, k: 3 * u01(f, 38, 58) * (0.9 + 0.1 * Math.sin(f * 1.7)) }],
   pinta: (c, f) => {
     const k = u01(f, 37, 57), pr = c.pj([139.5, 1.25, -13]), m = c.pm([139, 1.2, -13]); S.clarao(c.g, pr[0], pr[1], 700, IV, 0.75 * k); cargaParticulas(c.g, pr[0], pr[1], 1.0 * m, k, f, { cor: "#ffd98a", n: 30 });
@@ -287,7 +326,8 @@ const carregar: Plano = {
 };
 /** 3) dispara: estrela, anel, cone... e o escudo nasce no ponto do toque e vai sendo empurrado */
 const disparar: Plano = {
-  de: 61, ate: 83, nome: "disparo", cam: (u) => entre(enquadrar([...corpo(138.5), ...corpo(142.9, -13, 0.9)], -62, 4, 56, -0.06), enquadrar([...corpo(138.4), ...corpo(143.6, -13, 0.9)], -52, 4, 56, -0.02), u),
+  de: 61, ate: 83, nome: "disparo", cam: (u, f) => ou<(u: number, f: number) => Cam3>((u) => entre(enquadrar([...corpo(138.5), ...corpo(142.9, -13, 0.9)], -62, 4, 56, -0.06), enquadrar([...corpo(138.4), ...corpo(143.6, -13, 0.9)], -52, 4, 56, -0.02), u),
+    (q) => volta([...corpo(138.5), ...corpo(142.9, -13, 0.9)], [...corpo(138.4), ...corpo(143.6, -13, 0.9)], -70, -60, 4, 56, -0.06, 0, q))(u, f),
   luz: (f) => {
     const k = 1 - u01(f, 77, 83), x = ARRASTO(f);
     return [{ pos: [139.6, 1.3, -12.5], cor: IV, raio: 6, k: 3.2 * k }, { pos: [x - 1.2, 1.2, -12.5], cor: "#ffe0a0", raio: 6.5, k: f >= 63 ? 3.2 * k : 0 }, { pos: [x + 0.4, 1.0, -12.2], cor: DA, raio: 4, k: f >= 65 ? 1.4 : 0 }];
@@ -305,7 +345,8 @@ const disparar: Plano = {
 };
 /** 4) de perto: o Davi boceja atrás do escudo */
 const tedio: Plano = {
-  de: 83, ate: 96, nome: "tédio", cam: (u) => ({ pos: [141.9, 1.5, lerp(-10.55, -10.75, u)], look: [143.4, 1.32, -13], fov: 36 }),
+  de: 83, ate: 96, nome: "tédio", cam: (u, f) => ou<(u: number, f: number) => Cam3>((u) => ({ pos: [141.9, 1.5, lerp(-10.55, -10.75, u)], look: [143.4, 1.32, -13], fov: 36 }),
+    (q) => roda([143.45, 1.3, -13], lerp(-62, -38, q), lerp(2.9, 2.6, q), 1.45, 38))(u, f),
   luz: (f) => [{ pos: [142.6, 1.3, -12.4], cor: DA, raio: 4, k: 1.6 * (1 - u01(f, 86, 96)) }],
   pinta: (c, f) => {
     c.lut(1, { x: 143.55, z: -13, d: -1, a: bocejo(), q: f - 83, rosto: f > 86 ? "bocejo" : "entediado" });
@@ -314,16 +355,18 @@ const tedio: Plano = {
 };
 /** 5) levanta UM dedo */
 const umDedo: Plano = {
-  de: 96, ate: 111, nome: "um dedo", cam: (u) => ({ pos: [141.4, 1.35, lerp(-9.9, -10.3, suave(u))], look: [143.0, 1.2, -13], fov: 40 }),
+  de: 96, ate: 111, nome: "um dedo", cam: (u, f) => ou<(u: number, f: number) => Cam3>((u) => ({ pos: [141.4, 1.35, lerp(-9.9, -10.3, suave(u))], look: [143.0, 1.2, -13], fov: 40 }),
+    (q) => ({ pos: mixV([140.9, 1.5, -11.0], [141.75, 1.6, -11.75], suave(q)), look: mixV([143.2, 1.2, -13], [143.12, 1.36, -13], suave(q)), fov: 46 }))(u, f),
   luz: (f) => [{ pos: [142.7, 1.4, -12.6], cor: DA, raio: 4, k: 2.2 * u01(f, 104, 110) }],
   pinta: (c, f) => {
-    const i = c.lut(1, { x: 143.55, z: -13, d: -1, a: dedo(), q: f - 96 + 1, rosto: "deadpan" }), p = i.dedos[i.frente], k = u01(f, 104, 109), m = c.pm([143, 1.3, -13]);
-    if (k > 0) { S.clarao(c.g, p[0], p[1], 0.7 * m * k, DA, 0.9 * k); S.esferaAtomo(c.g, p[0] - 0.05 * m, p[1], 0.05 * m, k, f, DA); }
+    const i = c.lut(1, { x: 143.55, z: -13, d: -1, a: dedo(), p25: { rTam: 1 + 0.3 * u01(f, 102, 107) }, q: f - 96 + 1, rosto: "deadpan" }), p = i.dedos[i.frente], k = u01(f, 104, 109), m = c.pm([143, 1.3, -13]);
+    if (k > 0) { S.clarao(c.g, p[0], p[1], 0.7 * m * k, DA, 0.9 * k); S.esferaAtomo(c.g, p[0] - ou(0.05, 0.07) * m, p[1], ou(0.05, 0.035) * m, k, f, DA); }
   },
 };
 /** 6) o vazio: nada acontece (a pausa antes da pancada) */
 const vazio: Plano = {
-  de: 111, ate: 119, nome: "vazio", cam: () => ({ pos: [140.6, 1.3, -10.2], look: [138.9, 1.2, -13], fov: 38 }), luz: () => [],
+  de: 111, ate: 119, nome: "vazio", cam: (u, f) => ou<(u: number, f: number) => Cam3>(() => ({ pos: [140.6, 1.3, -10.2], look: [138.9, 1.2, -13], fov: 38 }),
+    (q) => roda([138.65, 1.15, -13], lerp(48, 40, q), 3.1, 1.6, 40))(u, f), luz: () => [],
   pinta: (c, f) => { c.lut(0, { x: 138.5, z: -13, d: 1, a: cade(), q: f - 111, vida: 2, rosto: "confuso" }); },
 };
 /** 7) atravessa o campo e o gol com cópias fantasma e bate no muro */
@@ -335,9 +378,9 @@ const voo: Plano = {
     if (f < 128) {
       if (f > 119) S.raioCone(c.g, c.pj([142, 1.35, -13]), c.pj([X(f) + 0.3, 1.3, Z(f)]), 30, 46, DA, 1 - 0.8 * u01(f, 121, 127), f, 4);
       const fantasma = (al: number) => (g: G, cv: HTMLCanvasElement) => { const h = S.telaLimpa(cv.width, cv.height, "fantasma"); h.drawImage(cv, 0, 0); h.globalCompositeOperation = "source-atop"; h.globalAlpha = 0.6; h.fillStyle = DA; h.fillRect(0, 0, cv.width, cv.height); S.colar(g, h.canvas, al); };
-      for (let i = 3; i >= 0; i--) { const q = f - i * 1.3; if (i && q < 119) continue; c.lut(0, { x: X(q), z: Z(q), y: Y(q), d: 1, a: voando(), q: q - 119, rosto: "surpresaAssustada", vida: 0, semSombra: i > 0, modo: i ? fantasma(0.5 - i * 0.11) : undefined }); }
+      for (let i = 3; i >= 0; i--) { const q = f - i * 1.3; if (i && q < 119) continue; c.lut(0, { x: X(q), z: Z(q), y: Y(q), d: 1, a: voando(), p25: voando25(q - 119), q: q - 119, rosto: "surpresaAssustada", vida: 0, semSombra: i > 0, modo: i ? fantasma(0.5 - i * 0.11) : undefined }); }
       if (f < 122) { const s: V3 = [138, 1.3, -13], p = c.pj(s); S.explosaoPequena(c.g, p[0], p[1], f - 119, 0.5 * c.pm(s), DA, 4); }
-    } else c.lut(0, { x: MURO + 0.35, z: MZ, y: 0.42, d: 1, a: grudado(), q: f - 128, vida: 0, rosto: "tonto", semSombra: true });
+    } else c.lut(0, { x: MURO + 0.35, z: MZ, y: 0.42, d: 1, a: grudado(), p25: grudado25(f - 128), q: f - 128, vida: 0, rosto: "tonto", semSombra: true });
     if (f >= 127) {
       const p = c.pj([MURO + 0.3, MY, MZ]), m = c.pm([MURO, MY, MZ]), ch = c.pj([MURO + 0.4, CHAO, MZ])[1]; anelChoque(c.g, p[0], p[1], f - 127, { raio: 1.9 * m, achatado: 1, cor: "#e8e0d0" });
       for (const s of [-1, 0, 1]) poeira(c.g, p[0] + s * 0.5 * m, ch, f - 127, { forca: 1.6, dir: s || 1, cor: "#b9ab9c", seed: 5 + s }); pedacos(c, f - 127);
@@ -349,12 +392,12 @@ const voo: Plano = {
 const gol: Plano = {
   de: 136, ate: 151, nome: "gol", cam: (u) => enquadrar([[132.6, 0.15, -12.9], [132.6, 0.15, -11.3], [132.6, 2.0, -12.1]], 62, 3, lerp(46, 43, u)),
   luz: () => [],
-  pinta: (c, f) => { c.lut(0, { x: MURO + 0.35, z: MZ, y: 0.42 - 0.4 * u01(f, 143, 151, (x) => x * x), d: 1, a: grudado(), q: f - 128, vida: 0.6, rosto: "tonto", semSombra: true }); pedacos(c, f - 127); },
+  pinta: (c, f) => { c.lut(0, { x: MURO + 0.35, z: MZ, y: 0.42 - 0.4 * u01(f, 143, 151, (x) => x * x), d: 1, a: grudado(), p25: grudado25(f - 128), q: f - 128, vida: 0.6, rosto: "tonto", semSombra: true }); pedacos(c, f - 127); },
 };
 /** 9) raio contra raio: o ponto do encontro anda até quem perde */
 const duelo = (de: number, ate: number, lado: boolean): Plano => ({
   de, ate, nome: "duelo",
-  cam: (u) => (lado ? entre(enquadrar([...corpo(137.3, -12.6), ...corpo(142.6)], 60, 3, 58, 0.06), enquadrar([...corpo(137.3, -12.6), ...corpo(142.6)], 52, 3, 58, 0.12), u) : entre(enquadrar([...corpo(137.2, -12.6), ...corpo(142.6)], -60, 3, 58, -0.03), enquadrar([...corpo(137.2, -12.6), ...corpo(142.6)], -50, 3, 58, -0.08), u)),
+  cam: (u) => MODO.v25 ? volta([...corpo(137.3, -12.6), ...corpo(142.6)], [...corpo(137.3, -12.6), ...corpo(142.6)], lado ? 66 : -64, lado ? 60 : -57, lado ? 3 : 13, 58, lado ? 0.06 : -0.03, lado ? 0.12 : -0.08, u) : (lado ? entre(enquadrar([...corpo(137.3, -12.6), ...corpo(142.6)], 60, 3, 58, 0.06), enquadrar([...corpo(137.3, -12.6), ...corpo(142.6)], 52, 3, 58, 0.12), u) : entre(enquadrar([...corpo(137.2, -12.6), ...corpo(142.6)], -60, 3, 58, -0.03), enquadrar([...corpo(137.2, -12.6), ...corpo(142.6)], -50, 3, 58, -0.08), u)),
   luz: (f) => [{ pos: [lerp(137.9, 141.9, S.pontoDisputa(f - 155, 45, 1)), 1.3, -12.2], cor: "#fff0c8", raio: 5, k: f >= 155 ? 3 : 0 }, { pos: [138.2, 1.3, -12.2], cor: IV, raio: 5, k: 2.2 }, { pos: [141.7, 1.3, -12.4], cor: DA, raio: 5, k: 2.2 }],
   pinta: (c, f) => {
     const p0 = c.pj([138.6, 1.3, -13]), p1 = c.pj([141.5, 1.3, -13]), t = f - 151; S.clarao(c.g, p0[0], p0[1], 620, IV, 0.55); S.clarao(c.g, p1[0], p1[1], 620, DA, 0.55);
@@ -366,7 +409,8 @@ const duelo = (de: number, ate: number, lado: boolean): Plano => ({
   },
 });
 const esforco: Plano = {
-  de: 176, ate: 188, nome: "esforço", cam: (u) => enquadrar([[137.15, 1.95, -12.6], [138.45, 0.95, -12.6]], 14, 2, lerp(36, 33, u), 0.06, [40, 480, 1060, 1400]),
+  de: 176, ate: 188, nome: "esforço", cam: (u, f) => ou<(u: number, f: number) => Cam3>((u) => enquadrar([[137.15, 1.95, -12.6], [138.45, 0.95, -12.6]], 14, 2, lerp(36, 33, u), 0.06, [40, 480, 1060, 1400]),
+    (q) => roda([137.75, 1.25, -12.6], lerp(52, 34, q), lerp(2.7, 2.4, q), 1.15, 44, 0.08))(u, f),
   luz: (f) => [{ pos: [138.6, 1.35, -12.0], cor: f % 4 < 2 ? DA : "#fff0c8", raio: 4, k: 2.6 }],
   pinta: (c, f) => {
     const p = c.pj([139.0, 1.3, -12.6]), m = c.pm([138, 1.3, -12.6]); S.clarao(c.g, p[0], p[1], 900, DA, 0.7); const cb = c.pj([137.42, 1.2, -12.6]); linhasFoco(c.g, cb[0], cb[1], 1500, 0.5, f, { cor: "rgba(200,245,240,0.6)", vazio: 0.42 });
@@ -386,23 +430,25 @@ const explode: Plano = {
 };
 /** 11) ele repara: o escudo falha e muda de cor */
 const bateria: Plano = {
-  de: 222, ate: 238, nome: "a bateria", cam: (u) => enquadrar([[DX - 1.2, 0, -13], [DX + 1.2, 0, -13], [DX, 2.1, -13]], lerp(-30, -34, u), 4, lerp(50, 46, u), 0, [60, 420, 1020, 1330]),
+  de: 222, ate: 238, nome: "a bateria", cam: (u, f) => ou<(u: number, f: number) => Cam3>((u) => enquadrar([[DX - 1.2, 0, -13], [DX + 1.2, 0, -13], [DX, 2.1, -13]], lerp(-30, -34, u), 4, lerp(50, 46, u), 0, [60, 420, 1020, 1330]),
+    (q) => enquadrar([[DX - 1.2, 0, -13], [DX + 1.2, 0, -13], [DX, 2.1, -13]], lerp(-58, -22, suave(q)), 4, lerp(50, 46, q), 0, [60, 420, 1020, 1330]))(u, f),
   luz: (f) => [{ pos: [DX, 1.1, -11.8], cor: "#a06bff", raio: 4.5, k: 1.5 + 0.7 * sorteio(81, f >> 2) }],
   pinta: (c, f) => { c.lut(1, { x: DX, z: -13, d: -1, a: conserta(), q: f - 222, rosto: "preocupado" }); escudo(c, DX, 4, { bateria: lerp(0.8, 0.45, u01(f, 222, 234)), pressao: f % 8 < 5 ? 0.8 : 0.3 }); },
 };
 /** 12) tem uma ideia */
 const ideia: Plano = {
-  de: 238, ate: 251, nome: "ideia", cam: (u) => ({ pos: [138.9, 1.2, lerp(-10.2, -10.5, u)], look: [137.6, 1.05, -12.6], fov: 36 }), luz: () => [{ pos: [139.4, 1.4, -11.9], cor: "#a06bff", raio: 4, k: 1.1 }],
+  de: 238, ate: 251, nome: "ideia", cam: (u, f) => ou<(u: number, f: number) => Cam3>((u) => ({ pos: [138.9, 1.2, lerp(-10.2, -10.5, u)], look: [137.6, 1.05, -12.6], fov: 36 }),
+    (q) => roda([137.5, 1.02, -12.6], lerp(62, 26, suave(q)), lerp(3.1, 3.5, q), 1.5, 40))(u, f), luz: () => [{ pos: [139.4, 1.4, -11.9], cor: "#a06bff", raio: 4, k: 1.1 }],
   pinta: (c, f) => { c.lut(0, { x: 137.3, z: -12.6, d: 1, a: recupera(), q: f - 213, rosto: f < 243 ? "curioso" : "planoMaligno", sujo: 0.45 }); },
 };
 /** 13) arremessos: 10 q cada, com a câmera trocando de lugar (sempre do mesmo lado da linha) */
 const arremesso = ([o, q0, bat]: [Coisa, number, number], n: number): Plano => ({
-  de: q0, ate: q0 + 10, nome: `joga ${o}`, cam: (u) => enquadrar([...corpo(138.2), ...corpo(DX, -13, 0.9)], [-64, -44, -56][n], [5, 2, 0][n], 58 - 2 * u, [-0.06, 0.08, -0.1][n]),
+  de: q0, ate: q0 + 10, nome: `joga ${o}`, cam: (u) => enquadrar([...corpo(138.2), ...corpo(DX, -13, 0.9)], ou([-64, -44, -56], [-68 + 8 * u, 66 - 6 * u, -56 - 8 * u])[n], [5, 2, 0][n], ou(58, [58, 42, 56][n]) - 2 * u, [-0.06, 0.08, -0.1][n]),
   luz: (f) => { const t = f - q0 - 5; return [{ pos: [141.2, 1.3, -12.2], cor: S.corBateria(DA, bat), raio: 5.5, k: t >= 0 ? 2.6 * (1 - t / 9) : 0.4 }]; },
   pinta: (c, f) => {
     const t = f - q0, D = () => { c.lut(1, { x: DX, z: -13, d: -1, a: segura(n), q: t, rosto: n ? "panico" : "preocupado" }); escudo(c, DX, t - 5, { bateria: bat, pressao: t >= 5 ? 0.9 - (t - 5) * 0.1 : 0.12 }); };
     const I = () => { const i = c.lut(0, { x: 138.2, z: -13, d: 1, a: [joga, chuta, jogaDuas][n](), q: t, vida: 0.4, rosto: "gritando", sujo: 0.4 }); if (t < 3 && n !== 1) { const p = i.palmas, m: P2 = n ? [(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2 - 0.2 * c.pm([138.2, 1.4, -13])] : p[p[0][1] < p[1][1] ? 0 : 1]; coisa(c.g, o, m[0], m[1], c.pm([138.2, 1.4, -13]), n ? -0.5 + t * 0.35 : t * 0.4); } };
-    D(); I();
+    if (MODO.v25 && n === 1) { I(); D(); } else { D(); I(); } // quem está mais longe da câmera primeiro
     const a: V3 = n === 1 ? [138.85, 0.2, -13] : [139.0, 1.6, -13], b: V3 = [LADO, 1.1, -13], pb = c.pj(b), mb = c.pm(b);
     if (n === 1 && t < 2) { const p = c.pj(a); coisa(c.g, o, p[0], p[1], c.pm(a), 0); }
     if (t >= (n === 1 ? 2 : 3)) {
@@ -415,7 +461,8 @@ const arremesso = ([o, q0, bat]: [Coisa, number, number], n: number): Plano => (
 });
 /** 14) o chinelo: silêncio, bem devagar */
 const chinelo: Plano = {
-  de: 281, ate: 305, nome: "chinelo", cam: (_u, f) => { const x = lerp(139.4, 141.1, u01(f, 281, 305)); return { pos: [x - 0.2, 1.35, -11.1], look: [x + 0.12, 1.42, -13], fov: 40 }; },
+  de: 281, ate: 305, nome: "chinelo", cam: (u, f) => ou<(u: number, f: number) => Cam3>((_u, f) => { const x = lerp(139.4, 141.1, u01(f, 281, 305)); return { pos: [x - 0.2, 1.35, -11.1], look: [x + 0.12, 1.42, -13], fov: 40 }; },
+    (_q, n) => { const x = lerp(139.2, LADO, u01(n, 281, 304)), k = suave(u01(n, 281, 305)); return { pos: [x - lerp(1.3, 1.05, k), 1.92, -12.78], look: [x + 1.0, 1.28, -12.98], fov: 50, roll: -0.04 }; })(u, f),
   luz: () => [{ pos: [142.0, 1.2, -12.2], cor: "#ff3348", raio: 4, k: 1.4 }],
   pinta: (c, f) => {
     c.lut(1, { x: DX, z: -13, d: -1, a: MEDO(), q: f - 281, vida: 1.6, rosto: "panico" }); escudo(c, DX, 6, { bateria: 0.1, pressao: 0.6 });
@@ -424,7 +471,8 @@ const chinelo: Plano = {
 };
 /** 15) encosta... pausa... e o escudo vira confete de papel */
 const quebra: Plano = {
-  de: 305, ate: 324, nome: "quebra", cam: (u) => enquadrar([[DX - 1.25, 0, -13], [DX + 1.2, 0, -13], [DX, 2.1, -13]], -20, 3, lerp(52, 49, u), 0.03, [80, 420, 1000, 1320]),
+  de: 305, ate: 324, nome: "quebra", cam: (u, f) => ou<(u: number, f: number) => Cam3>((u) => enquadrar([[DX - 1.25, 0, -13], [DX + 1.2, 0, -13], [DX, 2.1, -13]], -20, 3, lerp(52, 49, u), 0.03, [80, 420, 1000, 1320]),
+    (q) => enquadrar([[DX - 1.25, 0, -13], [DX + 1.2, 0, -13], [DX, 2.1, -13]], lerp(-62, 8, suave(q)), 3, 52, 0.03, [80, 420, 1000, 1320]))(u, f),
   luz: (f) => [{ pos: [142.3, 1.2, -12], cor: "#ff3348", raio: 6, k: f < 312 ? 1.6 + 0.8 * (f % 2) : 3.2 * (1 - u01(f, 312, 324)) }],
   pinta: (c, f) => {
     const p = c.pj([DX, ALT, -13]), m = c.pm([DX, ALT, -13]), w = chineloFim(f), q = c.pj(w);
@@ -436,12 +484,13 @@ const quebra: Plano = {
 };
 /** 16) silêncio: os dois parados, papelzinho caindo, o buraco em brasa, e o chinelo termina na cabeça */
 const silencio: Plano = {
-  de: 324, ate: 360, nome: "silêncio", cam: (u) => enquadrar([...corpo(138.2), ...corpo(DX, -13, 0.35, 2.0)], lerp(-60, -63, suave(u)), 6, 54),
+  de: 324, ate: 360, nome: "silêncio", cam: (u, f) => ou<(u: number, f: number) => Cam3>((u) => enquadrar([...corpo(138.2), ...corpo(DX, -13, 0.35, 2.0)], lerp(-60, -63, suave(u)), 6, 54),
+    (q) => volta([...corpo(138.2), ...corpo(DX, -13, 0.35, 2.0)], [...corpo(138.2), ...corpo(DX, -13, 0.35, 2.0)], -66, -61, 6, 54, 0, 0, suave(q)))(u, f),
   luz: (f) => [{ pos: [137.4, 0.4, -12.2], cor: "#ff7a2a", raio: 3.5, k: 1.5 + 0.2 * Math.sin(f * 0.6) }],
   pinta: (c, f) => {
     const p = c.pj([DX, ALT, -13]), m = c.pm([DX, ALT, -13]), i = c.lut(1, { x: DX, z: -13, d: -1, a: levaChinelo(), q: f - 324, rosto: f < 341 ? "choque" : "deadpan" });
     S.cacosEscudo(c.g, p[0], p[1], CHEIO * m, f - 312, "#ff3348", c.pj([DX, CHAO, -13])[1]);
-    c.lut(0, { x: 138.2, z: -13, d: 1, a: disfarca(), q: f - 324, vida: f < 339 ? 1.8 : 1, rosto: f < 341 ? "surpresa" : "sorrisoNervoso", sujo: 0.4 });
+    c.lut(0, { x: 138.2, z: -13, d: 1, a: disfarca(), p25: disfarca25(f - 324), q: f - 324, vida: f < 339 ? 1.8 : 1, rosto: f < 341 ? "surpresa" : "sorrisoNervoso", sujo: 0.4 });
     const ty = i.cabeca[1] + 0.06 * m, quica = f > 339 && f < 346 ? Math.sin(((f - 339) / 7) * Math.PI) * 0.06 * m : 0; coisa(c.g, "chinelo", i.cabeca[0], lerp(ty - 2.1 * m, ty, u01(f, 324, 339, (x) => x * x)) - quica, m, f < 339 ? f * 0.25 : 0.12);
   },
 };
@@ -479,18 +528,42 @@ export const desenharCena = (g: G, f: number, revisa = false) => {
     for (let i = 0; i < 26; i++) { const a = (i / 26) * 6.283, rr = r * (0.86 + 0.24 * sorteio(seed, i)), p = pj([x + Math.cos(a) * rr, CHAO, z + Math.sin(a) * rr]); g.lineTo(p[0], p[1]); }
     g.closePath(); g.fill(); g.restore();
   };
+  const suja = (h: G, i: InfoDesenho, k: number, sujo: number) => { // fuligem: só onde o boneco foi desenhado
+    h.save(); h.setTransform(1, 0, 0, 1, 0, 0); h.globalCompositeOperation = "source-atop"; h.globalAlpha = sujo; h.fillStyle = "#3a2c30";
+    h.filter = `blur(${Math.max(1, 7 * k).toFixed(1)}px)`; for (let n = 0; n < 44; n++) { const q = dev([i.centro[0] + (sorteio(70, n) - 0.5) * 380 * k, i.centro[1] + (sorteio(71, n) - 0.65) * 1000 * k]), w = (9 + 26 * sorteio(72, n)) * k; h.beginPath(); h.ellipse(q[0], q[1], w * 1.9, w * 0.6, -0.5 + sorteio(73, n) * 0.8, 0, 7); h.fill(); }
+    h.restore();
+  };
+  const confere = (quem: 0 | 1, cab: P2, pe: P2) => {
+    if (!revisa || PERTO.has(pl.nome) || pl.nome === "voo") return;
+    const c = dev(cab), q = dev(pe), nome = quem ? "Davi" : "Ivou";
+    if (c[0] < 60 || c[0] > SC_W - 60 || c[1] < 150) REVISAO_SCIFI.push(`q${f} ${pl.nome}: cabeça do ${nome} perto da borda (${c.map(Math.round)})`);
+    if (q[1] > 1400) REVISAO_SCIFI.push(`q${f} ${pl.nome}: pés do ${nome} muito embaixo (${Math.round(q[1])})`);
+  };
+  /** o lutador com esqueleto 3D: mesma ação, traduzida (ponte25) */
+  const lut25: Ctx["lut"] = (quem, o) => {
+    const viva = acaoViva(o.a, Math.max(0, o.q), { vida: o.vida ?? 1, seed: quem + 1, f }), c0 = viva.acao.chaves[0];
+    const { P, sobeChao, anda } = traduz(c0.pose!, c0.corpo ?? {}, o.d, o.rosto, f, quem); Object.assign(P, o.p25);
+    const tela = { cam: camera, W: SC_W, H: SC_H }, pe: V3 = [o.x + anda * o.d, CHAO + (o.y ?? 0) + (o.p25?.y !== undefined ? 0 : Math.max(0, sobeChao)), o.z], C = esqueleto(P, pe), k = pm([pe[0], 1, pe[2]]) / METRO;
+    if (!o.semSombra) sombra25(g, C, tela, CHAO);
+    const h = S.telaLimpa(SC_W, SC_H, "camada"), i = infoDe(C, tela, o.d, pj(pe)); h.setTransform(g.getTransform());
+    if (o.rosto === "tonto") estrelas(h, C, tela, f, false);
+    boneco25(h, quem ? DAVI_CIBER : IVOU, P, C, tela);
+    if (o.sujo) suja(h, i, k, o.sujo);
+    if (o.rosto === "tonto") estrelas(h, C, tela, f, true);
+    S.marcarCentro(h.canvas, dev(i.centro));
+    const pronto = S.luzGolpe(h.canvas, AMB, luzes, { fio: clamp(9 * k, 3, 12) });
+    if (o.modo) o.modo(g, pronto, i, k); else S.colar(g, pronto);
+    confere(quem, i.cabeca, pj(pe)); return i;
+  };
   const lut: Ctx["lut"] = (quem, o) => {
+    if (MODO.v25) return lut25(quem, o);
     const p: V3 = [o.x, CHAO + (o.y ?? 0), o.z], [x, y] = pj(p), k = pm(p) / METRO;
     if (!o.semSombra) { g.save(); g.filter = "blur(5px)"; chao(o.x, o.z, 0.34, "#0c0a1c", 2, 0.5 / (1 + (o.y ?? 0) * 3)); g.restore(); }
     const h = S.telaLimpa(SC_W, SC_H, "camada"); h.setTransform(g.getTransform());
     const acao: Acao2 = o.rot ? { ...o.a, extra: (q, b) => { const e = o.a.extra?.(q, b) ?? {}; return { ...e, corpo: { ...e.corpo, rot: (e.corpo?.rot ?? 0) + o.rot! } }; } } : o.a;
     const viva = acaoViva(acao, Math.max(0, o.q), { vida: o.vida ?? 1, seed: quem + 1, f });
     const i = desenharAcao(h, quem ? DAVI_SEM_LIMITE : IVOU, { acao: viva.acao, f: 0, x, chao: y, k, d: o.d, passo: 1, sombra: false, semAura: true, semRaio: true, base: { fase: f / 30, ...(o.rosto ? { face: o.rosto } : {}) } });
-    if (o.sujo) {
-      h.save(); h.setTransform(1, 0, 0, 1, 0, 0); h.globalCompositeOperation = "source-atop"; h.globalAlpha = o.sujo; h.fillStyle = "#3a2c30";
-      h.filter = `blur(${Math.max(1, 7 * k).toFixed(1)}px)`; for (let n = 0; n < 44; n++) { const q = dev([i.centro[0] + (sorteio(70, n) - 0.5) * 380 * k, i.centro[1] + (sorteio(71, n) - 0.65) * 1000 * k]), w = (9 + 26 * sorteio(72, n)) * k; h.beginPath(); h.ellipse(q[0], q[1], w * 1.9, w * 0.6, -0.5 + sorteio(73, n) * 0.8, 0, 7); h.fill(); }
-      h.restore();
-    }
+    if (o.sujo) suja(h, i, k, o.sujo);
     // coluna curvada: o desenho e os pontos (mãos, cabeça) andam juntos
     const pe = dev(i.pes), alto = 975 * k, dev1 = M.inverse(), desvio = (yy: number) => curvaColuna((pe[1] - yy) / alto, viva.barriga, viva.topo) * k * o.d;
     const t2 = S.telaLimpa(SC_W, SC_H, "torta"); entortar(h.canvas, t2, pe[1] - alto * 1.2, pe[1], desvio);
@@ -499,11 +572,7 @@ export const desenharCena = (g: G, f: number, revisa = false) => {
     S.marcarCentro(t2.canvas, dev(i.centro));
     const pronto = S.luzGolpe(t2.canvas, AMB, luzes, { fio: clamp(11 * k, 3, 14) });
     if (o.modo) o.modo(g, pronto, i, k); else S.colar(g, pronto);
-    if (revisa && !PERTO.has(pl.nome) && pl.nome !== "voo") {
-      const c = dev(i.cabeca), q = dev([x, y]), nome = quem ? "Davi" : "Ivou";
-      if (c[0] < 60 || c[0] > SC_W - 60 || c[1] < 150) REVISAO_SCIFI.push(`q${f} ${pl.nome}: cabeça do ${nome} perto da borda (${c.map(Math.round)})`);
-      if (q[1] > 1400) REVISAO_SCIFI.push(`q${f} ${pl.nome}: pés do ${nome} muito embaixo (${Math.round(q[1])})`);
-    }
+    confere(quem, i.cabeca, [x, y]);
     return i;
   };
   const ctx: Ctx = { g, f, pj, pm, luzes, lut, chao, naFrente };

@@ -38,3 +38,15 @@ O que mudou:
 - Três arremessos diferentes (mão, chute, duas mãos), em vez do mesmo três vezes.
 
 Conferir: composição `LutaScifiMovimento` com `PROPS='{"de":0,"n":90}'` mostra quadros seguidos lado a lado. Se dois vizinhos a 5 quadros de distância parecem iguais, o plano está parado.
+
+## Versão 3: lutadores em 2.5D (13/12/2026)
+Pedido do dono depois do teste do Davi com o Ivou. Mesma história, mesmos tempos e mesmo som; os bonecos agora têm esqueleto 3D. A versão 2 continua renderizando igual (composição `LutaScifi`).
+- Composição `Luta25`. Render: `node scripts/render-blocks.mjs Luta25 out/scifi/b25 360 60 1.0`; som: `python som.py 25` (gera `mix25.wav`). Folhas de revisão: as mesmas, com `"v25":true` nas PROPS.
+- `bonecos/ponte25.ts`: **ponte** que traduz qualquer ação antiga (ângulos de perfil) para o boneco 2.5D. É assim que a biblioteca de ações passa para o boneco novo. A torção dos ombros sai sozinha da diferença entre as mãos; os pés ficam no chão; as caras têm uma tabela própria.
+- Poses que só o 2.5D faz vão em `p25` (por cima da traduzida): o voo de costas, estatelado no muro e o Ivou se virando para a câmera no fim.
+- `MODO.v25` e `ou(antes, novo)` em `lutaScifiCena.ts` escolhem a câmera de cada versão; `volta()` e `roda()` são as câmeras que andam em volta.
+- Novo na mão: `lAponta`/`rAponta` (só o indicador esticado).
+- **Ângulo da câmera:** dois lutadores longe um do outro em 9:16 só ficam grandes entre 56° e 72° da linha da luta. Com menos que isso eles encolhem.
+- **Rosto de quem está de costas:** alternar o lado da câmera (o chute é visto por trás do Davi) ou fazer o personagem se virar.
+- **Câmera atrás do objeto** (o chinelo): o objeto fica grande e a cara de medo aparece ao lado dele.
+- Cabeça jogada muito para trás deixa o cabelo curto parecendo careca: no Ivou o limite é 4° e a câmera fica na altura dos olhos.

@@ -10,7 +10,7 @@ import { InkPass, noInkFallback } from "../videos/pisa/ink";
 import { LensBlur } from "../videos/pisa/lensblur";
 import { acenderGolpe } from "../videos/pisa/shade";
 import { MundoIvou, loadKit, Kit } from "../mundos/ivou/mundo";
-import { Cam3, Luz3, PERTO, REVISAO_SCIFI, SC_FRAMES, SC_H, SC_W, camDe, desenharCena, luzesDe, planoEm } from "./lutaScifiCena";
+import { Cam3, Luz3, MODO, PERTO, REVISAO_SCIFI, SC_FRAMES, SC_H, SC_W, camDe, desenharCena, luzesDe, planoEm } from "./lutaScifiCena";
 
 /** o mundo do Ivou com contorno, desfoque e brilho. Reaproveitado por outros testes (Giro25) */
 export type Cenario = { cam: (f: number) => Cam3; luzes?: (f: number) => Luz3[]; desfoque?: (f: number) => number; horario: "dia" | "tarde" | "noite" };
@@ -77,6 +77,10 @@ export const LutaScifi: React.FC = () => {
   );
 };
 
+/** a mesma luta com os bonecos 2.5D. Nas folhas de revisão: PROPS {"v25":true} */
+export const Luta25: React.FC = () => { MODO.v25 = true; return <LutaScifi />; };
+if ((getInputProps() as { v25?: boolean }).v25) MODO.v25 = true;
+
 /** REVISÃO: a cena inteira em miniaturas (um quadro a cada 4) e a lista de avisos */
 const N = 15, TW = 180, TH = 320;
 export const SCR_W = N * TW, SCR_H = Math.ceil(SC_FRAMES / 4 / N) * TH + 400;
@@ -99,8 +103,8 @@ export const LutaScifiRevisao: React.FC = () => {
 export const LutaScifiMovimento: React.FC = () => {
   const ref = useRef<HTMLCanvasElement>(null), h = useMemo(() => delayRender("mov", { timeoutInMilliseconds: 170000 }), []);
   useEffect(() => {
-    const { de = 0, n = 45 } = getInputProps() as { de?: number; n?: number }, g = ref.current!.getContext("2d")!, c = document.createElement("canvas"); c.width = SC_W; c.height = SC_H; const q = c.getContext("2d")!;
-    for (let i = 0; i < n; i++) { const f = de + i; if (f >= SC_FRAMES) break; desenharCena(q, f); const x = (i % 15) * 180, y = Math.floor(i / 15) * 250; g.fillStyle = i % 2 ? "#2a3268" : "#232a5c"; g.fillRect(x, y, 180, 250); g.drawImage(c, 0, 250, 1080, 1500, x, y, 180, 250); g.fillStyle = "#fff"; g.font = "700 15px sans-serif"; g.fillText(`${f}`, x + 4, y + 16); }
+    const { de = 0, n = 45, passo = 1 } = getInputProps() as { de?: number; n?: number; passo?: number }, g = ref.current!.getContext("2d")!, c = document.createElement("canvas"); c.width = SC_W; c.height = SC_H; const q = c.getContext("2d")!;
+    for (let i = 0; i < n; i++) { const f = de + i * passo; if (f >= SC_FRAMES) break; desenharCena(q, f); const x = (i % 15) * 180, y = Math.floor(i / 15) * 250; g.fillStyle = i % 2 ? "#2a3268" : "#232a5c"; g.fillRect(x, y, 180, 250); g.drawImage(c, 0, 250, 1080, 1500, x, y, 180, 250); g.fillStyle = "#fff"; g.font = "700 15px sans-serif"; g.fillText(`${f}`, x + 4, y + 16); }
     continueRender(h);
   }, [h]);
   return <canvas ref={ref} width={SCR_W} height={1500} />;

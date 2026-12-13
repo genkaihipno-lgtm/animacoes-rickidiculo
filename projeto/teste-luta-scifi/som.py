@@ -1,7 +1,7 @@
 # Som da luta sci-fi de teste (12 s): tudo sintetizado aqui (sem baixar nada), no quadro exato de cada golpe.
 # Regras do estudo (LUTAS-SCIFI-REF5.md): a carga SOBE de tom, um respiro de quase silêncio antes da pancada, cada
 # lutador tem o timbre dele (Ivou = quente e áspero, Davi = vidro e sino) e o fim é silêncio com grilo.
-# Rodar em projeto/teste-luta-scifi:  python som.py  -> mix.wav
+# Rodar em projeto/teste-luta-scifi:  python som.py  -> mix.wav  (python som.py 25 -> mix25.wav)
 import os, sys
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "estudio", "audio"))
@@ -136,6 +136,9 @@ ev(cacos(), 312, -11.5, 0.1, 0.4); ev(grave(64, 0.7, 0.2, 0.5), 312, -13)
 ev(papelzinho(), 318, -27, 0.1, 0.1)
 ev(plaft(300, 0.14), 339, -19, 0.35, 0.12)  # ...na cabeça
 ev(plaft(340, 0.1), 346, -27, 0.35, 0.1)
+V25 = "25" in sys.argv  # luta com os bonecos 2.5D (mix25.wav): no fim o Ivou se vira para a câmera
+if V25:
+    for f in (348, 351): ev(passo(), f, -26, -0.35)
 
 # ---- eco do campinho (prédios em volta) e saída ----------------------------------------------------------------------------------------
 eco = convolve_st(molhado, make_ir(0.9, 5, early=[(0.045, 0.5, -0.5), (0.08, 0.35, 0.6)], density_lp=4500))
@@ -147,5 +150,5 @@ env = np.maximum.reduce([np.roll(env, k) for k in range(-jan, jan + 1, 8)])
 g = np.minimum(1, teto / np.maximum(env, 1e-9)); k = np.hanning(jan * 2 + 1); g = np.convolve(g, k / k.sum(), "same")
 x = lp(np.clip(x * g, -teto, teto), 17000)
 x[:, -ns(0.25):] *= np.linspace(1, 0, ns(0.25))
-write_wav(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mix.wav"), x)
+write_wav(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mix25.wav" if V25 else "mix.wav"), x)
 print("LUFS", round(integrated(x), 1), "pico", round(true_peak(x), 1))
