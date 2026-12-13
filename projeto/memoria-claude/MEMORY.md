@@ -7,4 +7,4 @@
 - [Mundo próprio por personagem](mundo-proprio-por-personagem.md) — regra 09/12: cada série tem seu mundo reaproveitado (modelo: mundos/ivou); falta o do Davi
 - [Lutas sci-fi (ref5)](lutas-scifi-ref5.md) — estudo de 12/12, efeitos prontos em efeitosScifi.ts e luta de teste de 12 s
 - [Movimento fluido dos bonecos](movimento-fluido-bonecos.md) — nada de uma pose por plano; usar fluido.ts e conferir quadros seguidos
-- [Boneco 2.5D (teste)](boneco-25d.md) — papel recortado com esqueleto 3D, teste do Ivou de 12/12; esperar aprovação antes de usar
+- [Boneco 2.5D](boneco-25d.md) — papel recortado com esqueleto 3D; Ivou e Davi prontos em teste (13/12), falta levar para as lutas

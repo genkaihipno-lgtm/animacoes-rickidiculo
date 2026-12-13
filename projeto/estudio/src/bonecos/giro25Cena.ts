@@ -9,7 +9,7 @@ import { Corpo25, Pose25, Tela, Trecho, animar25, boneco25, esqueleto, naTela, s
 import { clamp, lerp, rad } from "./papel";
 
 export const G25_W = 1080, G25_H = 1920, G25_FRAMES = 225, BATE = 146;
-const CHAO: [number, number, number] = [141, 0.05, -12];
+export const CHAO: [number, number, number] = [141, 0.05, -12];
 const suave = (x: number) => x * x * (3 - 2 * x), sai = (x: number) => 1 - (1 - x) ** 3, entra = (x: number) => x ** 3, reta = (x: number) => x;
 const u01 = (f: number, a: number, b: number) => clamp((f - a) / (b - a), 0, 1);
 
@@ -64,8 +64,8 @@ export const camGiro = (f: number): Cam3 => {
   const k = f >= BATE ? Math.exp(-(f - BATE) / 4) : 0, tx = Math.sin(f * 2.9) * 0.035 * k, ty = Math.cos(f * 3.7) * 0.04 * k;
   return { pos: [CHAO[0] + Math.sin(volta) * d + tx, CHAO[1] + alt + ty, CHAO[2] + Math.cos(volta) * d], look: [CHAO[0] + tx * 2, CHAO[1] + mira + ty, CHAO[2]], fov, roll: 0.05 * soco };
 };
-const telaDe = (f: number): Tela => {
-  const c = camGiro(f), cam = new THREE.PerspectiveCamera(c.fov, G25_W / G25_H, 0.03, 800);
+export const telaCom = (c: Cam3): Tela => {
+  const cam = new THREE.PerspectiveCamera(c.fov, G25_W / G25_H, 0.03, 800);
   cam.position.set(...c.pos); cam.lookAt(...c.look); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   return { cam, W: G25_W, H: G25_H };
 };
@@ -88,7 +88,7 @@ const riscosGiro = (g: G, f: number, t: Tela, frente: boolean) => {
   g.restore();
 };
 /** linhas de velocidade em volta do punho, saindo do centro para as bordas */
-const linhas = (g: G, cx: number, cy: number, r0: number, al: number, f: number) => {
+export const linhas = (g: G, cx: number, cy: number, r0: number, al: number, f: number) => {
   g.save(); g.globalAlpha = al; g.fillStyle = "#fffaf0";
   for (let i = 0; i < 44; i++) {
     const h = Math.abs(Math.sin(i * 127.1 + Math.floor(f / 2) * 311.7) * 43758.5) % 1, a = ((i + h * 0.8) / 44) * Math.PI * 2, r = r0 * (1.1 + h * 0.55), w = 0.006 + 0.014 * h;
@@ -96,7 +96,7 @@ const linhas = (g: G, cx: number, cy: number, r0: number, al: number, f: number)
   }
   g.restore();
 };
-const poeira = (g: G, t: Tela, f: number, f0: number, x: number, z: number, forca: number) => {
+export const poeira = (g: G, t: Tela, f: number, f0: number, x: number, z: number, forca: number) => {
   const q = f - f0; if (q < 0 || q > 20) return; const u = q / 20;
   for (let i = 0; i < 12; i++) {
     const h = Math.abs(Math.sin(i * 91.7 + f0) * 9973.1) % 1, a = (i / 12) * Math.PI * 2 + h, r = (0.12 + forca * 0.5 * sai(u)) * (0.7 + h * 0.5);
@@ -106,20 +106,25 @@ const poeira = (g: G, t: Tela, f: number, f0: number, x: number, z: number, forc
 };
 
 let folha: HTMLCanvasElement | null = null;
+/** desenha o boneco numa folha à parte para receber a luz laranja do fim de tarde sem manchar o fundo */
+export const noFimDeTarde = (g: G, pinta: (q: G) => void) => {
+  const c = folha ?? (folha = Object.assign(document.createElement("canvas"), { width: G25_W, height: G25_H })), q = c.getContext("2d")!;
+  q.globalCompositeOperation = "source-over"; q.clearRect(0, 0, G25_W, G25_H); pinta(q);
+  q.globalCompositeOperation = "source-atop"; q.fillStyle = "rgba(255,150,80,0.08)"; q.fillRect(0, 0, G25_W, G25_H); g.drawImage(c, 0, 0);
+};
+/** anel de clarão que abre (u de 0 a 1); r = raio inicial em unidades de papel */
+export const clarao = (g: G, x: number, y: number, k: number, u: number, r: number) => {
+  g.save(); g.globalAlpha = 1 - u; g.strokeStyle = "#fff6dc"; g.lineWidth = 34 * (1 - u) * Math.min(1, r / 40); g.beginPath(); g.arc(x, y, r * (1 + 1.13 * sai(u)) * k, 0, 7); g.stroke(); g.restore();
+};
 export const desenharGiro = (g: G, f: number) => {
   g.clearRect(0, 0, G25_W, G25_H);
-  const t = telaDe(f), P = poseGiro(f), C: Corpo25 = esqueleto(P, CHAO);
+  const t = telaCom(camGiro(f)), P = poseGiro(f), C: Corpo25 = esqueleto(P, CHAO);
   sombra25(g, C, t, CHAO[1]);
   poeira(g, t, f, 124, 0, 0, 0.8); poeira(g, t, f, 138, 0, 0.05, 1.1);
   riscosGiro(g, f, t, false);
   const soco = f >= BATE - 2 && f < BATE + 22, punho = naTela(t, C.mao[0]);
   if (soco) { const al = f < BATE ? 0.4 : 0.85 * Math.exp(-(f - BATE) / 9); linhas(g, punho.x, punho.y, 60 * punho.k, al, f); }
-  // o boneco vai numa folha à parte para receber a luz laranja do fim de tarde sem manchar o fundo
-  const c = folha ?? (folha = Object.assign(document.createElement("canvas"), { width: G25_W, height: G25_H })), q = c.getContext("2d")!;
-  q.globalCompositeOperation = "source-over"; q.clearRect(0, 0, G25_W, G25_H); boneco25(q, IVOU, P, C, t);
-  q.globalCompositeOperation = "source-atop"; q.fillStyle = "rgba(255,140,60,0.13)"; q.fillRect(0, 0, G25_W, G25_H); g.drawImage(c, 0, 0);
+  noFimDeTarde(g, (q) => boneco25(q, IVOU, P, C, t));
   riscosGiro(g, f, t, true);
-  if (f >= BATE && f < BATE + 5) { // clarão curto em volta do punho
-    const u = (f - BATE) / 5; g.save(); g.globalAlpha = 1 - u; g.strokeStyle = "#fff6dc"; g.lineWidth = 34 * (1 - u); g.beginPath(); g.arc(punho.x, punho.y, (62 + 70 * sai(u)) * punho.k, 0, 7); g.stroke(); g.restore();
-  }
+  if (f >= BATE && f < BATE + 5) clarao(g, punho.x, punho.y, punho.k, (f - BATE) / 5, 62);
 };

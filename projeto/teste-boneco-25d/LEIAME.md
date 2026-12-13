@@ -1,6 +1,6 @@
 # Teste do boneco 2.5D (12/12/2026): Ivou gira e dá um soco na câmera (7,5 s)
 
-Pedido do dono: "e se os personagens fossem 2.5D?". Continua papel recortado, mas com esqueleto 3D. Estado: **teste, esperando a opinião dele**.
+Pedido do dono: "e se os personagens fossem 2.5D?". Continua papel recortado, mas com esqueleto 3D. Ele viu o teste do Ivou e pediu o Davi também (13/12/2026, seção no fim).
 
 ## Onde está (em `projeto/estudio/src/bonecos/`)
 - `papel25.ts`: o boneco (`POSE0`, `animar25`, `esqueleto`, `boneco25`, `sombra25`). O `paper.ts` antigo não mudou.
@@ -21,5 +21,14 @@ Pedido do dono: "e se os personagens fossem 2.5D?". Continua papel recortado, ma
 - Cabeça vista de baixo ficava careca (o raio do cabelo começava fora dele). Bacia desenhada por cima das pernas parecia fralda.
 
 ## Falta
-- Só existe o cabelo "curto"; acessórios (jaqueta, óculos, saia, tapa-olho) ainda não. Objetos na mão também não.
+- Cabelos: só "curto" e "cachos". Jaqueta, óculos, saia e tapa-olho ainda não. Objetos na mão também não.
 - As ações da biblioteca antiga (`acoesPlus.ts`) não servem direto: a pose aqui é outra.
+
+## Davi e Ivou juntos (13/12/2026, 8 s)
+- Cena em `bonecos/dupla25Cena.ts`, composição `Dupla25` (240 quadros): o Davi se espreguiça girando, o Ivou cai do pulo e soca, o Davi desvia para trás em câmera lenta com a câmera dando meia volta, peteleco na testa, Davi dá de ombros.
+- Render: `node scripts/render-blocks.mjs Dupla25 out/giro25/dupla 240 60 1.0` (uns 4 min) e `python som.py dupla` (gera `mix-dupla.wav`). Folha do Davi: `Folha25` com PROPS `{"quem":"davi"}`; quadros seguidos: `Giro25Movimento` com `{"cena":"dupla","de":110,"n":24}`.
+- Novo no boneco: cachos (bolinhas presas na cabeça, giram junto), bermuda, chinelo, estampa, braço biônico e emissor do peito.
+- **Câmera lenta:** a atuação é escrita no tempo da ação e `tempo(f)` diz a que velocidade ela anda (10% no desvio). A câmera continua em tempo normal, e poeira parada no ar mostra o giro.
+- **Lado da volta da câmera:** passar por trás de quem DESVIA (o punho vem para a câmera). Por trás de quem soca, as costas dele tapam tudo.
+- **Dois em 9:16:** de perfil precisam de uns 4,5 m de distância com lente 38-40; no fim, câmera na diagonal com um mais ao fundo.
+- Erros corrigidos: o soco passava pelo rosto (abaixar mais quem desvia E subir o punho); o braço do soco atravessava o outro quando ele levantava (recolher antes); tronco apontado para a câmera virava uma caixa (agora usa o contorno de todas as fatias).

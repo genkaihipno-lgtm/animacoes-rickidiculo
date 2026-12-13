@@ -21,7 +21,7 @@ import { DemoCasimir, CASIMIR_FRAMES } from "./demos/DemoCasimir";
 import { Sonda } from "./bonecos/Sonda";
 import { FolhaAcoesPlus, PLUS_W, PLUS_H, DemoAcoesPlus, PLUSV_W, PLUSV_H, PLUSV_FRAMES } from "./bonecos/FolhaPlus";
 import { FolhaScifi, SCIFI_W, SCIFI_H } from "./bonecos/FolhaScifi";
-import { Folha25, Giro25, Giro25Movimento } from "./bonecos/Giro25";
+import { Dupla25, Folha25, Giro25, Giro25Movimento } from "./bonecos/Giro25";
 import { LutaScifi, LutaScifiRevisao, LutaScifiMovimento, SCR_W, SCR_H } from "./bonecos/LutaScifi";
 import { SC_FRAMES } from "./bonecos/lutaScifiCena";
 // Cada desenho novo: copie templates/pisa/ (2D) ou templates/dumont3d/ (3D) para src/videos/<nome>/, renomeie e registre aqui.
@@ -61,6 +61,7 @@ export const Root: React.FC = () => (
     <Composition id="LutaScifiMovimento" component={LutaScifiMovimento} durationInFrames={1} fps={30} width={SCR_W} height={1500} />
     <Composition id="Folha25" component={Folha25} durationInFrames={1} fps={30} width={2160} height={1600} />
     <Composition id="Giro25" component={Giro25} durationInFrames={225} fps={30} width={1080} height={1920} />
+    <Composition id="Dupla25" component={Dupla25} durationInFrames={240} fps={30} width={1080} height={1920} />
     <Composition id="Giro25Movimento" component={Giro25Movimento} durationInFrames={1} fps={30} width={2160} height={1600} />
   </>
 );
