@@ -8,7 +8,7 @@
 // Liga com `corpo` no Look25. Sem `corpo`, o boneco antigo sai igual a antes.
 import * as THREE from "three";
 import { Pen, mix, mul } from "../videos/pisa/toon";
-import { P2, clamp, lerp, line, rad, weave } from "./papel";
+import { P2, clamp, contorno, lerp, line, rad, sombraAnime, weave } from "./papel";
 import { M, casca, oval, type Corpo25, type Look25, type Pose25, type Pt } from "./papel25";
 
 /** musculo 0 = criança magrinha, 0.4 = adolescente que treina, 1 = lutador. fem = ombro menor, cintura fina, quadril maior */
@@ -18,14 +18,12 @@ const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 /** uma bola da corrente: centro no mundo e raio em unidades de papel */
 export type Elo = [V, number];
 export type Ctx = { g: CanvasRenderingContext2D; p: Pen; pj: (v: V) => Pt; K: number; luz: number; olho: V; cor: (c: string, d: number, pele?: boolean) => string };
-type Massa = { d: number; cor: string; pol: P2[][]; claro: P2[][]; brilho: P2[][]; some?: CanvasGradient; fio?: number; enfeite?: () => void; /** desenha logo depois desta massa (a manga em cima do braço) */ depois?: () => void };
+export type Massa = { /** cor do primeiro contorno (o do membro todo), quando ele precisa sumir no ombro */ fio0?: CanvasGradient; d: number; cor: string; pol: P2[][]; claro: P2[][]; brilho: P2[][]; some?: CanvasGradient; fio?: number; enfeite?: () => void; /** desenha logo depois desta massa (a manga em cima do braço) */ depois?: () => void };
 
-const soma = (c: string) => [1, 3, 5].reduce((q, n) => q + parseInt(c.slice(n, n + 2), 16), 0);
-export const sombraAnime = (c: string) => mul(c, soma(c) > 600 ? [0.73, 0.74, 0.86] : [0.66, 0.57, 0.64]);
-export const contorno = (c: string) => mul(mix(c, "#2a1424", 0.45), [0.52, 0.46, 0.52]);
+export { sombraAnime, contorno };
 
 /** corrente (ou ramos dela) -> polígonos da silhueta, da parte clara e do brilho */
-const pecas = (x: Ctx, ramos: Elo[][]) => {
+export const pecas = (x: Ctx, ramos: Elo[][]) => {
   const lx = Math.cos(x.luz), ly = Math.sin(x.luz), pol: P2[][] = [], claro: P2[][] = [], brilho: P2[][] = [];
   for (const r of ramos) {
     const q = r.map(([v, n]) => [x.pj(v), n] as [Pt, number]);
@@ -38,14 +36,14 @@ const pecas = (x: Ctx, ramos: Elo[][]) => {
 };
 const une = (ps: P2[][]) => { const t = new Path2D(); for (const q of ps) { q.forEach(([a, b], i) => (i ? t.lineTo(a, b) : t.moveTo(a, b))); t.closePath(); } return t; };
 /** risco que some perto de um ponto (a junta): de r0 para r1 ele aparece */
-const someEm = (x: Ctx, c: Pt, r0: number, r1: number, col: string) => { const q = x.g.createRadialGradient(c.x, c.y, r0 * c.k, c.x, c.y, r1 * c.k); q.addColorStop(0, col + "00"); q.addColorStop(1, col + "ff"); return q; };
+export const someEm = (x: Ctx, c: Pt, r0: number, r1: number, col: string) => { const q = x.g.createRadialGradient(c.x, c.y, r0 * c.k, c.x, c.y, r1 * c.k); q.addColorStop(0, col + "00"); q.addColorStop(1, col + "ff"); return q; };
 
 /** pinta um membro: contorno de tudo, depois cada massa da mais longe para a mais perto */
-const membro = (x: Ctx, ms: Massa[], o: { sombra?: boolean; fio?: number } = {}) => {
+export const membro = (x: Ctx, ms: Massa[], o: { sombra?: boolean; fio?: number; /** só um pedaço do membro: o risco some na junta que ficou sem vizinho */ parte?: boolean } = {}) => {
   const { g, K } = x, w = (o.fio ?? 2.6) * K, tudo = une(ms.flatMap((m) => m.pol));
   g.save(); g.lineJoin = "round"; g.lineCap = "round";
   if (o.sombra !== false) { g.save(); g.shadowColor = "rgba(14,10,30,0.34)"; g.shadowBlur = 11; g.shadowOffsetY = 6; g.fillStyle = contorno(ms[0].cor); g.fill(tudo); g.restore(); }
-  for (const m of ms) { g.strokeStyle = contorno(m.cor); g.lineWidth = w * 2; g.stroke(une(m.pol)); }
+  for (const m of ms) { g.strokeStyle = m.fio0 ?? ((o.parte ? m.some : undefined) ?? contorno(m.cor)); g.lineWidth = w * 2; g.stroke(une(m.pol)); }
   ms.sort((a, b) => b.d - a.d).forEach((m, i) => {
     const t = une(m.pol);
     if (i) { g.strokeStyle = m.some ?? contorno(m.cor); g.lineWidth = w * 1.7 * (m.fio ?? 1); g.stroke(t); }
@@ -56,14 +54,14 @@ const membro = (x: Ctx, ms: Massa[], o: { sombra?: boolean; fio?: number } = {})
 };
 
 /** a luz atravessa a junta: a parte clara de uma massa continua no osso vizinho (senão fica um arco de salsicha no joelho) */
-const emenda = (x: Ctx, a: Elo[], vizinho: [Elo, Elo]) => { const q = pecas(x, [a]), v = pecas(x, [vizinho]); return { pol: q.pol, claro: [...q.claro, ...v.claro], brilho: [...q.brilho, ...v.brilho] }; };
-const ao = (a: V, b: V, t: number, n?: V, d = 0) => { const q = a.clone().lerp(b, t); return n ? q.addScaledVector(n, d * M) : q; };
-const traz = (x: Ctx, v: V): P2 => { const q = x.pj(v); return [q.x, q.y]; };
+export const emenda = (x: Ctx, a: Elo[], vizinho: [Elo, Elo]) => { const q = pecas(x, [a]), v = pecas(x, [vizinho]); return { pol: q.pol, claro: [...q.claro, ...v.claro], brilho: [...q.brilho, ...v.brilho] }; };
+export const ao = (a: V, b: V, t: number, n?: V, d = 0) => { const q = a.clone().lerp(b, t); return n ? q.addScaledVector(n, d * M) : q; };
+export const traz = (x: Ctx, v: V): P2 => { const q = x.pj(v); return [q.x, q.y]; };
 
 // ---- braço inteiro, do ombro à ponta dos dedos ---------------------------------------------------------------------------------
 const DEDOS = [39, 43, 40, 32];
 /** i = 0 esquerda da tela, 1 direita. Devolve o que desenhar e a que distância (o braço é um item só na fila) */
-export const bracoAnat = (x: Ctx, L: Look25, P: Pose25, C: Corpo25, i: 0 | 1, pele: string, metal: boolean, manga?: () => void) => {
+export const bracoAnat = (x: Ctx, L: Look25, P: Pose25, C: Corpo25, i: 0 | 1, pele: string, metal: boolean, manga?: () => void, o: { /** para onde a palma olha */ n?: V; /** ombro nu: o risco some no encontro com o tronco */ solto?: boolean; /** roupa de manga comprida por cima */ roupa?: () => void } = {}) => {
   const m = L.anat!.musculo ?? 0.4, s = i ? 1 : -1, fem = L.anat!.fem ? 0.88 : 1, S = C.ombro[i], E = C.cotovelo[i], W = C.punho[i], tam = (i ? P.rTam : P.lTam) * (L.anat!.fem ? 1 : 1.06);
   const fora = E.clone().sub(S.clone().lerp(W, 0.5)); if (fora.lengthSq() < 1e-7) fora.copy(C.peito.Z).negate(); fora.normalize(); // lado do tríceps; o bíceps fica do outro
   const e = (tam - 1) * 0.5 + 1, dS = x.pj(S).d, dE = x.pj(E).d, dW = x.pj(W).d;
@@ -74,7 +72,7 @@ export const bracoAnat = (x: Ctx, L: Look25, P: Pose25, C: Corpo25, i: 0 | 1, pe
 
   // mão: d = para a ponta, w = para o lado do polegar, n = para onde a palma olha. O pulso dobra com lQuebra/rQuebra (graus)
   const pal = i ? P.rPalma : P.lPalma, fe = clamp(i ? P.rPunho : P.lPunho, 0, 1.1) ** 1.4, ap = i ? P.rAponta : P.lAponta, qb = rad(i ? P.rQuebra : P.lQuebra);
-  const d0 = W.clone().sub(E).normalize(), n0 = V3().addScaledVector(C.peito.X, -s * (1 - pal)).addScaledVector(C.peito.Y, -pal).addScaledVector(C.peito.Z, -0.12 * (1 - pal)); n0.addScaledVector(d0, -n0.dot(d0)).normalize();
+  const d0 = W.clone().sub(E).normalize(), n0 = o.n ? o.n.clone() : V3().addScaledVector(C.peito.X, -s * (1 - pal)).addScaledVector(C.peito.Y, -pal).addScaledVector(C.peito.Z, -0.12 * (1 - pal)); n0.addScaledVector(d0, -n0.dot(d0)).normalize();
   const d = d0.clone().multiplyScalar(Math.cos(qb)).addScaledVector(n0, Math.sin(qb)), n = n0.clone().multiplyScalar(Math.cos(qb)).addScaledVector(d0, -Math.sin(qb)), w = d.clone().cross(n).multiplyScalar(-s);
   const at = (a: number, b: number, c: number) => W.clone().addScaledVector(d, a * tam * M).addScaledVector(w, b * tam * M).addScaledVector(n, c * tam * M), R = (q: number) => q * tam;
   // palma: sai do pulso já na largura dele e abre até os nós; a base do polegar é um calombo
@@ -92,7 +90,7 @@ export const bracoAnat = (x: Ctx, L: Look25, P: Pose25, C: Corpo25, i: 0 | 1, pe
   const leve = (al: number, f: () => void) => { x.g.save(); x.g.globalAlpha = al; f(); x.g.restore(); };
   const esti = clamp((S.distanceTo(W) / ((S.distanceTo(E) + E.distanceTo(W)) || 1) - 0.88) * 9, 0, 1), ouro = (l: V[]) => { x.g.save(); x.g.shadowColor = "#ffcf4a"; x.g.shadowBlur = 12 * x.K; line(x.p, l.map((q) => traz(x, q)), 3.5 * x.K, "#ffcf4a"); x.g.restore(); }; // fios do braço biônico
   const ms: Massa[] = [
-    { d: (dS + dE) / 2, cor: cB, ...emenda(x, braco, [ante[0], ante[1]]), depois: manga, some: someEm(x, x.pj(E), 14 + 12 * esti, 30 + 26 * esti, contorno(cB)), enfeite: () => {
+    { d: (dS + dE) / 2, cor: cB, ...emenda(x, braco, [ante[0], ante[1]]), depois: manga, fio0: o.solto ? (() => { const a = x.pj(S), b = x.pj(ao(S, E, 0.5)), q = x.g.createLinearGradient(a.x, a.y, b.x + 0.01, b.y); q.addColorStop(0, contorno(cB) + "00"); q.addColorStop(0.45, contorno(cB) + "00"); q.addColorStop(0.9, contorno(cB) + "ff"); return q; })() : undefined, some: someEm(x, x.pj(E), 14 + 12 * esti, 30 + 26 * esti, contorno(cB)), enfeite: () => {
       if (metal) ouro([ao(S, E, 0.16), ao(S, E, 0.86)]);
       if (m > 0.3 && !metal) leve(0.5 * m, () => line(x.p, [traz(x, ao(S, E, 0.3, fora, 8)), traz(x, ao(S, E, 0.62, fora, 13))], 2.6 * x.K, contorno(cB)));
     } },
@@ -111,7 +109,7 @@ export const bracoAnat = (x: Ctx, L: Look25, P: Pose25, C: Corpo25, i: 0 | 1, pe
   }
   const t = (a: [number, number, number], b: [number, number, number]) => at(lerp(a[0], b[0], fe), lerp(a[1], b[1], fe), lerp(a[2], b[2], fe)), q1 = t([23, 22, 8], [21, 21, 14]), q2 = t([37, 29, 10], [33, 11, 24]), q3 = t([48, 31, 10], [35, -3, 25]);
   ms.push({ d: x.pj(q2).d - 0.006, cor: cA, fio: 0.75, ...pecas(x, [[[at(11, 11, 5), R(9.2)], [q1, R(8.2)], [q2, R(7.2)], [q3, R(5.8)]]]), some: someEm(x, x.pj(at(12, 11, 5)), 9 * tam, 19 * tam, linhaA) });
-  return { d: Math.min((dS + dE) / 2, (dE + dW) / 2, knuckle.d + 0.02), dBraco: (dS + dE) / 2, pinta: () => membro(x, ms) };
+  return { d: Math.min((dS + dE) / 2, (dE + dW) / 2, knuckle.d + 0.02), dBraco: (dS + dE) / 2, pinta: (parte: 0 | 1 | 2 = 0) => membro(x, parte === 1 ? ms.slice(0, 1) : parte === 2 ? ms.slice(1) : ms, { parte: parte > 0 }) };
 };
 /** manga: mesma massa do tronco. O risco some em cima do ombro e aparece na cava e na barra */
 const mangaElos = (L: Look25, C: Corpo25, i: 0 | 1): Elo[] => {
@@ -144,7 +142,7 @@ export const pernaAnat = (x: Ctx, L: Look25, P: Pose25, C: Corpo25, i: 0 | 1) =>
   const cane: Elo[] = nua ? [[Kn.clone(), 20 + 2 * m], [ao(Kn, A, 0.26, tras, 5), 20 + 5 * m], [ao(Kn, A, 0.45, tras, 4), 18 + 4 * m], [ao(Kn, A, 0.78), 12.5 + m], [A.clone(), 12]] : [[Kn.clone(), 27 + 2 * m], [ao(Kn, A, 0.28, tras, 5), 27 + 5 * m], [ao(Kn, A, 0.6, tras, 2), 24 + 2 * m], [ao(Kn, A, 0.9), 21 + m]];
   // dobras de pano: cunhas escuras atrás do joelho e na virilha, do jeito do anime (nada de risquinho)
   const cunha = (a: V, b: V, c: V, col: string) => { x.g.fillStyle = col; x.g.beginPath(); [a, b, c].forEach((q, k) => { const t = traz(x, q); if (k) x.g.lineTo(...t); else x.g.moveTo(...t); }); x.g.fill(); };
-  const dob = clamp((1 - H.distanceTo(A) / (374 * M)) * 5, 0, 1), ret = 1 - dob, lado = C.bacia.X, sT = sombraAnime(cT), sC = sombraAnime(cC), de = i ? -1 : 1;
+  const dob = clamp((1 - H.distanceTo(A) / Math.max(1e-6, H.distanceTo(Kn) + Kn.distanceTo(A))) * 5, 0, 1), ret = 1 - dob, lado = C.bacia.X, sT = sombraAnime(cT), sC = sombraAnime(cC), de = i ? -1 : 1;
   const ms: Massa[] = [
     { d: (dH + dK) / 2, cor: cT, ...emenda(x, coxa, [cane[0], cane[1]]), some: someEm(x, x.pj(Kn), 24 + 14 * ret, 40 + 34 * ret, contorno(cT)), enfeite: () => {
       if (nua) return;
@@ -197,10 +195,10 @@ export const fatiasAnat = (c: Corpo): [number, number, number, number][] => {
   const m = c.musculo ?? 0.4, F: [number, number, number, number][] = [[14, 74, 50, 0], [40, 68 + 2 * m, 49, 0], [68, 65 + 3 * m, 47, 1], [96, 71 + 7 * m, 49, 3], [126, 82 + 11 * m, 52, 5], [158, 92 + 14 * m, 55 + 3 * m, 6], [190, 97 + 14 * m, 54 + 3 * m, 4], [212, 93 + 11 * m, 48, 0], [230, 74 + 8 * m, 42, -3], [242, 52 + 8 * m, 37, -4], [249, 38 + 4 * m, 31, -4]];
   return c.fem ? F.map(([h, w, z, q]) => [h, w * (h < 30 ? 1.06 : h < 110 ? 0.9 : 0.87), z * (h > 140 && h < 195 ? 1.12 : 0.95), q + (h > 140 && h < 195 ? 5 : 0)]) : F;
 };
-type NoTronco = (h: number, a: number, z: number) => V;
+export type NoTronco = (h: number, a: number, z: number) => V;
 /** pinta a camisa: contorno junto com as duas mangas, sombra seca e as cunhas do peito e da cintura. frente: 1 = de frente, -1 = costas */
-export const troncoAnat = (x: Ctx, L: Look25, P: Pose25, C: Corpo25, t: P2[], em: NoTronco, frente: number) => {
-  const { g, K } = x, c = L.shirt, sh = sombraAnime(c), mg = ([0, 1] as const).map((i) => pecas(x, [mangaElos(L, C, i)])), m = L.anat!.musculo ?? 0.4;
+export const troncoAnat = (x: Ctx, L: Look25, P: Pose25, C: Corpo25, t: P2[], em: NoTronco, frente: number, semManga = false) => {
+  const { g, K } = x, c = L.shirt, sh = sombraAnime(c), mg = (semManga ? [] : [0, 1] as (0 | 1)[]).map((i) => pecas(x, [mangaElos(L, C, i)])), m = L.anat!.musculo ?? 0.4;
   const ori = (q: P2[]) => { let a = 0; q.forEach((u, i) => { const v = q[(i + 1) % q.length]; a += u[0] * v[1] - v[0] * u[1]; }); return a < 0 ? [...q].reverse() : q; };
   const path = une([ori(t), ...mg.flatMap((q) => q.pol.slice(0, 1).map(ori))]);
   g.save(); g.lineJoin = "round"; g.save(); g.shadowColor = "rgba(14,10,30,0.34)"; g.shadowBlur = 12; g.shadowOffsetY = 6; g.strokeStyle = contorno(c); g.lineWidth = 5.2 * K; g.stroke(path); g.restore();

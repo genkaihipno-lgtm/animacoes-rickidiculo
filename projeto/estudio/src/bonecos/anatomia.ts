@@ -125,6 +125,8 @@ export const camadasBraco = (b: Braco3, lado: number, longe: number, C: CorpoGeo
 export type Juntas = {
   ombro: [P2, P2]; cotovelo: [P2, P2]; punho: [P2, P2]; quadril: [P2, P2]; joelho: [P2, P2]; tornozelo: [P2, P2];
   pescoco: P2; cabeca: P2; R: number; chao: number; braco3?: [Braco3 | null, Braco3 | null];
+  /** ponta de verdade da mão desenhada (só com a anatomia nova): muda com a mão aberta, fechada ou em pé */
+  ponta?: [P2, P2];
 };
 /** peso de cada parte (Dempster/Winter, fração do corpo) para o centro de massa */
 export const MASSA = { cabeca: 0.081, tronco: 0.497, braco: 0.028, antebraco: 0.016, mao: 0.006, coxa: 0.1, perna: 0.0465, pe: 0.0145 };

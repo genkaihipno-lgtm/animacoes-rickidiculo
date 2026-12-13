@@ -7,7 +7,7 @@
 // para a frente, legL > 0 = perna para trás; lean > 0 inclina para a direita da tela. As ações são escritas olhando
 // para a direita; `d = -1` espelha (turn, lean, giro e deslocamento).
 import { Pen } from "../videos/pisa/toon";
-import { paperHuman, PaperLook, PaperPose } from "../videos/microondas/paper";
+import { PAPER_K, paperHuman, PaperLook, PaperPose } from "../videos/microondas/paper";
 import { E, Ease, Pose, pose, misturaPose, somaPose, andar, NomePose } from "./movimento";
 import { clamp, lerp } from "./papel";
 import { Juntas } from "./anatomia";
@@ -192,7 +192,7 @@ export const subir = (o: { h?: number; dx?: number } = {}): Acao2 => {
  *  enquanto o corpo anda, e na outra metade do ciclo volta para a frente com o joelho dobrado. `dist` em m, `S` = passo (m),
  *  `atras` = quanto os pés ficam atrás do quadril (m). Devolve legL/legR no padrão de perfil (legR > 0 frente, legL > 0 trás). */
 export const passadaTravada = (dist: number, S = 0.3, atras = 0.1): Pose => {
-  const L = HIP * 0.98 * 0.67, perna = (fase: number): [number, number] => {
+  const L = HIP * 0.98 * 0.67 * PAPER_K, perna = (fase: number): [number, number] => {
     const u = (((fase % 1) + 1) % 1); // 0..0,5 apoio, 0,5..1 balanço
     let xr: number, joelho: number;
     if (u < 0.5) { xr = S / 2 - (u / 0.5) * S; joelho = 0.05; }
@@ -206,7 +206,7 @@ export const empurrar = (o: { passo?: number } = {}): Acao2 => {
   // passos de verdade: pé de apoio travado no chão (`passadaTravada`), tronco inclinado e braços esticados na caixa.
   // `passo` = velocidade em m/s.
   const vel = o.passo ?? 0.33;
-  const corpo = PF({ lean: 28, fwdL: [78, 84], fwdR: [74, 80], handL: "open", handR: "open", legR: [0, 0], legL: [0, 0] });
+  const corpo = PF({ lean: 28, fwdL: [78, 84], fwdR: [74, 80], handL: "open", handR: "open", pulsoL: -86, pulsoR: -86, legR: [0, 0], legL: [0, 0] });
   return {
     nome: "empurrar", dur: 30, loop: true,
     chaves: [K(0, corpo), K(30, corpo)],
@@ -531,7 +531,7 @@ export const desenharAcao = (g: CanvasRenderingContext2D, look: PaperLook, o: Op
     const c = tela(g.canvas.width, g.canvas.height), h = c.getContext("2d")!; h.setTransform(g.getTransform()); h.save(); h.globalAlpha = 0; boneco(h, s, true); h.restore();
   } else boneco(g, s, true);
   // mapeia juntas para a tela
-  const tl = (p: P2): P2 => { if (!M) return p; const m = M as DOMMatrix, gi = g.getTransform().inverse(); const q = m.transformPoint(new DOMPoint(p[0], p[1])); const r = gi.transformPoint(q); return [r.x, r.y]; };
+  const tl = (p: P2): P2 => { if (!M) return p; const m = M as DOMMatrix, gi = g.getTransform().inverse(); const q = m.transformPoint(new DOMPoint(300 + (p[0] - 300) * PAPER_K, 975 + (p[1] - 975) * PAPER_K)); /* as juntas vêm antes da redução do boneco */ const r = gi.transformPoint(q); return [r.x, r.y]; };
   const Jj = J as Juntas | undefined;
   const maos: [P2, P2] = Jj ? [tl(Jj.punho[0]), tl(Jj.punho[1])] : [[px - 120 * k, py - 500 * k], [px + 120 * k, py - 500 * k]];
   const cabeca: P2 = Jj ? tl(Jj.cabeca) : [px, py - 800 * k], pes: P2 = [px, py];
@@ -539,7 +539,7 @@ export const desenharAcao = (g: CanvasRenderingContext2D, look: PaperLook, o: Op
   // mão: o antebraço serve de régua (136 px no boneco); palma a ~28, ponta dos dedos a ~78 do punho
   const cot: [P2, P2] = Jj ? [tl(Jj.cotovelo[0]), tl(Jj.cotovelo[1])] : maos;
   const ao = (i: 0 | 1, dist: number): P2 => { const [w, e] = [maos[i], cot[i]], L = Math.hypot(w[0] - e[0], w[1] - e[1]) || 1; return [w[0] + ((w[0] - e[0]) / L) * L * (dist / 136), w[1] + ((w[1] - e[1]) / L) * L * (dist / 136)]; };
-  const palmas: [P2, P2] = [ao(0, 28), ao(1, 28)], dedos: [P2, P2] = [ao(0, 80), ao(1, 80)];
+  const palmas: [P2, P2] = [ao(0, 28), ao(1, 28)], dedos: [P2, P2] = Jj?.ponta ? [tl(Jj.ponta[0]), tl(Jj.ponta[1])] : [ao(0, 80), ao(1, 80)];
   const tor: [P2, P2] = Jj ? [tl(Jj.tornozelo[0]), tl(Jj.tornozelo[1])] : [pes, pes], joe: [P2, P2] = Jj ? [tl(Jj.joelho[0]), tl(Jj.joelho[1])] : tor;
   const bico = (i: 0 | 1): P2 => { const L = Math.hypot(tor[i][0] - joe[i][0], tor[i][1] - joe[i][1]) || 1, giro = Math.abs(s.pose.turn ?? 0); return [tor[i][0] + d * L * 0.36 * giro, tor[i][1] + L * 0.12]; };
   const frente: 0 | 1 = d * (dedos[1][0] - dedos[0][0]) > 0 ? 1 : 0, frentePe: 0 | 1 = d * (tor[1][0] - tor[0][0]) > 0 ? 1 : 0;

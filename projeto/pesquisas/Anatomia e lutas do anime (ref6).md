@@ -66,3 +66,16 @@ Durante tudo isso os dois corpos ficam **parados na pose do golpe** por 14 a 20 
 - Borrar a tela inteira em cada quadro trava o render: o halo é feito em 1/6 do tamanho.
 - Clarões fortes: no máximo 3 por segundo e nunca vermelho saturado, por causa de quem tem epilepsia fotossensível.
 - Sem sangue.
+
+## 6. A mesma anatomia no boneco 2D (13/12/2026)
+
+Pedido do dono: "Faça o mesmo nos personagens 2D também, principalmente em questão de ANATOMIA!"
+
+- **Onde:** `src/bonecos/corpo2d.ts`. Reaproveita os músculos, as mãos e os pés do `corpo25.ts`, então o personagem tem o mesmo corpo na conversa (2D) e na luta (2.5D).
+- **Como ligar:** `usarAnatomia(true)` (de `paper.ts`) uma vez no componente do vídeo. Todos os bonecos ganham o corpo novo, com o músculo certo para idade e tipo físico. Para ajustar um só: `anat: { musculo: 0.5, fem: true }` ou `comAnatomia(look)`.
+- **Vídeo novo usa sempre.** Vídeo antigo não liga e continua idêntico (conferido pixel por pixel). Para refazer a parte 5 do Ivou com ela: `--props` com `{"anat":true}`.
+- **O que muda:** braço, pulso, mão e dedos numa forma só; palma e costas da mão conforme o gesto; ombro dentro da manga; pescoço saindo da gola; cintura e peito; joelho, panturrilha e tornozelo; barriga que se funde com a camisa; saia que cobre as coxas quando a pessoa senta; contorno da cor da peça e sombra de corte seco.
+- **Pulso:** `pulsoL`/`pulsoR` na pose dobram a mão (-86 = palma em pé, de quem empurra).
+- **Conferir:** composição `Anatomia2D` (antes em cima, depois embaixo), com `{"quem":"ivou","tela":"corpo"}`. Telas: `corpo`, `maos`, `roupas`, `anda`.
+
+**Erro antigo corrigido:** o boneco é desenhado 14% menor (`PAPER_K`), mas `acoesPlus.ts` informava as juntas no tamanho cheio. A caixa ficava longe da mão. Agora as juntas saem no tamanho certo e a ponta da mão (`juntas.ponta`) muda com a mão aberta, fechada ou em pé. A revisão automática não pegava porque media com a mesma régua errada: **conferir contato também no olho, com zoom**.

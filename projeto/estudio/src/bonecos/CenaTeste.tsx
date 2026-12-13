@@ -5,8 +5,8 @@
 // Tudo é função do quadro; as posições de contato saem de `medirAcao` (nada em posição fixa). A composição
 // `CenaTesteRevisao` varre a cena inteira e lista os erros de contato (REVISAO_CENA no console).
 import React, { useEffect, useMemo, useRef } from "react";
-import { continueRender, delayRender, useCurrentFrame } from "remotion";
-import { PaperLook } from "../videos/microondas/paper";
+import { continueRender, delayRender, getInputProps, useCurrentFrame } from "remotion";
+import { PaperLook, usarAnatomia } from "../videos/microondas/paper";
 import { IVOU } from "../videos/ivou5/cast";
 import { DAVI_SEM_LIMITE } from "../videos/davi9/cast";
 import { Acao2, InfoDesenho, OpDesenho, ACOES_PLUS, desenharAcao, medirAcao, quadroAcao, levitacao, empurrar, chutar, soco, telecinese, K, PF, P34 } from "./acoesPlus";
@@ -191,7 +191,7 @@ const desenha = (g: G, f: number) => {
 const useCanvas = (draw: (g: G) => void, deps: unknown[]) => {
   const ref = useRef<HTMLCanvasElement>(null);
   const handle = useMemo(() => delayRender("cena"), deps); // eslint-disable-line
-  useEffect(() => { draw(ref.current!.getContext("2d")!); continueRender(handle); }, [handle]); // eslint-disable-line
+  useEffect(() => { usarAnatomia(!!(getInputProps() as { anat?: boolean }).anat); draw(ref.current!.getContext("2d")!); continueRender(handle); }, [handle]); // eslint-disable-line
   return <canvas ref={ref} width={CENA_W} height={CENA_H} />;
 };
 export const CenaTeste: React.FC = () => { const f = useCurrentFrame(); return useCanvas((g) => desenha(g, f), [f]); };

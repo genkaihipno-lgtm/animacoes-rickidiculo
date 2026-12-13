@@ -74,6 +74,10 @@ const VO: PaperLook = { skin: PELES[10].base, blushCol: PELES[10].blush, hair: C
   - centro de massa fora dos pés.
 - Bonecos antigos (sem `anat`) não mudam: o Ivou 5 foi conferido pixel a pixel.
 
+## Corpo de anime no 2D (`corpo2d.ts`): usar em todo vídeo novo
+
+Chame `usarAnatomia(true)` (de `videos/microondas/paper.ts`) uma vez no componente do vídeo. Membros contínuos, mãos com dedos, pescoço, músculo e sombra seca. Ajuste por personagem: `anat: { musculo: 0.5, fem: true, cabeca: 0.94 }`. Sem ligar, o boneco sai como antes. Conferência: composição `Anatomia2D`. Detalhes: seção 6 de `projeto/pesquisas/Anatomia e lutas do anime (ref6).md`.
+
 ## Ações plus: vida real e superpoderes (`acoesPlus.ts` + `efeitos2d.ts`)
 Base: `reports/Ações e superpoderes de bonecos.md`. São 37 ações. Cada uma junta:
 - **pose** por chaves, como as ações antigas;

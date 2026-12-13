@@ -10,7 +10,7 @@ export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 /** ponto a uma distância d de a, no ângulo ang (0 = para baixo, como no rig) */
 export const add = (a: P2, d: number, ang: number): P2 => [a[0] + Math.sin(ang) * d, a[1] + Math.cos(ang) * d];
 
-export type Material = "papel" | "cartolina" | "feltro" | "papelao" | "colagem" | "giz";
+export type Material = "papel" | "cartolina" | "feltro" | "papelao" | "colagem" | "giz" | "anime";
 let MAT: Material = "papel";
 /** troca o material das próximas peças; devolve o anterior (para restaurar) */
 export const usarMaterial = (m: Material | undefined): Material => { const old = MAT; MAT = m ?? "papel"; return old; };
@@ -78,10 +78,26 @@ export const sombraDe = (col: string, leve = false) => {
   if (QUENTES.has(col) || ehQuente(col)) return mul(col, leve ? [0.86, 0.8, 0.8] : [0.8, 0.68, 0.66]);
   return mul(col, leve ? [0.8, 0.8, 0.9] : [0.66, 0.68, 0.84]);
 };
+// ---- traço de anime (anatomia nova): contorno escuro da própria cor e sombra de corte seco --------------------------------
+const somaCor = (c: string) => [1, 3, 5].reduce((q, n) => q + parseInt(c.slice(n, n + 2), 16), 0);
+export const sombraAnime = (c: string) => mul(c, somaCor(c) > 500 && parseInt(c.slice(1, 3), 16) - parseInt(c.slice(5, 7), 16) > 40 && parseInt(c.slice(5, 7), 16) > 100 ? [0.83, 0.66, 0.63] : somaCor(c) > 600 ? [0.73, 0.74, 0.86] : [0.66, 0.57, 0.64]);
+export const contorno = (c: string) => mul(mix(c, "#2a1424", 0.45), [0.52, 0.46, 0.52]);
+/** grossura média da peça (2 x área / perímetro): a sombra seca acompanha o tamanho dela */
+const grossura = (q: P2[]) => { let a = 0, c = 0; q.forEach((u, i) => { const v = q[(i + 1) % q.length]; a += u[0] * v[1] - v[0] * u[1]; c += Math.hypot(v[0] - u[0], v[1] - u[1]); }); return Math.abs(a) / (c || 1); };
+const pecaAnime = (p: Pen, pts: P2[], col: string, light: number, o: PieceOpt) => {
+  const g = p.g, w = o.rim ?? 4.5, d = Math.min(20, grossura(pts) * 0.34), dx = Math.cos(light) * d, dy = Math.sin(light) * d;
+  g.save(); g.lineJoin = "round"; p.path(pts, true);
+  if (o.shadow !== false) { g.save(); g.shadowColor = "rgba(14,10,30,0.34)"; g.shadowBlur = 10; g.shadowOffsetX = 2; g.shadowOffsetY = 6; g.fillStyle = col; g.fill(); g.restore(); }
+  if (w > 0) { g.strokeStyle = contorno(col); g.lineWidth = Math.min(5.2, 1.8 + w * 0.75); g.stroke(); }
+  g.fillStyle = sombraAnime(col); g.fill(); g.clip(); p.path(pts.map(([x, y]) => [x + dx, y + dy] as P2), true); g.fillStyle = col; g.fill();
+  if (o.tex !== false) { p.path(pts, true); g.fillStyle = weave(g); g.fill(); }
+  g.restore();
+};
 export type PieceOpt = { shadow?: boolean; rim?: number; flat?: number; tex?: boolean };
 /** uma peça de papel: sombrinha embaixo + degradê + textura do material + borda */
 export const piece = (p: Pen, pts: P2[], col0: string, light: number, o: PieceOpt = {}) => {
   const g = p.g, m = MAT;
+  if (m === "anime") return pecaAnime(p, pts, col0, light, o);
   const col = m === "papelao" ? mix(col0, "#b98e5a", 0.3) : col0;
   if (o.shadow !== false) {
     g.save(); g.shadowColor = m === "feltro" ? "rgba(14,10,30,0.25)" : "rgba(14,10,30,0.34)"; g.shadowBlur = m === "feltro" ? 14 : 10; g.shadowOffsetX = 2; g.shadowOffsetY = 6;

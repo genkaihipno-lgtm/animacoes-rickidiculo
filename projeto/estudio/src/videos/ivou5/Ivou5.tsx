@@ -2,6 +2,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { AbsoluteFill, continueRender, delayRender, getInputProps, useCurrentFrame } from "remotion";
+import { usarAnatomia } from "../microondas/paper";
 import { ThreeCanvas } from "@remotion/three";
 import { useFrame, useThree } from "@react-three/fiber";
 import { BlendFunction, BloomEffect, EffectComposer, EffectPass, RenderPass, ToneMappingEffect, ToneMappingMode } from "postprocessing";
@@ -79,7 +80,9 @@ const Inner: React.FC<{ kit: Kit }> = ({ kit }) => {
 
 const dprOverride = () => (getInputProps() as { post?: { dpr?: number } }).post?.dpr;
 
+/** PROPS {"anat":true}: refaz a parte 5 com a anatomia nova (sem isso, sai igual ao vídeo publicado) */
 export const Ivou5: React.FC = () => {
+  usarAnatomia(!!(getInputProps() as { anat?: boolean }).anat);
   const kit = useKit();
   if (!kit) return null;
   return (

@@ -21,6 +21,7 @@ import { DemoCasimir, CASIMIR_FRAMES } from "./demos/DemoCasimir";
 import { DemoMola, DemoMolaRascunho, MOLA_FRAMES } from "./demos/DemoMola";
 import { DemoSoco, DemoSocoRascunho, SOCO_FRAMES } from "./demos/DemoSoco";
 import { LutaAnime25, LutaAnimeMovimento } from "./bonecos/LutaAnime25";
+import { Anatomia2D } from "./bonecos/Anatomia2D";
 import { Anatomia25 } from "./bonecos/Anatomia25";
 import { ElencoCaique } from "./videos/caique/Elenco";
 import { PorDentroCaique } from "./videos/caique/PorDentro";
@@ -63,6 +64,7 @@ export const Root: React.FC = () => (
     <Composition id="DemoMolaRascunho" component={DemoMolaRascunho} durationInFrames={MOLA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="DemoSoco" component={DemoSoco} durationInFrames={SOCO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="DemoSocoRascunho" component={DemoSocoRascunho} durationInFrames={SOCO_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="Anatomia2D" component={Anatomia2D} durationInFrames={1} fps={30} width={2160} height={900} />
     <Composition id="Anatomia25" component={Anatomia25} durationInFrames={1} fps={30} width={2160} height={1200} />
     <Composition id="LutaAnime25" component={LutaAnime25} durationInFrames={246} fps={30} width={1080} height={1920} />
     <Composition id="LutaAnimeMovimento" component={LutaAnimeMovimento} durationInFrames={1} fps={30} width={2160} height={1920} />
