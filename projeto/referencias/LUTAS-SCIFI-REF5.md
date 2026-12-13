@@ -221,25 +221,27 @@ O que torna a luta inteligente é que **todo poder tem regra, e a regra decide q
 
 ## 9. O que já temos e o que falta construir
 
+**Atualização de 12/12/2026 (mesmo dia):** quase tudo foi construído em `projeto/estudio/src/bonecos/efeitosScifi.ts` e testado numa luta de 12 s (`projeto/teste-luta-scifi/LEIAME.md`).
+
 | Técnica | Na nossa biblioteca | Situação |
 |---|---|---|
 | Raio com carga, partículas, tremor, golpe, hit-stop, cratera | `feixe`, `cargaParticulas`, `tremorLuta`, `luta.ts`, `cratera` | **pronto** |
 | Silhueta de impacto, linhas de foco, zoom rápido | `quadroImpactoAnime`, `linhasFoco`, `crashZoom` | **pronto** |
-| Teleporte, invisível, pouso de herói | `acoesPlus.ts` | pronto, falta a versão em quadradinhos |
-| Raio com estrela antes, miolo serrilhado e cone em perspectiva | `feixe` é reto e arredondado | melhorar |
-| Explosão que abre por dentro | `explosao` some por esferas | **falta** |
-| Escudo que nasce no ponto do acerto, com bateria | só existe o de braço | **falta** |
-| Raio contra raio com ponto móvel | não tem | **falta** |
-| Intangível com linhas | não tem | **falta** |
-| Portal oval | não tem | **falta** |
-| Lâmina em disco, esfera de átomo, pulso em ondas | partes soltas | **falta** |
-| Grade de corte com queda atrasada | não tem | **falta** |
-| Luz do golpe pintando boneco e cenário | não automático | **falta, e é a que mais muda o resultado** |
-| Estrago que fica em todos os planos | `cratera` e regra 18 do mundo | pronto no chão, falta parede e casa |
+| Teleporte, invisível, pouso de herói | `acoesPlus.ts` | **pronto** (versão em tiras: `tiras`) |
+| Raio com estrela antes, miolo serrilhado e cone em perspectiva | antes não tinha | **pronto** (`disparo`, `raioCone`) |
+| Explosão que abre por dentro | antes não tinha | **pronto** (`explosaoDentro`) |
+| Escudo que nasce no ponto do acerto, com bateria | antes não tinha | **pronto** (`escudoPapel`, `cacosEscudo`) |
+| Raio contra raio com ponto móvel | antes não tinha | **pronto** (`raiosContra`, `pontoDisputa`) |
+| Intangível com linhas | antes não tinha | **pronto** (`vegetal`) |
+| Portal oval | não tinha | **pronto** (`rasgoPortal`) |
+| Lâmina em disco, esfera de átomo, pulso em ondas | antes não tinha | **pronto** (`discoLamina`, `esferaAtomo`, `pulsoOndas`) |
+| Corte com queda atrasada | um corte por vez; a grade é repetir | **pronto** (`corteAtrasado`) |
+| Luz do golpe pintando boneco e cenário | antes não tinha | **pronto** (`luzGolpe`, `acenderGolpe`) |
+| Estrago que fica em todos os planos | `cratera` e regra 18 do mundo | chão e muro prontos na cena de teste; falta casa |
 | Arma que passa de mão em mão com a câmera seguindo | armas presas à mão | **falta** |
 | Boneco de costas, ou vindo para a câmera com perspectiva forte | limitado no papel | testar: escala por parte do corpo |
 
-**Ordem sugerida:** luz do golpe → explosão por dentro → escudo → raio contra raio → intangível e portal → grade, disco e pulso → passar a arma.
+**O que ainda falta:** passar a arma de mão em mão com a câmera seguindo e o boneco de costas ou vindo para a câmera.
 
 ---
 

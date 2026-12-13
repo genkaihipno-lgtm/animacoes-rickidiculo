@@ -10,6 +10,20 @@ export const TONE = {
   uBounce: { value: new THREE.Vector3() }, // warm bounce on shaded faces turned to the camera (golden only; day = 0)
   uSat: { value: 1 }, // world albedo saturation around its luminance (characters are not twoTone, so unaffected)
 };
+/** LUZ DO GOLPE: até 3 luzes pontuais coloridas (raio, explosão, escudo) que pintam o mundo em volta. Posição no espaço da
+ *  câmera; cor 0 = apagada, então quem não usa renderiza igual. Use `acenderGolpe` uma vez por quadro. */
+export const GOLPE = {
+  uGolpeP: { value: [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()] },
+  uGolpeC: { value: [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()] },
+  uGolpeR: { value: [1, 1, 1] },
+};
+export const acenderGolpe = (cam: THREE.Camera, luzes: { pos: [number, number, number]; cor: THREE.ColorRepresentation; raio: number; k: number }[]) => {
+  const c = new THREE.Color();
+  for (let i = 0; i < 3; i++) {
+    const l = luzes[i]; if (!l) { GOLPE.uGolpeC.value[i].set(0, 0, 0); continue; }
+    c.set(l.cor); GOLPE.uGolpeC.value[i].set(c.r, c.g, c.b).multiplyScalar(l.k); GOLPE.uGolpeP.value[i].set(...l.pos).applyMatrix4(cam.matrixWorldInverse); GOLPE.uGolpeR.value[i] = l.raio;
+  }
+};
 /** character-card uniforms (lighting.md 9.2 cardShade); world.ts keeps them in sync with LIGHTS for cardshade.ts */
 export const CHAR = {
   uCharTint: { value: new THREE.Vector3(1, 0.94, 0.92) }, uCharShade: { value: 0.86 }, uGrad: { value: 0.07 },
@@ -37,22 +51,26 @@ const TWO_TONE = /* glsl */ `
   vec3 alb = max( mix( vec3( dot( diffuseColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) ) ), diffuseColor.rgb, uSat ), 0.0 );
   reflectedLight.directDiffuse = alb * ( mix( uShadeCol, lit, sunTerm ) * skyK + uBounce * facing * clamp( 1.0 - dot( geometryNormal, upV ), 0.0, 1.0 ) * ( 1.0 - sunTerm ) )
     + uShadeLift * LIFT_K * ( 1.0 - sunTerm );
+  for ( int gi = 0; gi < 3; gi ++ ) {                                         // luz do golpe
+    vec3 gd = uGolpeP[ gi ] + vViewPosition; float gl = max( length( gd ), 0.001 ), ga = max( 0.0, 1.0 - gl / uGolpeR[ gi ] );
+    reflectedLight.directDiffuse += alb * uGolpeC[ gi ] * ga * ga * ( 0.3 + 0.7 * max( dot( geometryNormal, gd / gl ), 0.0 ) );
+  }
   reflectedLight.indirectDiffuse = vec3( 0.0 );                               // hemisphere/fill no longer used here
 }
 #endif
 `;
-const DECL = "#include <common>\nuniform vec3 uLitCol; uniform vec3 uShadeCol; uniform vec3 uShadeLift; uniform float uLambert; uniform float uSideK; uniform float uTerm; uniform vec3 uBounce; uniform float uSat;";
+const DECL = "#include <common>\nuniform vec3 uLitCol; uniform vec3 uShadeCol; uniform vec3 uShadeLift; uniform float uLambert; uniform float uSideK; uniform float uTerm; uniform vec3 uBounce; uniform float uSat; uniform vec3 uGolpeP[ 3 ]; uniform vec3 uGolpeC[ 3 ]; uniform float uGolpeR[ 3 ];";
 
 /** Lambert (or Phong: its specular term is kept, masked by the shadow) -> two-tone. Call once per material. */
 export function twoTone<T extends THREE.MeshLambertMaterial | THREE.MeshPhongMaterial>(m: T, liftK = 1): T {
   m.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, TONE);
+    Object.assign(sh.uniforms, TONE, GOLPE);
     sh.fragmentShader = sh.fragmentShader
       .replace("#include <common>", DECL + `\n#define LIFT_K ${liftK.toFixed(3)}`)
       .replace("#include <lights_fragment_begin>", "float sunVis = 1.0;\n" + LFB)
       .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n" + TWO_TONE);
   };
-  m.customProgramCacheKey = () => "twoTone5_" + liftK.toFixed(3);
+  m.customProgramCacheKey = () => "twoTone6_" + liftK.toFixed(3);
   return m;
 }
 

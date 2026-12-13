@@ -20,6 +20,9 @@ import { FolhaExpressoes, EXPR_W, EXPR_H, FolhaAparencias, AP_W, AP_H, FolhaMate
 import { DemoCasimir, CASIMIR_FRAMES } from "./demos/DemoCasimir";
 import { Sonda } from "./bonecos/Sonda";
 import { FolhaAcoesPlus, PLUS_W, PLUS_H, DemoAcoesPlus, PLUSV_W, PLUSV_H, PLUSV_FRAMES } from "./bonecos/FolhaPlus";
+import { FolhaScifi, SCIFI_W, SCIFI_H } from "./bonecos/FolhaScifi";
+import { LutaScifi, LutaScifiRevisao, SCR_W, SCR_H } from "./bonecos/LutaScifi";
+import { SC_FRAMES } from "./bonecos/lutaScifiCena";
 // Cada desenho novo: copie templates/pisa/ (2D) ou templates/dumont3d/ (3D) para src/videos/<nome>/, renomeie e registre aqui.
 export const Root: React.FC = () => (
   <>
@@ -51,5 +54,8 @@ export const Root: React.FC = () => (
     <Composition id="DemoCasimir" component={DemoCasimir} durationInFrames={CASIMIR_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="BonecosDemo" component={DemoAcoes} durationInFrames={DEMO_FRAMES} fps={30} width={DEMO_W} height={DEMO_H} />
     <Composition id="Microondas" component={Microondas} durationInFrames={MICRO_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="BonecosScifi" component={FolhaScifi} durationInFrames={1} fps={30} width={SCIFI_W} height={SCIFI_H} />
+    <Composition id="LutaScifi" component={LutaScifi} durationInFrames={SC_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="LutaScifiRevisao" component={LutaScifiRevisao} durationInFrames={1} fps={30} width={SCR_W} height={SCR_H} />
   </>
 );
