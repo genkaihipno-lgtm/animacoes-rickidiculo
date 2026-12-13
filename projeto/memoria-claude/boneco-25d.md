@@ -1,6 +1,6 @@
 ---
 name: boneco-25d
-description: Personagens 2.5D (papel recortado com esqueleto 3D) - Ivou e Davi prontos em teste (12 e 13/12/2026); luta sci-fi refeita com eles em 13/12
+description: Usar SÓ em cenas de luta (decisão de 13/12/2026). Personagens 2.5D (papel recortado com esqueleto 3D) - Ivou e Davi prontos em teste (12 e 13/12/2026); luta sci-fi refeita com eles em 13/12
 metadata:
   type: project
 ---
@@ -9,4 +9,4 @@ O dono perguntou se os personagens podiam ser 2.5D. Viu o teste do Ivou (12/12/2
 
 **Why:** ele quer movimento mais perto da referência ([[movimento-fluido-bonecos]]), com giro, golpes em direção à câmera e câmera andando em volta.
 Em 13/12/2026 ele pediu e a luta sci-fi foi refeita em 2.5D ([[lutas-scifi-ref5]]).
-**How to apply:** ações antigas passam para o boneco novo pela ponte `bonecos/ponte25.ts`. Antes de usar num episódio, confirmar com ele se o 2.5D vira o padrão das séries. Vídeos antigos continuam com o boneco antigo.
+**How to apply:** ações antigas passam para o boneco novo pela ponte `bonecos/ponte25.ts`. **Decisão do dono (13/12/2026): 2.5D só em cenas de luta.** O resto do episódio segue com o boneco normal (papel recortado, [[estilo-papel-recortado]]); não perguntar de novo. Vídeos antigos continuam com o boneco antigo.
