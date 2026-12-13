@@ -14,7 +14,7 @@ const texto = (g: G, s: string, x: number, y: number, t = 46, c = "#ffd400") => 
 const trilha = (g: G, p: P2[], w: number, c: string) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = g.lineJoin = "round"; g.beginPath(); p.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); };
 /** ponto do tronco (h = altura na coluna) na tela */
 const noTronco = (t: Tela, C: Corpo25) => (h: number, x: number, z = 40) => { const b = C.espinha(h); return naTela(t, b.o.clone().addScaledVector(b.X, x * M).addScaledVector(b.Z, z * M)); };
-const boneco = (g: G, L: Look25, pose: Partial<Pose25>, cam: THREE.PerspectiveCamera) => { const P = { ...POSE0, ...pose }, t = { cam, W, H }, C = esqueleto(P, [0, 0, 0]); sombra25(g, C, t, 0); boneco25(g, L, P, C, t); return { t, C }; };
+const boneco = (g: G, L: Look25, pose: Partial<Pose25>, cam: THREE.PerspectiveCamera) => { const P = { ...POSE0, ...pose }, t = { cam, W, H }, C = esqueleto(P, [0, 0, 0], L.anat); sombra25(g, C, t, 0); boneco25(g, L, P, C, t); return { t, C }; };
 
 /** perna por dentro: osso, panturrilha e o tendão-mola */
 const pernas = (g: G) => {

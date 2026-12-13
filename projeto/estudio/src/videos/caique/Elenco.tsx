@@ -24,7 +24,7 @@ export const ElencoCaique: React.FC = () => {
     const c = document.createElement("canvas"); c.width = CW * 2; c.height = CH * 2; const q = c.getContext("2d")!;
     CASOS.forEach((k, i) => {
       const P = { ...POSE0, ...k.P }, cam = new THREE.PerspectiveCamera(30, CW / CH, 0.03, 50); cam.position.set(0, 1.25, 4.15); cam.lookAt(0, 0.9, 0); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
-      q.clearRect(0, 0, CW * 2, CH * 2); const t = { cam, W: CW * 2, H: CH * 2 }, C = esqueleto(P, [0, 0, 0]);
+      q.clearRect(0, 0, CW * 2, CH * 2); const t = { cam, W: CW * 2, H: CH * 2 }, C = esqueleto(P, [0, 0, 0], k.L.anat);
       if (k.brilho) { const m = naTela(t, C.peito.o), gr = q.createRadialGradient(m.x, m.y, 40, m.x, m.y, 350); gr.addColorStop(0, "rgba(235,250,255,0.95)"); gr.addColorStop(0.5, "rgba(190,235,255,0.4)"); gr.addColorStop(1, "rgba(190,235,255,0)"); q.fillStyle = gr; q.fillRect(0, 0, CW * 2, CH * 2); }
       sombra25(q, C, t, 0); boneco25(q, k.L, P, C, t);
       if (k.chin !== undefined) { const m = naTela(t, C.mao[k.chin]); q.save(); q.translate(m.x, m.y); q.rotate(-0.5); q.fillStyle = k.L.shoes; q.strokeStyle = "#bfe0ff"; q.lineWidth = 5; q.beginPath(); q.ellipse(0, -62, 33, 88, 0, 0, 7); q.fill(); q.stroke(); q.strokeStyle = "#f4f1ea"; q.lineWidth = 11; q.lineCap = "round"; q.beginPath(); q.moveTo(-24, -44); q.lineTo(0, -104); q.lineTo(24, -44); q.stroke(); q.restore(); }

@@ -11,3 +11,4 @@
 - [Demonstrações que despertam curiosidade](demonstracoes-curiosidade.md) — pedido de 13/12: receita com fontes + teste da mola (DemoMola), modelo para as próximas
 - [Demonstrações explicadas](demonstracoes-explicadas.md) — pedido de 13/12: objetiva, passo a passo, por dentro e com o porquê; exemplo DemoSoco
 - [Instinto Superior (Caíque)](instinto-superior-caique.md) — vídeo novo com o Caíque, Dona Lu e Vó Dita, 2.5D em mundo 3D; roteiro v3 (mushin, zoom no corpo) esperando aprovação
+- [Anatomia e lutas de anime (ref6)](anatomia-lutas-anime-ref6.md) — pedido de 13/12: corpo contínuo, aura, impacto e câmera de anime no boneco 2.5D; teste de 8 s

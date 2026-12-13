@@ -13,10 +13,13 @@ import * as THREE from "three";
 import { Pen, mix, mul } from "../videos/pisa/toon";
 import type { PaperLook } from "../videos/microondas/paper";
 import { P2, clamp, escureceQuente, lerp, line, piece, rad } from "./papel";
+import { Corpo, bracoAnat, contorno, fatiasAnat, mangaAnat, pernaAnat, pescocoAnat, sombraAnime, troncoAnat } from "./corpo25";
 
 /** peças que só o 2.5D tem: faixa na testa, corda de capoeira na cintura, argola na orelha, rugas e pé sem chinelo
  *  (0 = esquerdo da tela, 1 = direito). Saia = `skirt`; coque = `hairStyle: "coque"` */
-export type Look25 = PaperLook & { faixa?: string; corda?: string; argola?: string; rugas?: boolean; descalco?: 0 | 1 };
+export type Look25 = PaperLook & { faixa?: string; corda?: string; argola?: string; rugas?: boolean; descalco?: 0 | 1;
+  /** anatomia de anime (corpo25.ts): ombro, braço e mão viram uma massa só, com músculo. Passe também em esqueleto(P, chao, look.anat) */
+  anat?: Corpo };
 export const M = 0.00205; // metros por unidade: boneco de 1,73 m
 const COXA = 190, CANELA = 185, TORN = 30, BRACO = 150, ANTE = 136, R = 74;
 export const QUADRIL = 412;
@@ -35,6 +38,7 @@ export const POSE0 = {
   lPalma: 0, rPalma: 0,                   // 0 = palma para o corpo, 1 = palma para baixo (soco)
   lAponta: 0, rAponta: 0,                 // 1 = só o indicador esticado
   lTam: 1, rTam: 1,                       // exagero do tamanho da mão
+  lQuebra: 0, rQuebra: 0,                 // dobra do pulso em graus, para o lado da palma (só com `corpo`)
   // pés: giro próprio (graus), distância para fora, para a frente e altura
   peL: 0, peR: 0, lAbre: 46, rAbre: 46, lFrente: 0, rFrente: 0, lSobe: 0, rSobe: 0,
   // rosto
@@ -78,7 +82,7 @@ export const animar25 = (trechos: Trecho[], frames: number, adianta = 2): ((f: n
 
 // ---- câmera ------------------------------------------------------------------------------------------------------------------
 export type Tela = { cam: THREE.PerspectiveCamera; W: number; H: number };
-type Pt = { x: number; y: number; k: number; d: number }; // tela, px por unidade de papel, distância (m)
+export type Pt = { x: number; y: number; k: number; d: number }; // tela, px por unidade de papel, distância (m)
 const projetor = (t: Tela) => {
   const foco = t.H / 2 / Math.tan((t.cam.fov * Math.PI) / 360), q = V3();
   return (p: V): Pt => {
@@ -91,13 +95,13 @@ export const naTela = (t: Tela, p: V) => projetor(t)(p);
 
 // ---- contornos ----------------------------------------------------------------------------------------------------------------
 /** contorno convexo (cadeia monótona) */
-const casca = (pts: P2[]): P2[] => {
+export const casca = (pts: P2[]): P2[] => {
   const p = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   const cr = (o: P2, a: P2, b: P2) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
   const meia = (l: P2[]) => { const h: P2[] = []; for (const q of l) { while (h.length > 1 && cr(h[h.length - 2], h[h.length - 1], q) <= 0) h.pop(); h.push(q); } h.pop(); return h; };
   return [...meia(p), ...meia(p.reverse())];
 };
-const oval = (x: number, y: number, a: number, b: number, n = 28): P2[] => Array.from({ length: n }, (_, i) => [x + Math.cos((i / n) * 2 * Math.PI) * a, y + Math.sin((i / n) * 2 * Math.PI) * b] as P2);
+export const oval = (x: number, y: number, a: number, b: number, n = 28): P2[] => Array.from({ length: n }, (_, i) => [x + Math.cos((i / n) * 2 * Math.PI) * a, y + Math.sin((i / n) * 2 * Math.PI) * b] as P2);
 const roda = (c: Pt, r: number): P2[] => oval(c.x, c.y, r * c.k, r * c.k, 22);
 /** peça que envolve vários círculos (membro, dedo, palma) */
 const envolve = (cs: [Pt, number][]) => casca(cs.flatMap(([c, r]) => roda(c, r)));
@@ -119,7 +123,7 @@ const ik = (S: V, T: V, a: number, b: number, polo: V): { E: V; W: V } => {
 type Par = [V, V];
 export type Corpo25 = { bacia: Base; peito: Base; cabeca: Base; ombro: Par; cotovelo: Par; punho: Par; mao: Par; quadril: Par; joelho: Par; torn: Par; espinha: (h: number) => Base };
 /** monta os ossos. `chao` = ponto do mundo (m) onde ele pisa */
-export const esqueleto = (P: Pose25, chao: [number, number, number]): Corpo25 => {
+export const esqueleto = (P: Pose25, chao: [number, number, number], an?: Corpo): Corpo25 => {
   const o = V3(chao[0] + P.x * M, chao[1] + (QUADRIL + P.y) * M, chao[2] + P.z * M);
   const bacia: Base = { o, ...euler(P.giro, 0, P.lado * -0.25) };
   const N = 12, TOPO = 300, vert: Base[] = []; // a coluna: cada vértebra gira um pouco mais que a de baixo
@@ -134,13 +138,15 @@ export const esqueleto = (P: Pose25, chao: [number, number, number]): Corpo25 =>
   };
   const peito = espinha(222), pesc = espinha(268);
   const cb = euler(P.giro + P.torcao + P.cabGiro, P.frente * 0.45 + P.cabFrente, P.lado * 0.4 + P.cabLado);
-  const cabeca: Base = { o: pesc.o.clone().addScaledVector(cb.Y, (R + 12) * M).addScaledVector(cb.Z, 8 * M), ...cb };
+  const cabeca: Base = { o: pesc.o.clone().addScaledVector(cb.Y, (an ? R * (an.cabeca ?? 0.9) + 15 : R + 12) * M).addScaledVector(cb.Z, 8 * M), ...cb };
   const par = (): Par => [V3(), V3()];
   const C: Corpo25 = { bacia, peito, cabeca, espinha, ombro: par(), cotovelo: par(), punho: par(), mao: par(), quadril: par(), joelho: par(), torn: par() };
   for (const i of [0, 1]) {
     const s = i ? 1 : -1, [mx, my, mz] = i ? [P.rx, P.ry, P.rz] : [P.lx, P.ly, P.lz];
     const noPeito = (x: number, y: number, z: number) => V3().addScaledVector(peito.X, x).addScaledVector(peito.Y, y).addScaledVector(peito.Z, z);
-    const S = em(peito, s * 86, 0, -4), b = ik(S, S.clone().addScaledVector(noPeito(s * mx, my, mz), M), BRACO * M, ANTE * M, noPeito(s * 0.6, -1, -0.6));
+    // com `corpo` a clavícula anda junto: braço para cima sobe o ombro, soco leva o ombro para a frente
+    const ergue = clamp((my + 60) / 260, 0, 1), av = clamp(mz / 240, -0.5, 1), lg = an?.fem ? 76 : 84 + 10 * (an?.musculo ?? 0.4);
+    const S = an ? em(peito, s * (lg - 12 * ergue - 10 * Math.max(0, av)), -6 + 26 * ergue, -4 + 26 * av) : em(peito, s * 86, 0, -4), b = ik(S, S.clone().addScaledVector(noPeito(s * mx, my, mz), M), BRACO * M, ANTE * M, noPeito(s * 0.6, -1, -0.6));
     C.ombro[i] = S; C.cotovelo[i] = b.E; C.punho[i] = b.W; C.mao[i] = b.W.clone().addScaledVector(b.W.clone().sub(b.E).normalize(), 26 * M);
     const H = em(bacia, s * 42, -10, 0), g = rad(i ? P.peR : P.peL), fora = s * (i ? P.rAbre : P.lAbre), fr = i ? P.rFrente : P.lFrente, so = Math.max(0, i ? P.rSobe : P.lSobe);
     const ar = P.y > 0 ? 1 : 0; // no ar, os pés acompanham o corpo
@@ -154,7 +160,7 @@ export const esqueleto = (P: Pose25, chao: [number, number, number]): Corpo25 =>
 // ---- desenho -------------------------------------------------------------------------------------------------------------------
 /** fatias do tronco: [altura, meia largura, meia profundidade, centro para a frente] */
 const FATIAS: [number, number, number, number][] = [[20, 80, 54, 0], [44, 75, 53, 0], [68, 71, 50, 1], [94, 79, 51, 3], [124, 92, 54, 4], [160, 106, 56, 4], [196, 113, 55, 2], [218, 108, 50, 0], [234, 90, 44, -2], [245, 62, 38, -4], [250, 38, 32, -4]];
-export type Extra25 = { /** ângulo (canvas) de onde vem a luz */ luz?: number };
+export type Extra25 = { /** ângulo (canvas) de onde vem a luz */ luz?: number; /** câmera nos olhos de quem bate: desenha só os braços */ soBracos?: boolean };
 
 export const boneco25 = (g: CanvasRenderingContext2D, L: Look25, P: Pose25, C: Corpo25, tela: Tela, ex: Extra25 = {}) => {
   const p = new Pen(g), pj = projetor(tela), light = ex.luz ?? rad(-125), olho = tela.cam.position;
@@ -166,8 +172,9 @@ export const boneco25 = (g: CanvasRenderingContext2D, L: Look25, P: Pose25, C: C
   const viradoPara = (o: V, n: V) => n.dot(olho.clone().sub(o).normalize()); // 1 = de frente para a câmera, -1 = de costas
 
   // pernas e pés (um pouco para trás na fila: a camisa cobre o começo da coxa)
-  const ATRAS = 0.16;
-  for (const i of [0, 1]) {
+  const ATRAS = 0.16, an = L.anat, cx = { g, p, pj, K, luz: light, olho, cor };
+  if (an) for (const i of [0, 1] as const) { const q = pernaAnat(cx, L, P, C, i); poe(q.d + ATRAS * (1 - 1.4 * q.frente), q.pinta); } // chute: a perna passa para a frente da camisa
+  else for (const i of [0, 1]) {
     const T = C.torn[i], H = pj(C.quadril[i]), Kn = pj(C.joelho[i]), A = pj(T), gi = rad(i ? P.peR : P.peL);
     const fz = V3(Math.sin(gi), 0, Math.cos(gi)), fx = V3(Math.cos(gi), 0, -Math.sin(gi));
     const noPe = (x: number, y: number, z: number) => pj(T.clone().addScaledVector(fz, z * M).addScaledVector(fx, x * M).add(V3(0, y * M, 0)));
@@ -197,11 +204,14 @@ export const boneco25 = (g: CanvasRenderingContext2D, L: Look25, P: Pose25, C: C
   }
   const fatia = (h: number, w: number, z: number, zc: number): P2[] => { const b = C.espinha(h); return Array.from({ length: 28 }, (_, n) => { const a = (n / 28) * Math.PI * 2, q = pj(em(b, Math.sin(a) * w, 0, zc + Math.cos(a) * z)); return [q.x, q.y] as P2; }); };
   const dB = pj(C.bacia.o).d;
-  poe(dB + 0.4, () => piece(p, casca([...fatia(34, 72, 48, 0), ...fatia(0, 78, 52, 0), ...fatia(-22, 66, 46, 0)]), cor(L.pants, dB), light, filete));
+  poe(dB + 0.4, () => {
+    const t = casca([...fatia(34, 72, 48, 0), ...fatia(0, 78, 52, 0), ...fatia(-22, 66, 46, 0)]), c = cor(L.pants, dB);
+    if (an) { p.path(t, true); g.save(); g.lineJoin = "round"; g.strokeStyle = contorno(c); g.lineWidth = 5.2 * K; g.stroke(); g.fillStyle = sombraAnime(c); g.fill(); g.restore(); } else piece(p, t, c, light, filete);
+  });
 
   // tronco: as pontas de cada fatia na direção atravessada à coluna
   const contornoTronco = (): P2[] => {
-    const fs = FATIAS.map((q) => fatia(...q)), cs = fs.map((q) => q.reduce<P2>((a, b) => [a[0] + b[0] / q.length, a[1] + b[1] / q.length], [0, 0])), E: P2[] = [], D: P2[] = [];
+    const fs = (an ? fatiasAnat(an) : FATIAS).map((q) => fatia(...q)), cs = fs.map((q) => q.reduce<P2>((a, b) => [a[0] + b[0] / q.length, a[1] + b[1] / q.length], [0, 0])), E: P2[] = [], D: P2[] = [];
     const alto = Math.hypot(cs[10][0] - cs[0][0], cs[10][1] - cs[0][1]) / (230 * K);
     if (alto < 0.66) return casca(fs.flat()); // tronco apontando para a câmera: as fatias se empilham, vale o contorno de todas
     fs.forEach((q, i) => {
@@ -212,9 +222,9 @@ export const boneco25 = (g: CanvasRenderingContext2D, L: Look25, P: Pose25, C: C
   };
   poe(meio.d, () => {
     const t = contornoTronco(), bp = C.espinha(150), vz = viradoPara(bp.o, bp.Z), dobra = mul(L.shirt, [0.76, 0.76, 0.86]);
-    piece(p, t, L.shirt, light, { ...filete, flat: 0.45 });
+    if (an) troncoAnat(cx, L, P, C, t, (h, a, z) => em(C.espinha(h), a, 0, z), vz); else piece(p, t, L.shirt, light, { ...filete, flat: 0.45 });
     const l3 = (pts: [number, number, number][], w: number) => line(p, pts.map(([h, x, z]) => { const q = pj(em(C.espinha(h), x, 0, z)); return [q.x, q.y] as P2; }), w * K, dobra);
-    p.clip(t, () => {
+    if (!an) p.clip(t, () => {
       if (vz < 0.25) { // costas: omoplatas e o meio das costas
         g.save(); g.globalAlpha = clamp((0.25 - vz) * 1.6, 0, 1);
         for (const s of [-1, 1]) l3([[196, s * 46, -54], [176, s * 38, -56], [152, s * 36, -55]], 4);
@@ -249,7 +259,7 @@ export const boneco25 = (g: CanvasRenderingContext2D, L: Look25, P: Pose25, C: C
     });
     const i0 = Math.max(0, anel.findIndex((q, n) => q.v > 0 && anel[(n + N - 1) % N].v <= 0)), vis: P2[] = [];
     for (let n = 0; n < N; n++) { const q = anel[(i0 + n) % N]; if (q.v <= 0) break; vis.push([q.q.x, q.q.y]); }
-    piece(p, casca([...vis, ...roda(pj(em(C.cabeca, 0, -R * 0.55, -10)), 24)]), mul(L.skin, [0.9, 0.86, 0.88]), light, { shadow: false, rim: 0 });
+    if (an) pescocoAnat(cx, L, C, (h, a, z) => em(C.espinha(h), a, 0, z), vz, vis); else piece(p, casca([...vis, ...roda(pj(em(C.cabeca, 0, -R * 0.55, -10)), 24)]), mul(L.skin, [0.9, 0.86, 0.88]), light, { shadow: false, rim: 0 });
     line(p, vis, 6 * K, mul(L.shirt, [0.7, 0.7, 0.8]));
   });
 
@@ -268,7 +278,10 @@ export const boneco25 = (g: CanvasRenderingContext2D, L: Look25, P: Pose25, C: C
   });
 
   // braços e mãos
-  for (const i of [0, 1]) {
+  if (an) for (const i of [0, 1] as const) {
+    const metal = L.bionic === (i ? 1 : -1), b = bracoAnat(cx, L, P, C, i, metal ? METAL : L.skin, metal, metal ? undefined : () => mangaAnat(cx, L, C, i));
+    poe(b.d - 0.15, b.pinta);
+  } else for (const i of [0, 1]) {
     const s = i ? 1 : -1, S = pj(C.ombro[i]), E = pj(C.cotovelo[i]), W = pj(C.punho[i]), MA = pj(C.mao[i]), PERTO = -0.15; // o braço solto ao lado do corpo fica na frente da camisa
     const dU = (S.d + E.d) / 2 + PERTO, dF = (E.d + W.d) / 2 + PERTO;
     const metal = L.bionic === s, pt = (a: V, b: V, u: number): P2 => { const q = pj(a.clone().lerp(b, u)); return [q.x, q.y]; };
@@ -306,8 +319,9 @@ export const boneco25 = (g: CanvasRenderingContext2D, L: Look25, P: Pose25, C: C
       for (const q of partes) piece(p, q.pts, pele, light, { shadow: false, rim: q.r * kt, flat: 0.5 });
     });
   }
-  const cab = pj(C.cabeca.o);
+  const cab0 = pj(C.cabeca.o), cab = an ? { ...cab0, k: cab0.k * (an.cabeca ?? 0.9) } : cab0;
   poe(Math.min(cab.d, meio.d) - 0.03, () => cabeca25(p, L, P, C.cabeca, cab, light, tela));
+  if (ex.soBracos && an) { for (const i of [0, 1] as const) { const b = bracoAnat(cx, L, P, C, i, L.skin, false, () => mangaAnat(cx, L, C, i)); b.pinta(); } return; }
   fila.sort((a, b) => b.d - a.d).forEach((i) => i.f());
 };
 
@@ -376,7 +390,10 @@ const cabeca25 = (p: Pen, L: Look25, P: Pose25, B: Base, c: Pt, light: number, t
   // nariz: um calombo atrás do disco; no giro ele aparece sozinho no contorno
   const nz = loc(0, -0.16, 0.987);
   if (nz.dot(z) > -0.35) piece(p, oval(c.x + nz.dot(dx) * r, c.y - nz.dot(dy) * r, 14 * k, 11 * k), L.skin, light, { shadow: false, rim: 3 * k });
-  piece(p, oval(c.x, c.y, r, r, 64), L.skin, light, { flat: 0.5, rim: 5 * k });
+  if (L.anat) { // crânio, maçãs do rosto, mandíbula e queixo: o rosto afina para baixo em vez de ser uma bola
+    const bo = (a: number, b: number, w: number, q: number) => { const n = loc(a, b, w); return oval(c.x + n.dot(dx) * r, c.y - n.dot(dy) * r, q * r, q * r, 40); }, qx = L.anat.fem ? 0.2 : 0.24;
+    piece(p, casca([...bo(0, 0.1, 0, 0.92), ...bo(-0.34, -0.24, 0.2, 0.54), ...bo(0.34, -0.24, 0.2, 0.54), ...bo(-0.34, -0.6, 0.22, 0.28), ...bo(0.34, -0.6, 0.22, 0.28), ...bo(-0.1, -0.82, 0.42, qx), ...bo(0.1, -0.82, 0.42, qx)]), L.skin, light, { flat: 0.5, rim: 5 * k });
+  } else piece(p, oval(c.x, c.y, r, r, 64), L.skin, light, { flat: 0.5, rim: 5 * k });
 
   // cabelo: raios saindo do alto da cabeça até a linha do cabelo ou até a borda
   const eCabelo = (sx: number, sy: number) => { // sx, sy em raios de cabeça
