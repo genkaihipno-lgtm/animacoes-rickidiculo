@@ -10,6 +10,7 @@ import { andar, pose, vida, NomePose } from "./movimento";
 import { ACOES_PLUS, Acao2, NomeAcaoPlus, quadroAcao } from "./acoesPlus";
 import type { Objeto } from "./objetos";
 import { pegarColocar, tempos } from "./pegar";
+import { Jeito, NOMES_TIQUES, TIQUES, Tique, TipoEvento, figurante } from "./figurantes";
 
 const sem = (l: PaperLook): PaperLook => ({ ...l, anat: undefined });
 const QUEM: Record<string, PaperLook> = { Ivou: I.IVOU, "Ivou (tapa-olho)": I.IVOU_P, Davi: DAVI_ANTES, "Davi ciborgue": DAVI_CIBER, Caíque: sem(CAIQUE), "Dona Lu": comAnatomia(sem(DONA_LU), { fem: true }), "Vó Dita": comAnatomia(sem(VO_DITA), { fem: true }), Nara: comAnatomia(I.NARA, { fem: true }), Vereador: I.VEREADOR, Professor: PROFESSOR, Amigo: AMIGO, Garota: comAnatomia(GAROTA, { fem: true }) };
@@ -25,6 +26,10 @@ const grupo = (n: string, l: [string, string][]) => { const g = document.createE
 opt(q, Object.keys(QUEM).map((k) => [k, k])); opt(ob, OBJ); opt(ro, ROSTO);
 grupo("Poses", PARADAS.map(([n, v]) => [n, "p:" + v])); grupo("Movimentos", [["Pegar e colocar", "pegar:0"], ["Andando", "andar:normal"], ["Correndo", "andar:correr"], ...ACOES.map(([n, v]) => [n, "a:" + v] as [string, string])]);
 
+const NT: Record<Tique, string> = { cocarCabeca: "Coçar a cabeça", cocarBraco: "Coçar o braço", cocarPescoco: "Coçar o pescoço", cocarBarriga: "Coçar a barriga", cutucarNariz: "Cutucar o nariz", cocarNariz: "Coçar o nariz", cocarOlho: "Esfregar o olho", bocejar: "Bocejar", espirrar: "Espirrar", olharRelogio: "Olhar a hora", ajeitarCabelo: "Ajeitar o cabelo", limparSuor: "Limpar o suor", baterPe: "Bater o pé", trocarPeso: "Trocar de perna", maoNaCintura: "Mão na cintura", esfregarMaos: "Esfregar as mãos", suspirar: "Suspirar", olharEmVolta: "Olhar em volta", espreguicar: "Se espreguiçar" };
+grupo("Figurante (jeito)", ([["Comum", "comum"], ["Nervoso", "nervoso"], ["Entediado", "entediado"], ["Impaciente", "impaciente"], ["Com coceira", "coceira"], ["Distraído", "distraido"], ["Sonolento", "sonolento"], ["Alérgico", "alergico"], ["Vaidoso", "vaidoso"]] as [string, Jeito][]).map(([n, v]) => [n, "j:" + v]));
+grupo("Tiques", NOMES_TIQUES.map((n) => [NT[n], "t:" + n])); grupo("Reações", ([["Susto", "susto"], ["Achar graça", "graca"], ["Nojo", "nojo"], ["Medo", "medo"], ["Comemorar", "comemora"], ["Curiosidade", "curiosidade"], ["Pena", "pena"], ["Dúvida", "duvida"]] as [string, TipoEvento][]).map(([n, v]) => [n, "r:" + v]));
+
 let f = 0, tocando = !matchMedia("(prefers-reduced-motion: reduce)").matches, rodando = false;
 const acoes = new Map<string, Acao2>();
 /** meia altura de cada objeto pousado na mesinha do "Pegar e colocar" (o que não para em pé sozinho fica só na mão) */
@@ -36,9 +41,12 @@ const desenhar = (c: HTMLCanvasElement, graus: number, quadro: number, zoom: num
     let a = acoes.get(nome); if (!a) acoes.set(nome, (a = ACOES_PLUS[nome as NomeAcaoPlus]() as Acao2));
     const r = quadroAcao(a, a.loop ? quadro : quadro % (a.dur + 20)); o = r.pose; y = r.corpo.y; rot = r.corpo.rot; sx = r.corpo.sx; sy = r.corpo.sy;
   } else if (tipo === "andar") o = { ...pose("parado"), ...andar((quadro / 30) * (nome === "correr" ? 3 : 1.3), nome as "normal" | "correr", 1) };
+  else if (tipo === "j") o = figurante(quadro, { seed: 5, jeito: nome as Jeito });
+  else if (tipo === "t") { const d = TIQUES[nome as Tique](1, () => 0.4).dur + 26; o = figurante(quadro % d, { seed: 3, roteiro: [[10, nome as Tique, 1]] }); }
+  else if (tipo === "r") { const v = Math.floor(quadro / 110); o = figurante(quadro % 110, { seed: 1 + v, roteiro: [], eventos: [{ f: 8, tipo: nome as TipoEvento, x: v % 2 ? -0.8 : 0.8 }] }); }
   else o = pose(nome as NomePose, vida(quadro, { seed: 3 }));
   const turn = (graus > 180 ? graus - 360 : graus) / 90;
-  o = { ...o, turn, perfil: true, expr: ro.value as PExpr }; delete o.face;
+  const vivo = tipo === "j" || tipo === "t" || tipo === "r"; o = { ...o, turn: vivo ? turn + (o.turn ?? 0) * (Math.abs(turn) > 1 ? 0 : 1) : turn, perfil: true, expr: ro.value as PExpr }; if (!vivo || ro.value !== "neutral") delete o.face;
   const alvoX = turn < 0 ? 400 : 470, item = (ob.value || "copo") as Objeto, meia = MEIA[item], mesa = tipo === "pegar" && meia !== undefined;
   if (mesa) { const de: [number, number] = [alvoX, 585 - meia], c = { prop: item, de, para: de, segura: 34 }, T = tempos(c); o = { ...o, anat: undefined, ...pegarColocar(quadro % (T.fim + 24), c).pose }; }
   else if (ob.value) { o.propR = ob.value as Objeto; o.handR = "hold"; }
@@ -54,7 +62,7 @@ const mini = VISTAS.map(([n, a]) => {
 });
 const rotulos = () => { bt.textContent = tocando ? "Pausar" : "Tocar"; gr.textContent = rodando ? "Parar de girar" : "Girar sozinho"; $("graus").textContent = gi.value + "°"; const g = +gi.value; mini.forEach((m) => m.b.setAttribute("aria-pressed", String(Math.abs(((g - m.a + 540) % 360) - 180) < 23))); };
 const tela = () => { const r = palco.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1), w = Math.round(r.width * d), h = Math.round(r.height * d); if (palco.width !== w || palco.height !== h) { palco.width = w; palco.height = h; } desenhar(palco, +gi.value, f, 1.04, true); };
-const tudo = () => { mini.forEach((m) => desenhar(m.c, m.a, p.value[0] === "a" ? Math.round((acoes.get(p.value.slice(2)) ?? ACOES_PLUS[p.value.slice(2) as NomeAcaoPlus]()).dur * 0.45) : p.value[0] === "p" && p.value.startsWith("pegar") ? 27 : 8, 1)); rotulos(); tela(); };
+const tudo = () => { mini.forEach((m) => desenhar(m.c, m.a, p.value[0] === "a" ? Math.round((acoes.get(p.value.slice(2)) ?? ACOES_PLUS[p.value.slice(2) as NomeAcaoPlus]()).dur * 0.45) : p.value[0] === "p" && p.value.startsWith("pegar") ? 27 : "jtr".includes(p.value[0]) ? 40 : 8, 1)); rotulos(); tela(); };
 [q, p, ob, ro].forEach((s) => (s.onchange = () => { f = 0; tudo(); }));
 gi.oninput = () => { rodando = false; rotulos(); tela(); };
 bt.onclick = () => { tocando = !tocando; rotulos(); }; gr.onclick = () => { rodando = !rodando; rotulos(); };

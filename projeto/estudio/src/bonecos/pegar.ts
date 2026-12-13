@@ -37,11 +37,14 @@ export const pegarColocar = (f: number, c: Pegar): { pose: Partial<PaperPose>; f
   const arco = f < T.toca ? Math.sin(Math.PI * ida) * 26 : f < T.leva ? 0 : Math.sin(Math.PI * desce) * 18 - Math.sin(Math.PI * Math.min(1, sai * 1.4)) * -14; // a mão nunca vai em linha reta
   const abre = f < T.toca ? abertura(u(f, T.vai, T.toca)) : f < T.pega ? 0.72 * (1 - mola(u(f, T.toca, T.pega))) : !fica && f >= T.poe ? (f < T.solta ? 0.8 * mola(u(f, T.poe, T.solta)) : 0.8 * (1 - 0.6 * sai)) : 0;
   const olha = para && f >= T.leva - 8 ? mola(u(f, T.leva - 8, T.leva)) * (1 - sai) : mola(u(f, T.olha, T.olha + 7)) * (1 - mola(u(f, T.pega + 6, T.em + 6)));
+  const salto = Math.max(olha, f < T.em ? mola(u(f, T.olha - 2, T.olha + 2)) * (1 - mola(u(f, T.pega + 6, T.em + 6))) : para ? mola(u(f, T.leva - 10, T.leva - 6)) * (1 - sai) : 0), preparo = Math.sin(Math.PI * u(f, T.olha + 1, T.vai + 6));
   const dx = Math.sign(alvo[0] - 300) || s, longe = clamp(Math.abs(alvo[0] - 300) / 220, 0, 1), baixo = clamp((alvo[1] - 590) / 140, 0, 1);
   const forca = Math.sin(Math.PI * u(f, T.toca, T.pega + 8)) * w; // sente o peso antes de subir
   const M = s > 0 ? "R" : "L", solto = f < T.pega ? { C: c.de, ang: c.ang ?? 0 } : !fica && f >= T.poe ? { C: para!, ang: c.angPara ?? c.ang ?? 0 } : null, segurando = naMao || (f >= T.vai && f < T.pega) || (!fica && f < T.fim);
   const pose: Partial<PaperPose> = {
-    look: [dx * 0.9 * olha, (0.35 + 0.65 * baixo) * olha], headTilt: dx * 5 * olha, lean: dx * k * (3 + 7 * longe + 4 * w) - dx * forca * 5,
+    // coordenação: os olhos saltam, a cabeça vem atrás (e aí os olhos voltam um pouco), o corpo se prepara para o lado contrário, e o outro braço abre para equilibrar
+    look: [dx * 0.9 * salto * (1 - 0.4 * olha), (0.35 + 0.65 * baixo) * salto], giroCab: dx * 0.3 * olha, headTilt: dx * 4 * olha, lean: dx * k * (3 + 7 * longe + 4 * w) - dx * forca * 5 - dx * preparo * (1.6 + 2.5 * w),
+    lift: preparo * (1.5 + 3 * w) + Math.sin(Math.PI * u(f, T.pega, T.pega + 12)) * 5 * w, [`arm${s > 0 ? "L" : "R"}`]: [8 + (6 + 9 * longe) * k + 8 * forca, -6 - 10 * k],
     [`prop${M}`]: naMao ? c.prop : undefined, [`propCor${M}`]: c.cor, [`pega${M}`]: segurando ? c.prop : undefined, [`pega${M}k`]: Math.min(mola(u(f, T.vai, T.vai + 9)), fica ? 1 : 1 - mola(u(f, T.solta + 3, T.fim))), [`hand${M}`]: naMao ? "hold" : "relaxed",
     [`alvo${M}`]: [alvo[0], alvo[1] - arco], [`alvo${M}k`]: k, [`abre${M}`]: abre, solto: solto ? { tipo: c.prop, cor: c.cor, ...solto } : undefined,
   };

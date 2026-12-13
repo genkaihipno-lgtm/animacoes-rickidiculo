@@ -221,3 +221,10 @@ corpo do outro (ou punhos se encontrando), ninguém cortado na tela (fora dos pl
 - `pegarColocar(f, { prop, de, para, segura, peso })` (`pegar.ts`) devolve a pose de cada quadro. Não alcança o chão: abaixar antes.
 - Personagem mulher: `mulher: "adulta"` ou `"jovem"` (só o rosto, para menina e adolescente).
 - Teste: `Pegar2D`. Guia: `projeto/pesquisas/Como segurar objetos.md`.
+
+### Coordenação, figurantes e cabelo que gira (anatomia ligada)
+- `coordenar(base, marcas, f)` (`coordenacao.ts`): poses em sequência com olho, cabeça, corpo, ombro, cotovelo e mão em tempos diferentes. Preferir a `misturaPose` em cena nova.
+- `figurante(f, { seed, jeito, eventos, apertado })` (`figurantes.ts`): tiques e reações sozinhos. `apertado` quando há gente dos lados.
+- `giroCab`: a cabeça gira separada do corpo. `maoR: { em: "nariz", ponta: 74 }`: a ponta do dedo encosta.
+- `cabelo3d.ts`: cabelo preso à cabeça em qualquer giro. Corte novo entra lá.
+- Teste: `Coordenacao2D`. Guia: `projeto/pesquisas/Coordenação motora e figurantes.md`.

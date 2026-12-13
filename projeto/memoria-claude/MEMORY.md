@@ -13,3 +13,4 @@
 - [Instinto Superior (Caíque)](instinto-superior-caique.md) — vídeo novo com o Caíque, Dona Lu e Vó Dita, 2.5D em mundo 3D; roteiro v3 (mushin, zoom no corpo) esperando aprovação
 - [Anatomia e lutas de anime (ref6)](anatomia-lutas-anime-ref6.md) — pedido de 13/12: corpo contínuo, aura, impacto e câmera de anime no boneco 2.5D; teste de 8 s
 - [Anatomia no 2D](anatomia-2d.md) — todo vídeo novo liga usarAnatomia(true): corpo contínuo, olhos iguais, 3/4 e costas, pegada própria por objeto (pegadas.ts), mulher adulta/jovem; conferir no estúdio de poses
+- [Coordenação e figurantes](coordenacao-e-figurantes.md) — pedido de 13/12: olho→cabeça→corpo→mão, figurante com jeito, tique e reação, nada atravessa o corpo; coordenar() e figurante()

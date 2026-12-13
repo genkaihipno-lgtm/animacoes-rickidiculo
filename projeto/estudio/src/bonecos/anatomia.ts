@@ -17,9 +17,10 @@ const nr = (a: V3): V3 => { const l = ln(a) || 1; return ml(a, 1 / l); };
 const lp3 = (a: V3, b: V3, k: number): V3 => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
 
 /** pontos do corpo onde a mão pode ir (PaperPose.maoL / maoR) */
-export type Marco = "rosto" | "olhos" | "boca" | "queixo" | "testa" | "cabeca" | "nuca" | "orelha" | "peito" | "coracao" | "barriga" | "quadril" | "bolso" | "frente" | "costas" | "ombroOposto";
-export type AlvoMao = { em: Marco; dx?: number; dy?: number; dz?: number };
-export const MARCOS: Marco[] = ["rosto", "olhos", "boca", "queixo", "testa", "cabeca", "nuca", "orelha", "peito", "coracao", "barriga", "quadril", "bolso", "frente", "costas", "ombroOposto"];
+export type Marco = "rosto" | "olhos" | "boca" | "queixo" | "testa" | "cabeca" | "nuca" | "orelha" | "peito" | "coracao" | "barriga" | "quadril" | "bolso" | "frente" | "costas" | "ombroOposto" | "nariz" | "bochecha" | "pescoco" | "bracoOposto" | "pulsoOposto";
+/** ponta = a PONTA DO DEDO encosta no lugar (e não o punho). O número é o tamanho da mão em px: ~74 com o dedo esticado, ~46 fechada */
+export type AlvoMao = { em: Marco; dx?: number; dy?: number; dz?: number; ponta?: number };
+export const MARCOS: Marco[] = ["rosto", "olhos", "boca", "queixo", "testa", "cabeca", "nuca", "orelha", "peito", "coracao", "barriga", "quadril", "bolso", "frente", "costas", "ombroOposto", "nariz", "bochecha", "pescoco", "bracoOposto", "pulsoOposto"];
 
 /** limites das juntas (graus), tabela AAOS conservadora; o boneco é estilizado, então valem como "nunca passe disso" */
 export const LIMITES = {
@@ -35,6 +36,7 @@ export type CorpoGeo = {
   hy: number; R: number;                         // centro e raio da cabeça
   eixo: (y: number) => number;                   // x da linha do meio do corpo na tela (com a inclinação)
   psi: number;                                   // giro em radianos
+  cabT?: number; cabRot?: number;                // giro e inclinação do rosto desenhado (só de frente até de lado)
 };
 export type Braco3 = { S: P2; E: P2; W: P2; dS: number; dE: number; dW: number; S3: V3; E3: V3; W3: V3 };
 
@@ -58,13 +60,25 @@ export const marco = (m: Marco, s: number, C: CorpoGeo): V3 => {
     case "frente": return [s * 26, C.shY + 104, 120];
     case "costas": return [s * 20, C.waistY + 16, -74];
     case "ombroOposto": return [-s * C.ombroX * 0.9, C.shY + 26, 52];
+    case "nariz": return [s * 0.04 * R, hy + 0.3 * R, 1.02 * R];
+    case "bochecha": return [s * 0.6 * R, hy + 0.5 * R, 0.8 * R];
+    case "pescoco": return [s * 0.5 * R, hy + 1.16 * R, 0.2 * R];
+    case "bracoOposto": return [-s * (C.ombroX + 12), C.ombroY + C.braco * 0.86, 40];
+    case "pulsoOposto": return [-s * 34, C.shY + 150, 92];
   }
+};
+/** pontos do rosto como ele é DESENHADO (frações do raio: lado, altura, profundidade). O rosto só gira até 3/4, então a conta é feita na tela */
+const NA_CARA: Partial<Record<Marco, V3>> = { nariz: [0.05, 0.12, 0.95], boca: [0.14, 0.5, 0.95], olhos: [0.36, 0.06, 0.95], testa: [0.25, -0.45, 0.9], queixo: [0.06, 0.96, 0.9], bochecha: [0.62, 0.42, 0.85], rosto: [0.7, 0.2, 0.8], cabeca: [0.66, -0.78, 0.4], orelha: [0.98, 0.12, 0.4], nuca: [0.95, 0.72, 0.3], pescoco: [0.66, 1.1, 0.5] };
+const naCaraDesenhada = (m: Marco, s: number, C: CorpoGeo): V3 | null => {
+  const q = NA_CARA[m]; if (!q || C.cabT === undefined) return null;
+  const a = C.cabRot ?? 0, x = s * q[0] * C.R + C.cabT * C.R * 0.37, y = (q[1] - 1) * C.R, X = x * Math.cos(a) - y * Math.sin(a), Y = C.hy + C.R + x * Math.sin(a) + y * Math.cos(a), d = q[2] * C.R, c = Math.cos(C.psi), sn = Math.sin(C.psi);
+  return [X * c - d * sn, Y, X * sn + d * c];
 };
 /** para onde o cotovelo aponta em cada alvo (vetor "polo" do IK) */
 const polo = (m: Marco | undefined, s: number): V3 => {
   switch (m) {
     case "cabeca": case "nuca": case "orelha": return [s, 0.15, -0.35];
-    case "testa": case "olhos": case "rosto": case "boca": case "queixo": return [s * 0.3, 1, 0.55];
+    case "testa": case "olhos": case "rosto": case "boca": case "queixo": case "nariz": case "bochecha": return [s * 0.3, 1, 0.55];
     case "quadril": case "costas": return [s, 0.35, -0.6];
     case "coracao": case "ombroOposto": return [s * 0.5, 1, 0.2];
     default: return [s * 0.65, 1, -0.45];
@@ -104,7 +118,13 @@ export const bracoAnat = (s: number, a: [number, number], fwd: [number, number] 
   let E3 = ad(S3, ml(u, C.braco)), W3 = ad(E3, ml(v, C.antebraco));
   if (alvo && k > 0.001) {
     const T0 = marco(alvo.em, s, C), T: V3 = [T0[0] + s * (alvo.dx ?? 0), T0[1] + (alvo.dy ?? 0), T0[2] + (alvo.dz ?? 0)];
-    const r = ik3(S3, lp3(W3, T, clamp(k, 0, 1)), C.braco, C.antebraco, lp3(sb(E3, S3), ml(polo(alvo.em, s), 60), clamp(k, 0, 1)));
+    const pl = lp3(sb(E3, S3), ml(alvo.ponta && alvo.em === "testa" ? [s, 0.25, 0.15] : alvo.ponta && alvo.em === "pescoco" ? [s, 0.7, 0.2] : polo(alvo.em, s), 60), clamp(k, 0, 1));
+    if (alvo.ponta) { // o dedo encosta: o punho recua o tamanho da mão, na direção do antebraço
+      const c0 = naCaraDesenhada(alvo.em, s, C), D: V3 = c0 ? [c0[0] + s * (alvo.dx ?? 0), c0[1] + (alvo.dy ?? 0), c0[2]] : [...T]; let q = ik3(S3, D, C.braco, C.antebraco, pl);
+      for (let i = 0; i < 6; i++) { const n = nr(sb(q.W, q.E)), m = sb(D, ml(n, alvo.ponta)); q = ik3(S3, m, C.braco, C.antebraco, pl); }
+      T[0] = q.W[0]; T[1] = q.W[1]; T[2] = q.W[2];
+    }
+    const r = ik3(S3, lp3(W3, T, clamp(k, 0, 1)), C.braco, C.antebraco, pl);
     E3 = r.E; W3 = r.W;
   }
   const pS = projeta(S3, C), pE = projeta(E3, C), pW = projeta(W3, C);
