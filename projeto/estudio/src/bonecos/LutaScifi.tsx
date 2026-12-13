@@ -10,9 +10,11 @@ import { InkPass, noInkFallback } from "../videos/pisa/ink";
 import { LensBlur } from "../videos/pisa/lensblur";
 import { acenderGolpe } from "../videos/pisa/shade";
 import { MundoIvou, loadKit, Kit } from "../mundos/ivou/mundo";
-import { PERTO, REVISAO_SCIFI, SC_FRAMES, SC_H, SC_W, camDe, desenharCena, luzesDe, planoEm } from "./lutaScifiCena";
+import { Cam3, Luz3, PERTO, REVISAO_SCIFI, SC_FRAMES, SC_H, SC_W, camDe, desenharCena, luzesDe, planoEm } from "./lutaScifiCena";
 
-const Inner: React.FC<{ kit: Kit }> = ({ kit }) => {
+/** o mundo do Ivou com contorno, desfoque e brilho. Reaproveitado por outros testes (Giro25) */
+export type Cenario = { cam: (f: number) => Cam3; luzes?: (f: number) => Luz3[]; desfoque?: (f: number) => number; horario: "dia" | "tarde" | "noite" };
+export const MundoFundo: React.FC<{ kit: Kit } & Cenario> = ({ kit, cam: camera25, luzes, desfoque, horario }) => {
   const f = useCurrentFrame(), { camera, scene } = useThree(), gl = useThree((s) => s.gl), size = useThree((s) => s.size);
   const mundo = useMemo(() => new MundoIvou(kit), [kit]);
   const fx = useMemo(() => ({
@@ -38,13 +40,13 @@ const Inner: React.FC<{ kit: Kit }> = ({ kit }) => {
     }
     composer.render(dt);
   }, 1);
-  const cam = camera as THREE.PerspectiveCamera, c = camDe(f), dir = new THREE.Vector3();
-  mundo.update(cam, c, f / 30, [], [], { horario: "noite", portaLan: 0 });
+  const cam = camera as THREE.PerspectiveCamera, c = camera25(f), dir = new THREE.Vector3();
+  mundo.update(cam, c, f / 30, [], [], { horario, portaLan: 0 });
   noInkFallback(mundo.root);
-  acenderGolpe(cam, luzesDe(f));
+  acenderGolpe(cam, luzes?.(f) ?? []);
   cam.getWorldDirection(dir);
   fx.lens.focus = Math.max(0.05, new THREE.Vector3(...c.look).sub(cam.position).dot(dir));
-  fx.lens.cInf = PERTO.has(planoEm(f).nome) ? 9 : 0;
+  fx.lens.cInf = desfoque?.(f) ?? 0;
   return <primitive object={mundo.root} dispose={null} />;
 };
 
@@ -66,7 +68,7 @@ export const LutaScifi: React.FC = () => {
       {kit ? (
         <ThreeCanvas width={SC_W} height={SC_H} shadows camera={{ fov: 50, near: 0.03, far: 800 }}
           gl={{ alpha: false, antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1 }}>
-          <Inner kit={kit} />
+          <MundoFundo kit={kit} cam={camDe} luzes={luzesDe} desfoque={(q) => (PERTO.has(planoEm(q).nome) ? 9 : 0)} horario="noite" />
         </ThreeCanvas>
       ) : null}
       <Bonecos />

@@ -1,0 +1,361 @@
+// BONECO 2.5D: continua papel recortado, mas o esqueleto é 3D e cada peça é recortada de novo para o ângulo da câmera.
+// Assim o boneco gira 360°, a câmera anda em volta dele e o soco que vem para a câmera cresce de verdade (perspectiva).
+//   medidas em "unidades de papel" (as mesmas do paper.ts); M = metros por unidade. Eixos do corpo: x = lado direito da tela
+//   quando ele está de frente, y = para cima, z = para a frente do peito. s = -1 (esquerda da tela) ou +1.
+// Regras do recorte:
+//   membro = contorno que envolve dois círculos projetados (encurta sozinho quando aponta para a câmera);
+//   tronco = fatias elípticas empilhadas numa coluna que torce e curva, e o contorno são as pontas de cada fatia;
+//   cabeça = bola; olhos, boca, cabelo e orelhas são desenhados planos e "colados" na bola, por isso escorregam no giro;
+//   ordem = cada peça entra pela distância até a câmera (a mais longe primeiro).
+// O paper.ts antigo não muda: este arquivo é só para quem quiser o boneco novo. Falta: só o cabelo "curto" existe aqui.
+import * as THREE from "three";
+import { Pen, mix, mul } from "../videos/pisa/toon";
+import type { PaperLook } from "../videos/microondas/paper";
+import { P2, clamp, escureceQuente, lerp, line, piece, rad } from "./papel";
+
+export const M = 0.00205; // metros por unidade: boneco de 1,73 m
+const COXA = 190, CANELA = 185, TORN = 30, BRACO = 150, ANTE = 136, R = 74;
+export const QUADRIL = 412;
+type V = THREE.Vector3;
+const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+
+// ---- pose: só números (para poder passar pelas molas) ----------------------------------------------------------------------
+export const POSE0 = {
+  x: 0, y: 0, z: 0,                       // bacia: deslocamento (y negativo = agacha)
+  giro: 0, torcao: 0, frente: 0, lado: 0, // bacia em graus; torção, curva para a frente e para o lado do peito
+  cabGiro: 0, cabFrente: 0, cabLado: 0,   // cabeça em relação ao peito (cabFrente + = olha para baixo)
+  // mãos em relação ao ombro, no espaço do peito: para fora, para cima, para a frente
+  lx: 24, ly: -274, lz: 18, rx: 24, ry: -274, rz: 18,
+  lPunho: 0.3, rPunho: 0.3,               // 0 = aberta, 1 = fechada
+  lPalma: 0, rPalma: 0,                   // 0 = palma para o corpo, 1 = palma para baixo (soco)
+  lTam: 1, rTam: 1,                       // exagero do tamanho da mão
+  // pés: giro próprio (graus), distância para fora, para a frente e altura
+  peL: 0, peR: 0, lAbre: 46, rAbre: 46, lFrente: 0, rFrente: 0, lSobe: 0, rSobe: 0,
+  // rosto
+  pisca: 0, olho: 1, olhaX: 0, olhaY: 0, sobrDentro: 0, sobrFora: 0, sobrSobe: -3, sorriso: 0.6, boca: 0, dentes: 0,
+};
+export type Pose25 = typeof POSE0;
+export type Canal = keyof Pose25;
+
+// ---- movimento: trechos [de, até, valores, curva] + molas (tudo calculado do quadro 0, então qualquer quadro dá igual) -----
+export type Trecho = [number, number, Partial<Pose25>, ((x: number) => number)?];
+const inOut = (x: number) => x * x * (3 - 2 * x);
+/** [rapidez em Hz, amortecimento]: bacia chega primeiro, peito depois, mãos e cabeça por último e passam do ponto */
+const MOLA: Partial<Record<Canal, [number, number]>> = {
+  x: [4.5, 0.8], y: [5, 0.62], z: [4.5, 0.8], giro: [6, 0.85], torcao: [4.6, 0.6], frente: [4.2, 0.6], lado: [3.4, 0.55],
+  cabGiro: [4.2, 0.65], cabFrente: [3.6, 0.5], cabLado: [3.2, 0.5], peL: [8, 1], peR: [8, 1], lSobe: [12, 1], rSobe: [12, 1],
+  pisca: [14, 1], lx: [7, 0.6], rx: [7, 0.6], boca: [9, 0.7], olho: [9, 0.8], lTam: [12, 0.8], rTam: [12, 0.8],
+};
+/** devolve uma função quadro -> pose já com molas. `adianta` = quadros que a ação é lida antes (compensa o atraso da mola) */
+export const animar25 = (trechos: Trecho[], frames: number, adianta = 2): ((f: number) => Pose25) => {
+  const canais = Object.keys(POSE0) as Canal[], SUB = 6, ordem = [...trechos].sort((a, b) => a[0] - b[0]);
+  const alvo = {} as Record<Canal, (f: number) => number>;
+  for (const c of canais) {
+    const t = ordem.filter((k) => k[2][c] !== undefined);
+    alvo[c] = (f) => {
+      let v = POSE0[c];
+      for (const [a, b, p, e] of t) { if (f < a) break; v = lerp(v, p[c]!, (e ?? inOut)(clamp((f - a) / Math.max(1e-6, b - a), 0, 1))); }
+      return v;
+    };
+  }
+  const x = { ...POSE0 }, v = { ...POSE0 }, out: Pose25[] = [];
+  for (const c of canais) { x[c] = alvo[c](0); v[c] = 0; }
+  for (let f = 0; f < frames; f++) {
+    out.push({ ...x });
+    for (let i = 0; i < SUB; i++) for (const c of canais) {
+      const [hz, z] = MOLA[c] ?? [5.2, 0.62], w = 2 * Math.PI * hz, dt = 1 / 30 / SUB, a = alvo[c](f + i / SUB + adianta);
+      v[c] += (w * w * (a - x[c]) - 2 * z * w * v[c]) * dt; x[c] += v[c] * dt;
+    }
+  }
+  return (f) => out[clamp(Math.round(f), 0, frames - 1)];
+};
+
+// ---- câmera ------------------------------------------------------------------------------------------------------------------
+export type Tela = { cam: THREE.PerspectiveCamera; W: number; H: number };
+type Pt = { x: number; y: number; k: number; d: number }; // tela, px por unidade de papel, distância (m)
+const projetor = (t: Tela) => {
+  const foco = t.H / 2 / Math.tan((t.cam.fov * Math.PI) / 360), q = V3();
+  return (p: V): Pt => {
+    q.copy(p).applyMatrix4(t.cam.matrixWorldInverse);
+    const d = Math.max(0.04, -q.z);
+    return { x: t.W / 2 + (q.x * foco) / d, y: t.H / 2 - (q.y * foco) / d, k: (foco * M) / d, d };
+  };
+};
+export const naTela = (t: Tela, p: V) => projetor(t)(p);
+
+// ---- contornos ----------------------------------------------------------------------------------------------------------------
+/** contorno convexo (cadeia monótona) */
+const casca = (pts: P2[]): P2[] => {
+  const p = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cr = (o: P2, a: P2, b: P2) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const meia = (l: P2[]) => { const h: P2[] = []; for (const q of l) { while (h.length > 1 && cr(h[h.length - 2], h[h.length - 1], q) <= 0) h.pop(); h.push(q); } h.pop(); return h; };
+  return [...meia(p), ...meia(p.reverse())];
+};
+const oval = (x: number, y: number, a: number, b: number, n = 28): P2[] => Array.from({ length: n }, (_, i) => [x + Math.cos((i / n) * 2 * Math.PI) * a, y + Math.sin((i / n) * 2 * Math.PI) * b] as P2);
+const roda = (c: Pt, r: number): P2[] => oval(c.x, c.y, r * c.k, r * c.k, 22);
+/** peça que envolve vários círculos (membro, dedo, palma) */
+const envolve = (cs: [Pt, number][]) => casca(cs.flatMap(([c, r]) => roda(c, r)));
+
+// ---- esqueleto -----------------------------------------------------------------------------------------------------------------
+type Base = { o: V; X: V; Y: V; Z: V };
+const euler = (g: number, fr: number, la: number) => {
+  const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(rad(fr), rad(g), rad(-la), "YXZ"));
+  return { X: V3(1).applyQuaternion(q), Y: V3(0, 1).applyQuaternion(q), Z: V3(0, 0, 1).applyQuaternion(q) };
+};
+const em = (b: Base, x: number, y: number, z: number) => b.o.clone().addScaledVector(b.X, x * M).addScaledVector(b.Y, y * M).addScaledVector(b.Z, z * M);
+/** dois ossos: ponta T, cotovelo/joelho puxado para `polo` */
+const ik = (S: V, T: V, a: number, b: number, polo: V): { E: V; W: V } => {
+  const n = T.clone().sub(S), d = clamp(n.length(), Math.abs(a - b) + 1e-4, (a + b) * 0.998); n.normalize();
+  const x = (a * a - b * b + d * d) / (2 * d), h = Math.sqrt(Math.max(0, a * a - x * x));
+  const m = polo.clone().addScaledVector(n, -polo.dot(n)); if (m.lengthSq() < 1e-8) m.set(0, 0, 1); m.normalize();
+  return { E: S.clone().addScaledVector(n, x).addScaledVector(m, h), W: S.clone().addScaledVector(n, d) };
+};
+type Par = [V, V];
+export type Corpo25 = { bacia: Base; peito: Base; cabeca: Base; ombro: Par; cotovelo: Par; punho: Par; mao: Par; quadril: Par; joelho: Par; torn: Par; espinha: (h: number) => Base };
+/** monta os ossos. `chao` = ponto do mundo (m) onde ele pisa */
+export const esqueleto = (P: Pose25, chao: [number, number, number]): Corpo25 => {
+  const o = V3(chao[0] + P.x * M, chao[1] + (QUADRIL + P.y) * M, chao[2] + P.z * M);
+  const bacia: Base = { o, ...euler(P.giro, 0, P.lado * -0.25) };
+  const N = 12, TOPO = 300, vert: Base[] = []; // a coluna: cada vértebra gira um pouco mais que a de baixo
+  let c = o.clone();
+  for (let i = 0; i <= N; i++) {
+    const u = inOut(clamp((i / N) * 1.25, 0, 1)), b = { o: c.clone(), ...euler(P.giro + P.torcao * u, P.frente * (0.25 + 0.75 * u), P.lado * u) };
+    vert.push(b); c = c.clone().addScaledVector(b.Y, (TOPO / N) * M);
+  }
+  const espinha = (h: number): Base => {
+    const i = clamp(Math.floor((h / TOPO) * N), 0, N), b = vert[i];
+    return { ...b, o: b.o.clone().addScaledVector(b.Y, (h - (i * TOPO) / N) * M) };
+  };
+  const peito = espinha(222), pesc = espinha(268);
+  const cb = euler(P.giro + P.torcao + P.cabGiro, P.frente * 0.45 + P.cabFrente, P.lado * 0.4 + P.cabLado);
+  const cabeca: Base = { o: pesc.o.clone().addScaledVector(cb.Y, (R + 12) * M).addScaledVector(cb.Z, 8 * M), ...cb };
+  const par = (): Par => [V3(), V3()];
+  const C: Corpo25 = { bacia, peito, cabeca, espinha, ombro: par(), cotovelo: par(), punho: par(), mao: par(), quadril: par(), joelho: par(), torn: par() };
+  for (const i of [0, 1]) {
+    const s = i ? 1 : -1, [mx, my, mz] = i ? [P.rx, P.ry, P.rz] : [P.lx, P.ly, P.lz];
+    const noPeito = (x: number, y: number, z: number) => V3().addScaledVector(peito.X, x).addScaledVector(peito.Y, y).addScaledVector(peito.Z, z);
+    const S = em(peito, s * 86, 0, -4), b = ik(S, S.clone().addScaledVector(noPeito(s * mx, my, mz), M), BRACO * M, ANTE * M, noPeito(s * 0.6, -1, -0.6));
+    C.ombro[i] = S; C.cotovelo[i] = b.E; C.punho[i] = b.W; C.mao[i] = b.W.clone().addScaledVector(b.W.clone().sub(b.E).normalize(), 26 * M);
+    const H = em(bacia, s * 42, -10, 0), g = rad(i ? P.peR : P.peL), fora = s * (i ? P.rAbre : P.lAbre), fr = i ? P.rFrente : P.lFrente, so = Math.max(0, i ? P.rSobe : P.lSobe);
+    const ar = P.y > 0 ? 1 : 0; // no ar, os pés acompanham o corpo
+    const A = V3(chao[0] + (Math.cos(g) * fora + Math.sin(g) * fr + P.x * ar) * M, chao[1] + (TORN + so + Math.max(0, P.y)) * M, chao[2] + (-Math.sin(g) * fora + Math.cos(g) * fr + P.z * ar) * M);
+    const l = ik(H, A, COXA * M, CANELA * M, V3(Math.sin(g), 0, Math.cos(g)).add(bacia.Z));
+    C.quadril[i] = H; C.joelho[i] = l.E; C.torn[i] = l.W;
+  }
+  return C;
+};
+
+// ---- desenho -------------------------------------------------------------------------------------------------------------------
+/** fatias do tronco: [altura, meia largura, meia profundidade, centro para a frente] */
+const FATIAS: [number, number, number, number][] = [[20, 80, 54, 0], [44, 75, 53, 0], [68, 71, 50, 1], [94, 79, 51, 3], [124, 92, 54, 4], [160, 106, 56, 4], [196, 113, 55, 2], [218, 108, 50, 0], [234, 90, 44, -2], [245, 62, 38, -4], [250, 38, 32, -4]];
+export type Extra25 = { /** ângulo (canvas) de onde vem a luz */ luz?: number };
+
+export const boneco25 = (g: CanvasRenderingContext2D, L: PaperLook, P: Pose25, C: Corpo25, tela: Tela, ex: Extra25 = {}) => {
+  const p = new Pen(g), pj = projetor(tela), light = ex.luz ?? rad(-125), olho = tela.cam.position;
+  const meio = pj(C.peito.o), K = meio.k; // px por unidade no meio do corpo (grossura dos filetes)
+  const filete = { rim: 4.5 * K };
+  /** peça mais longe que o corpo escurece aos poucos (no boneco antigo era liga/desliga) */
+  const cor = (c: string, d: number, pele = false) => { const u = clamp((d - meio.d - 0.04) / 0.22, 0, 1); return u < 0.02 ? c : mix(c, pele ? escureceQuente(c) : mul(c, [0.8, 0.82, 0.9]), u); };
+  const fila: { d: number; f: () => void }[] = [], poe = (d: number, f: () => void) => fila.push({ d, f });
+  const viradoPara = (o: V, n: V) => n.dot(olho.clone().sub(o).normalize()); // 1 = de frente para a câmera, -1 = de costas
+
+  // pernas e pés (um pouco para trás na fila: a camisa cobre o começo da coxa)
+  const ATRAS = 0.16;
+  for (const i of [0, 1]) {
+    const T = C.torn[i], H = pj(C.quadril[i]), Kn = pj(C.joelho[i]), A = pj(T), gi = rad(i ? P.peR : P.peL);
+    const fz = V3(Math.sin(gi), 0, Math.cos(gi)), fx = V3(Math.cos(gi), 0, -Math.sin(gi));
+    const noPe = (x: number, y: number, z: number) => pj(T.clone().addScaledVector(fz, z * M).addScaledVector(fx, x * M).add(V3(0, y * M, 0)));
+    const sola = (y: number, inf = 0): P2[] => Array.from({ length: 26 }, (_, n) => { const a = (n / 26) * Math.PI * 2, c = Math.cos(a), q = noPe(Math.sin(a) * ((c > 0 ? 31 : 26) + inf), y - TORN, 22 + c * (52 + inf)); return [q.x, q.y] as P2; });
+    const dPerna = (A.d + Kn.d) / 2 + ATRAS, calca = cor(L.pants, (H.d + A.d) / 2);
+    poe(noPe(0, 0, 22).d + ATRAS + 0.02, () => {
+      piece(p, casca([...sola(0), ...sola(9)]), cor(L.sole, A.d), light, { rim: 2.5 * K });
+      piece(p, casca([...sola(9, -1), ...roda(noPe(0, 4, 0), 25), ...roda(noPe(0, -8, 34), 20)]), cor(L.shoes, A.d), light, { shadow: false, rim: 3.5 * K });
+      if (viradoPara(T, fz) > -0.15) [14, 25, 36].forEach((z, n) => { const a = noPe(-9, 13 - n * 5, z), b = noPe(9, 13 - n * 5, z); line(p, [[a.x, a.y], [b.x, b.y]], 3 * K, cor("#f4f1ea", A.d)); }); // cadarço
+    });
+    poe(dPerna, () => piece(p, envolve([[Kn, 27], [A, 22]]), calca, light, filete));
+    poe(Math.min(dPerna - 0.001, (H.d + Kn.d) / 2 + ATRAS), () => piece(p, envolve([[H, 35], [Kn, 29]]), calca, light, filete));
+  }
+  const fatia = (h: number, w: number, z: number, zc: number): P2[] => { const b = C.espinha(h); return Array.from({ length: 28 }, (_, n) => { const a = (n / 28) * Math.PI * 2, q = pj(em(b, Math.sin(a) * w, 0, zc + Math.cos(a) * z)); return [q.x, q.y] as P2; }); };
+  const dB = pj(C.bacia.o).d;
+  poe(dB + 0.4, () => piece(p, casca([...fatia(34, 72, 48, 0), ...fatia(0, 78, 52, 0), ...fatia(-22, 66, 46, 0)]), cor(L.pants, dB), light, filete));
+
+  // tronco: as pontas de cada fatia na direção atravessada à coluna
+  const contornoTronco = (): P2[] => {
+    const fs = FATIAS.map((q) => fatia(...q)), cs = fs.map((q) => q.reduce<P2>((a, b) => [a[0] + b[0] / q.length, a[1] + b[1] / q.length], [0, 0])), E: P2[] = [], D: P2[] = [];
+    fs.forEach((q, i) => {
+      const a = cs[Math.max(0, i - 1)], b = cs[Math.min(cs.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l, ny = (b[0] - a[0]) / l;
+      const o = [...q].sort((u, v) => u[0] * nx + u[1] * ny - v[0] * nx - v[1] * ny); E.push(o[0]); D.push(o[o.length - 1]);
+    });
+    return [...E, ...D.reverse()];
+  };
+  poe(meio.d, () => {
+    const t = contornoTronco(), bp = C.espinha(150), vz = viradoPara(bp.o, bp.Z), dobra = mul(L.shirt, [0.76, 0.76, 0.86]);
+    piece(p, t, L.shirt, light, { ...filete, flat: 0.45 });
+    const l3 = (pts: [number, number, number][], w: number) => line(p, pts.map(([h, x, z]) => { const q = pj(em(C.espinha(h), x, 0, z)); return [q.x, q.y] as P2; }), w * K, dobra);
+    p.clip(t, () => {
+      if (vz < 0.25) { // costas: omoplatas e o meio das costas
+        g.save(); g.globalAlpha = clamp((0.25 - vz) * 1.6, 0, 1);
+        for (const s of [-1, 1]) l3([[196, s * 46, -54], [176, s * 38, -56], [152, s * 36, -55]], 4);
+        l3([[90, -2, -52], [66, 0, -52], [40, 0, -54]], 4); g.restore();
+      }
+      const tz = clamp(Math.abs(P.torcao) / 45, 0, 1);
+      if (tz > 0.1) { // pano torcido: dobras na diagonal
+        const sg = Math.sign(P.torcao), f = vz > 0 ? 1 : -1; g.save(); g.globalAlpha = tz * 0.8;
+        for (const n of [0, 1, 2]) l3([[70 + n * 22, -sg * f * 60, 30 * f], [92 + n * 26, 0, 55 * f], [124 + n * 28, sg * f * 62, 30 * f]], 3.2);
+        g.restore();
+      }
+    });
+    // o pescoço sai de dentro da gola (a gola é um anel 3D, mais baixo na frente; só a metade virada para a câmera aparece)
+    const b = C.espinha(240), N = 48, anel = Array.from({ length: N }, (_, n) => {
+      const a = (n / N) * Math.PI * 2, sn = Math.sin(a), cs = Math.cos(a);
+      return { q: pj(em(b, sn * 35, 6 - 15 * Math.max(0, cs) ** 1.5, -2 + cs * 33)), v: viradoPara(b.o, V3().addScaledVector(b.X, sn).addScaledVector(b.Z, cs)) };
+    });
+    const i0 = Math.max(0, anel.findIndex((q, n) => q.v > 0 && anel[(n + N - 1) % N].v <= 0)), vis: P2[] = [];
+    for (let n = 0; n < N; n++) { const q = anel[(i0 + n) % N]; if (q.v <= 0) break; vis.push([q.q.x, q.q.y]); }
+    piece(p, casca([...vis, ...roda(pj(em(C.cabeca, 0, -R * 0.55, -10)), 24)]), mul(L.skin, [0.9, 0.86, 0.88]), light, { shadow: false, rim: 0 });
+    line(p, vis, 6 * K, mul(L.shirt, [0.7, 0.7, 0.8]));
+  });
+
+  // braços e mãos
+  for (const i of [0, 1]) {
+    const s = i ? 1 : -1, S = pj(C.ombro[i]), E = pj(C.cotovelo[i]), W = pj(C.punho[i]), MA = pj(C.mao[i]), PERTO = -0.15; // o braço solto ao lado do corpo fica na frente da camisa
+    const dU = (S.d + E.d) / 2 + PERTO, dF = (E.d + W.d) / 2 + PERTO;
+    poe(dF + 0.004, () => piece(p, envolve([[E, 20], [W, 17]]), cor(L.skin, dF, true), light, filete));
+    poe(Math.abs(dF - dU) > 0.05 ? dU : dF + 0.002, () => {
+      piece(p, envolve([[S, 23], [E, 21]]), cor(L.skin, dU, true), light, filete);
+      const manga = (u: number) => pj(C.ombro[i].clone().lerp(C.cotovelo[i], u));
+      piece(p, envolve([[manga(-0.02), 30], [manga(0.47), 28]]), cor(L.shirt, dU), light, filete);
+    });
+    // mão 3D: palma, quatro dedos que abrem e fecham, polegar. Eixos: d = para a ponta, w = para o lado do polegar, n = palma
+    const d = C.punho[i].clone().sub(C.cotovelo[i]).normalize(), pal = i ? P.rPalma : P.lPalma, fe = clamp(i ? P.rPunho : P.lPunho, 0, 1.1), tam = i ? P.rTam : P.lTam;
+    const n = V3().addScaledVector(C.peito.X, -s * (1 - pal)).addScaledVector(C.peito.Y, -pal).addScaledVector(C.peito.Z, -0.12 * (1 - pal)); n.addScaledVector(d, -n.dot(d)).normalize();
+    const w = d.clone().cross(n).multiplyScalar(-s), at = (a: number, b: number, c: number) => pj(C.punho[i].clone().addScaledVector(d, a * tam * M).addScaledVector(w, b * tam * M).addScaledVector(n, c * tam * M));
+    const pele = cor(L.skin, W.d, true), kt = MA.k * tam, partes: { d: number; pts: P2[]; r: number }[] = [];
+    const DEDOS = [32, 37, 34, 26], m2 = (a: P2, b: P2): P2 => [lerp(a[0], b[0], fe), lerp(a[1], b[1], fe)];
+    const fimP = lerp(34, 25, fe), rP = lerp(17, 20, fe) * tam;
+    partes.push({ d: at(18, 0, 0).d, pts: envolve([[at(4, 0, 0), 18 * tam], [at(fimP, 5, 0), rP], [at(fimP, -6, 0), rP]]), r: 3.2 });
+    for (let k = 0; k < 4; k++) {
+      const off = 15.5 - k * 10.6, A0 = m2([42, 0], [31, -11]), A1 = m2([42 + DEDOS[k] * 0.55, 3], [43, -3]), A2 = m2([42 + DEDOS[k], 9], [34, 13]), rr = lerp(6, 8.2, fe) * tam;
+      partes.push({ d: at(A1[0], off, A1[1]).d - 0.004, pts: envolve([[at(A0[0], off, A0[1]), rr], [at(A1[0], off * lerp(1.12, 1, fe), A1[1]), rr * 0.97], [at(A2[0], off * lerp(1.25, 1, fe), A2[1]), rr * 0.9]]), r: 2.8 });
+    }
+    const t1 = at(lerp(30, 24, fe), lerp(30, 15, fe), lerp(8, 18, fe));
+    partes.push({ d: t1.d - 0.008, pts: envolve([[at(12, 15, 6), 8.5 * tam], [t1, 7.6 * tam], [at(lerp(46, 38, fe), lerp(34, -2, fe), lerp(8, 21, fe)), 6.8 * tam]]), r: 2.8 });
+    partes.sort((a, b) => b.d - a.d);
+    poe(Math.min(W.d, MA.d) + PERTO + (MA.d < E.d - 0.12 ? -0.02 : 0.008), () => {
+      g.save(); g.shadowColor = "rgba(14,10,30,0.32)"; g.shadowBlur = 9; g.shadowOffsetY = 5;
+      for (const q of partes) { p.path(q.pts, true); g.fillStyle = pele; g.fill(); } g.restore();
+      for (const q of partes) piece(p, q.pts, pele, light, { shadow: false, rim: q.r * kt, flat: 0.5 });
+    });
+  }
+  const cab = pj(C.cabeca.o);
+  poe(Math.min(cab.d, meio.d) - 0.03, () => cabeca25(p, L, P, C.cabeca, cab, light, tela));
+  fila.sort((a, b) => b.d - a.d).forEach((i) => i.f());
+};
+
+/** linha do cabelo: até que latitude (graus) o cabelo desce em cada lado da cabeça (lon 0 = de frente, 180 = nuca) */
+const linhaCabelo = (lon: number) => {
+  const a = Math.abs(lon), zig = (n: number, h: number) => h * (1 - Math.abs(((((lon / n) % 2) + 2) % 2) - 1));
+  if (a < 58) return 27 + zig(17, 11);
+  if (a < 70) return lerp(27, -4, inOut((a - 58) / 12));
+  if (a < 84) return lerp(-4, -22, (a - 70) / 14);
+  if (a < 100) return lerp(-22, -6, inOut((a - 84) / 16)); // contorna a orelha
+  if (a < 116) return lerp(-6, -44, inOut((a - 100) / 16));
+  return -46 - zig(13, 8);
+};
+const arco = (a: P2, b: P2, d: P2, n = 10): P2[] => Array.from({ length: n + 1 }, (_, i) => { const u = i / n, v = 1 - u; return [v * v * a[0] + 2 * u * v * b[0] + u * u * d[0], v * v * a[1] + 2 * u * v * b[1] + u * u * d[1]] as P2; });
+
+/** a cabeça é uma bola: tudo o que é do rosto é desenhado plano (x, y como no boneco antigo) e colado nela */
+const cabeca25 = (p: Pen, L: PaperLook, P: Pose25, B: Base, c: Pt, light: number, tela: Tela) => {
+  const g = p.g, r = R * c.k, k = c.k, z = tela.cam.position.clone().sub(B.o).normalize();
+  const dx = V3().setFromMatrixColumn(tela.cam.matrixWorld, 1).cross(z).normalize(), dy = z.clone().cross(dx); // direita e cima da tela
+  const loc = (x: number, y: number, w: number) => V3().addScaledVector(B.X, x).addScaledVector(B.Y, y).addScaledVector(B.Z, w);
+  /** direção na bola -> tela; o que passou para trás encosta no contorno */
+  const dirT = (n: V, h = 1) => { const a = n.dot(dx), b = n.dot(dy), q = n.dot(z), m = q < 0 ? h / (Math.hypot(a, b) || 1) : h; return { p: [c.x + a * m * r, c.y - b * m * r] as P2, z: q }; };
+  const cola = (x: number, y: number) => { const a = x / R, b = -y / R, l = Math.hypot(a, b), m = l > 0.98 ? 0.98 / l : 1; return dirT(loc(a * m, b * m, Math.sqrt(1 - (a * a + b * b) * m * m))); };
+  const forma = (pts: P2[]): P2[] | null => { const q = pts.map(([x, y]) => cola(x, y)); return q.some((i) => i.z > 0.02) ? q.map((i) => i.p) : null; };
+  const pinta = (pts: P2[], col: string) => { const q = forma(pts); if (q) p.poly(q, col, 0); };
+  const risco = (pts: P2[], w: number, col: string) => { // só a parte virada para a câmera
+    let cur: P2[] = []; const solta = () => { if (cur.length > 1) line(p, cur, w * k, col); cur = []; };
+    for (const [x, y] of pts) { const q = cola(x, y); if (q.z > 0.14) cur.push(q.p); else solta(); } solta();
+  };
+  const FACE = "#1b1420", frenteX = loc(0, 0, 1).dot(dx); // para que lado da tela o rosto aponta
+
+  // orelhas: a do contorno sai de trás da cabeça; a do lado virado para a câmera fica por cima do cabelo
+  const orelha = (s: number, naFrente: boolean) => {
+    const q = dirT(loc(s * 0.985, -0.13, -0.1).normalize()); if (q.z > 0.12 !== naFrente || q.z < -0.75) return;
+    const [ex, ey] = q.p, lado = naFrente ? -(Math.sign(frenteX) || 1) : Math.sign(ex - c.x);
+    piece(p, oval(ex, ey, 18 * k * lerp(0.72, 1, clamp(q.z, 0, 1)), 22 * k), L.skin, light, { rim: 3 * k, shadow: naFrente });
+    line(p, arco([ex + lado * 3 * k, ey - 9 * k], [ex + lado * 12 * k, ey], [ex + lado * 3 * k, ey + 10 * k], 6), 3 * k, mul(L.skin, [0.72, 0.6, 0.58]));
+  };
+  orelha(-1, false); orelha(1, false);
+  // nariz: um calombo atrás do disco; no giro ele aparece sozinho no contorno
+  const nz = loc(0, -0.16, 0.987);
+  if (nz.dot(z) > -0.35) piece(p, oval(c.x + nz.dot(dx) * r, c.y - nz.dot(dy) * r, 14 * k, 11 * k), L.skin, light, { shadow: false, rim: 3 * k });
+  piece(p, oval(c.x, c.y, r, r, 64), L.skin, light, { flat: 0.5, rim: 5 * k });
+
+  // cabelo: raios saindo do alto da cabeça até a linha do cabelo ou até a borda
+  const eCabelo = (sx: number, sy: number) => { // sx, sy em raios de cabeça
+    const l = Math.hypot(sx, sy), m = l > 0.999 ? 0.999 / l : 1, a = sx * m, b = sy * m, n = dx.clone().multiplyScalar(a).addScaledVector(dy, b).addScaledVector(z, Math.sqrt(1 - a * a - b * b));
+    return (Math.asin(clamp(n.dot(B.Y), -1, 1)) * 180) / Math.PI >= linhaCabelo((Math.atan2(n.dot(B.X), n.dot(B.Z)) * 180) / Math.PI);
+  };
+  // o ponto de partida dos raios tem de estar DENTRO do cabelo: vista de baixo, ele encosta na borda de cima
+  const VOL = 1.11, topo = B.Y.clone().addScaledVector(z, 0.45).normalize(), tr = Math.max(0.01, Math.hypot(topo.dot(dx), topo.dot(dy)));
+  const raio0 = [Math.min(tr, 0.8), 0.86, 0.92, 0.96, 0.985, 1.02].find((q) => eCabelo((topo.dot(dx) / tr) * q, (topo.dot(dy) / tr) * q)) ?? 1.02, ox = (topo.dot(dx) / tr) * raio0, oy = (topo.dot(dy) / tr) * raio0, cabelo: P2[] = [];
+  for (let i = 0; i < 180; i++) {
+    const a = (i / 180) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a), b = ox * ca + oy * sa, fim = -b + Math.sqrt(b * b + VOL * VOL - ox * ox - oy * oy);
+    let ok = fim;
+    for (let t = 0; t < fim; t += 0.03) if (!eCabelo(ox + ca * t, oy + sa * t)) {
+      let lo = t - 0.03, hi = t; for (let n = 0; n < 6; n++) { const m = (lo + hi) / 2; if (eCabelo(ox + ca * m, oy + sa * m)) lo = m; else hi = m; }
+      ok = Math.max(0, lo); break;
+    }
+    cabelo.push([c.x + (ox + ca * ok) * r, c.y - (oy + sa * ok) * r]);
+  }
+  piece(p, cabelo, L.hair, light, { flat: 0.5, rim: 4 * k });
+  for (const lon of [128, 152, 180, 208, 232]) { // fios da nuca: mostram que é a parte de trás
+    const fio: P2[] = [];
+    for (let n = 0; n <= 10; n++) { const la = rad(lerp(20, -34, n / 10)), lo = rad(lon + (n / 10) * (lon - 180) * 0.1), q = dirT(loc(Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)), 1.02); if (q.z > 0.12) fio.push(q.p); }
+    if (fio.length > 2) line(p, fio, 3.6 * k, mul(L.hair, [0.78, 0.76, 0.78]));
+  }
+  orelha(-1, true); orelha(1, true);
+
+  // nariz de frente: um "c" pequeno que some quando o calombo do perfil aparece
+  const dn = frenteX >= 0 ? 1 : -1, some = clamp((0.86 - Math.abs(frenteX)) / 0.2, 0, 1);
+  if (some > 0) { g.save(); g.globalAlpha = some; risco(arco([dn * 2, 2], [dn * 13, 15], [0, 20]), 4.5, mul(L.skin, [0.62, 0.48, 0.44])); g.restore(); }
+  for (const s of [-1, 1]) {
+    const X = s * 27, Y = -4, ab = clamp(P.olho * (1 - P.pisca), 0, 1.3), rr = 14 * Math.max(1, P.olho);
+    if (ab < 0.22) risco(arco([X - 14, Y + 2], [X, Y + (P.sorriso > 0.8 ? -14 : 8)], [X + 14, Y + 2]), 4.5, FACE);
+    else {
+      const e = forma(oval(X, Y, rr, rr * Math.min(1, ab)));
+      if (e) {
+        p.poly(e, "#ffffff", 0);
+        p.clip(e, () => { const px = X + P.olhaX * 6, py = Y + P.olhaY * 5; pinta(oval(px, py, 10.5, 10.5), L.iris ?? "#5a3a22"); pinta(oval(px, py, 5.6, 5.6), FACE); pinta(oval(px - 3.5, py - 4, 2.4, 2.4), "#ffffff"); });
+        line(p, [...e, e[0]], 3.2 * k, FACE);
+      }
+    }
+    const y0 = -30 + P.sobrSobe;
+    risco(arco([X - s * 8, y0 + P.sobrDentro], [X + s * 5, y0 + (P.sobrDentro + P.sobrFora) / 2 - 2], [X + s * 17, y0 + P.sobrFora], 6), 9, mul(L.hair, [0.8, 0.8, 0.8]));
+  }
+  // boca: linha que sorri, abre ou mostra os dentes
+  const bw = lerp(22, 25, clamp(P.boca, 0, 1)), by = 36, cu = P.sorriso * 12, ab = clamp(P.boca, 0, 1.2) * 26, canto = by - cu * 0.3;
+  if (ab < 3 && P.dentes < 0.3) { risco(arco([-bw, canto], [0, by + cu], [bw, canto], 12), 4.8, "#3a1620"); return; }
+  const h = Math.max(ab, P.dentes * 13), cima = arco([-bw, canto], [0, by - 4 + cu * 0.35], [bw, canto], 12), b = forma([...cima, ...arco([bw, canto], [0, by + h * 2], [-bw, canto], 14)]);
+  if (!b) return;
+  p.poly(b, P.dentes > 0.5 ? "#fbf7ef" : "#4a1420", 0);
+  p.clip(b, () => {
+    if (P.dentes > 0.5) { risco([[-bw, by + h * 0.42], [0, by + h * 0.6], [bw, by + h * 0.42]], 2.6, "#8a7f86"); for (const x of [-12, -4, 4, 12]) risco([[x, by - 8], [x, by + h + 4]], 2, "#b9aeb4"); }
+    else { pinta(oval(0, by + h * 1.05, bw * 0.62, h * 0.4), "#e0626e"); pinta([...cima, [bw, by + 6], [0, by + 9], [-bw, by + 6]], "#fbf7ef"); }
+  });
+  line(p, [...b, b[0]], 3.6 * k, "#3a1620");
+};
+
+/** sombra no chão (mancha macia embaixo do corpo e de cada pé) */
+export const sombra25 = (g: CanvasRenderingContext2D, C: Corpo25, tela: Tela, chaoY: number) => {
+  const pj = projetor(tela), mancha = (x: number, z: number, r: number, al: number) => {
+    g.save(); g.globalAlpha = al; g.filter = `blur(${(10 * pj(V3(x, chaoY, z)).k).toFixed(1)}px)`; g.fillStyle = "#1b1430"; g.beginPath();
+    for (let i = 0; i < 40; i++) { const a = (i / 40) * Math.PI * 2, q = pj(V3(x + Math.cos(a) * r, chaoY, z + Math.sin(a) * r)); if (i) g.lineTo(q.x, q.y); else g.moveTo(q.x, q.y); }
+    g.fill(); g.restore();
+  };
+  const alto = clamp((Math.min(C.torn[0].y, C.torn[1].y) - chaoY - TORN * M) / 0.5, 0, 1);
+  mancha(C.bacia.o.x, C.bacia.o.z, 0.3, 0.32 * (1 - 0.6 * alto));
+  for (const t of C.torn) mancha(t.x, t.z, 0.13, 0.42 * (1 - clamp((t.y - chaoY - TORN * M) / 0.3, 0, 0.9)));
+};
