@@ -6,10 +6,10 @@ import type { Pen } from "../videos/pisa/toon";
 import type { PaperLook } from "../videos/microondas/paper";
 import type { HandK } from "../videos/microondas/human";
 import { Braco3, V3 as Vetor, ik3 } from "./anatomia";
-import { Objeto, objetoNaMao } from "./objetos";
-import { P2, add, clamp, contorno, lerp, piece, rad } from "./papel";
-import { ellP } from "../videos/microondas/human";
-import { Corpo, Ctx, Elo, Massa, NoTronco, ao, bracoAnat, emenda, fatiasAnat, mangaAnat, membro, pernaAnat, pescocoAnat, someEm, troncoAnat } from "./corpo25";
+import type { Objeto } from "./objetos";
+import { Corpinho, PEGADAS, Pegada, comPostura, ondeFica } from "./pegadas";
+import { P2, clamp, contorno, lerp, rad, sombraAnime } from "./papel";
+import { Corpo, Ctx, Elo, Massa, NoTronco, ao, bracoAnat, emenda, fatiasAnat, mangaAnat, membro, pernaAnat, someEm, troncoAnat } from "./corpo25";
 import { Corpo25, Look25, M, POSE0, Pose25, Pt, oval } from "./papel25";
 
 type V = THREE.Vector3;
@@ -17,7 +17,8 @@ const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), suave = (x: numb
 /** liga a anatomia num visual já existente, com o músculo certo para o tipo de corpo e a idade */
 export const comAnatomia = <T extends PaperLook>(L: T, o: Corpo = {}): T => {
   const tipo = { magro: 0.15, robusto: 0.45, musculoso: 1, gordo: 0.2 } as Record<string, number>, idade = { crianca: 0.05, pre: 0.15, idoso: 0.2 } as Record<string, number>;
-  return { ...L, anat: { musculo: Math.min(tipo[L.corpo ?? ""] ?? 0.4, idade[L.idade ?? ""] ?? 1), fem: L.corpo === "gestante", ...o } };
+  const mulher = !!L.mulher || !!L.vestido || L.corpo === "gestante", nova = L.mulher === "jovem" || L.idade === "crianca" || L.idade === "pre";
+  return { ...L, anat: { musculo: Math.min(tipo[L.corpo ?? ""] ?? 0.4, idade[L.idade ?? ""] ?? 1), fem: mulher, ...(mulher ? { busto: nova ? 0 : L.idade === "idoso" ? 0.5 : 0.62 } : {}), ...o } };
 };
 
 /** medidas do corpo desenhado neste quadro. lw = grossura dos membros; psi = giro em radianos */
@@ -43,14 +44,14 @@ const mangaLonga = (x: Ctx, S: V, E: V, W: V, cor: string, m: number, parte: 0 |
   const ms: Massa[] = [{ d: x.pj(E).d / 2 + q0.d / 2, cor, ...emenda(x, a, [f[0], f[1]]), fio0: gr, some: someEm(x, j, 24, 50, c) }, { d: (q1.d + x.pj(W).d) / 2 - 0.001, cor, ...emenda(x, f, [a[2], a[3]]), some: someEm(x, j, 24, 50, c) }];
   membro(x, parte === 1 ? ms.slice(0, 1) : parte === 2 ? ms.slice(1) : ms, { sombra: false, parte: parte === 2 });
 };
-type BracoEntra = { s: number; S: P2; E: P2; W: P2; z?: [number, number, number]; mao: HandK; segura?: boolean; metal?: boolean; parte: 0 | 1 | 2; jaqueta?: string; quebra?: number };
+type BracoEntra = { s: number; S: P2; E: P2; W: P2; z?: [number, number, number]; mao: HandK; pega?: Pegada; abre?: number; forca?: number; metal?: boolean; parte: 0 | 1 | 2; jaqueta?: string; quebra?: number };
 export const braco2d = (b: Corpo2D, a: BracoEntra) => {
   const i = a.s > 0 ? 1 : 0, x = ctx(b), B = base(b), z = a.z ?? [0, 0, 16], an = b.L.anat!, S = ponto(a.S, z[0], b.lw), E = ponto(a.E, z[1], b.lw), W = ponto(a.W, z[2], b.lw), par = (v: V) => [v, v] as [V, V];
   const C = { peito: B, ombro: par(S), cotovelo: par(E), punho: par(W) } as unknown as Corpo25, H = MAO[a.mao];
   const P: Pose25 = { ...POSE0, lPunho: H.lPunho!, rPunho: H.lPunho!, lAponta: H.lAponta ?? 0, rAponta: H.lAponta ?? 0, lQuebra: a.quebra ?? 0, rQuebra: a.quebra ?? 0 };
-  const n = a.segura ? V3(0, -0.12, -1) : palma(E, W, a.s, B); /* segurando: as costas da mão ficam para a câmera e os dedos dão a volta no objeto */ if (a.quebra) n.lerp(V3(0, -1, 0), Math.min(1, Math.abs(a.quebra) / 45)); // pulso dobrado: a palma vira para baixo e a mão sobe
+  const g = a.pega, ab = clamp(a.abre ?? 0, 0, 1), fg = clamp(a.forca ?? 1, 0, 1), n = g ? (g.palma === "corpo" ? V3().addScaledVector(B.X, -a.s).addScaledVector(B.Z, -0.35) : V3(0, -0.12, -1)) : palma(E, W, a.s, B); if (g && fg < 1) n.normalize().lerp(palma(E, W, a.s, B).normalize(), 1 - fg); /* segurando: as costas da mão ficam para a câmera e os dedos dão a volta no objeto */ if (a.quebra) n.lerp(V3(0, -1, 0), Math.min(1, Math.abs(a.quebra) / 45)); // pulso dobrado: a palma vira para baixo e a mão sobe
   const nu = !!(b.L.tank || b.L.semCamisa), manga = nu || a.jaqueta || a.metal ? undefined : () => mangaAnat(x, visual(b.L), C, i);
-  bracoAnat(x, visual(b.L), P, C, i, a.metal ? "#8e98a8" : b.L.skin, !!a.metal, manga, { n, solto: !!b.L.semCamisa }).pinta(a.parte);
+  bracoAnat(x, visual(b.L), P, C, i, a.metal ? "#8e98a8" : b.L.skin, !!a.metal, manga, { n, solto: !!b.L.semCamisa, ...(g ? { dedos: g.dedos.map((q, k) => lerp(H.lPunho!, lerp(q, 0.08 + 0.05 * k, ab), fg)), polegar: lerp(H.lPunho!, lerp(g.polegar, 0, ab), fg) } : {}) }).pinta(a.parte);
   if (a.jaqueta) mangaLonga(x, S, E, W, a.jaqueta, an.musculo ?? 0.4, a.parte);
 };
 
@@ -63,14 +64,19 @@ export const pontaMao2d = (G: { E: P2; W: P2; fa: number; b3: { dE: number; dW: 
 // ---- braço com juntas de verdade para as poses comuns (só ângulos) -----------------------------------------------------------
 // A mão vai para o mesmo ponto da tela que a pose pede, mas o cotovelo é achado em 3D: aponta para baixo, um pouco para trás e para
 // fora (para fora e para a frente quando a mão sobe). Assim ele nunca dobra ao contrário, e a mão na frente do corpo vem para a câmera.
-type Natural = { prop?: Objeto; S: P2; W: P2; s: number; t: number; costas: boolean; longe: number; a: number; b: number; cx: number; meia: number; shY: number; hipY: number; cab: P2; R: number };
+type Natural = { prop?: Objeto; S: P2; W: P2; s: number; t: number; costas: boolean; longe: number; a: number; b: number; cx: number; meia: number; shY: number; hipY: number; cab: P2; R: number; chao: number; /** 0..1: quanto o braço está só caído ao lado do corpo */ solto: number };
 export type Geo2 = { S0: P2; E: P2; W: P2; ua: number; fa: number; b3: Braco3 | null };
-const ALTO: Objeto[] = ["celular", "xicara", "copo", "garrafa", "livro", "microfone", "folha", "lupa", "controle", "moeda", "pao"];
-export const bracoNatural = (o0: Natural): Geo2 => {
-  let o = o0; if (o.prop && ALTO.includes(o.prop)) { // ninguém segura um copo com o braço caído: a mão fica da altura do cotovelo para cima, longe da barriga
-    const q = Math.min(1, Math.abs(o.t)), f = o.t >= 0 ? 1 : -1, m = o.meia + 34 + (o.cx - o.S[0]) * f, dx = (o.W[0] - o.S[0]) * f, u = suave(clamp((q - 0.3) / 0.25, 0, 1));
-    o = { ...o, W: [dx < m ? lerp(o.W[0], o.S[0] + f * m, u) : o.W[0], Math.min(o.W[1], o.S[1] + o.a * 0.84)] };
-  }
+export const corpinho = (o: Natural): Corpinho => ({ s: o.s, h: o.t >= 0 ? 1 : -1, at: o.longe === o.s ? 1 - (1 - Math.min(1, Math.abs(o.t))) ** 2.6 : Math.min(1, Math.abs(o.t)), /* o braço de trás leva o objeto logo para a frente do corpo, onde dá para ver */ S: o.S, cab: o.cab, R: o.R, cx: o.cx, meia: o.meia, shY: o.shY, hipY: o.hipY, chao: o.chao, braco: o.a });
+/** onde a mão fica quando o braço está solto: caída, ou no jeito certo de segurar o objeto. De lado, os dois braços caídos se separam:
+ *  o de trás fica um pouco à frente do corpo, com o cotovelo mole, e o da frente um pouco atrás. Assim dá para ver que são dois */
+export const repouso = (o: Natural): P2 => {
+  const w = o.solto, q = Math.min(1, Math.abs(o.t)), f = o.t >= 0 ? 1 : -1;
+  if (o.prop && comPostura(o.prop)) { const P = PEGADAS[o.prop]!.postura!(corpinho(o)); return [lerp(o.W[0], P[0], w), lerp(Math.min(o.W[1], o.S[1] + o.a * 0.95), P[1], w)]; } // braço já em uso: só não deixa a mão cair
+  if (o.prop === "sacola") return [o.S[0] + lerp(o.s * 26, (o.W[0] - o.S[0]) * 0.5 + (o.longe === o.s ? f * 34 : 0), q), lerp(o.W[1], o.S[1] + (o.a + o.b) * 0.97, w)]; // peso: o braço estica
+  if (!o.longe) return o.W; const k = w * suave(clamp((q - 0.3) / 0.6, 0, 1));
+  return o.longe === o.s ? [o.W[0] + f * 42 * k, o.W[1] - 12 * k] : [o.W[0] - f * 10 * k, o.W[1]];
+};
+export const bracoNatural = (o: Natural): Geo2 => {
   const at = Math.min(1, Math.abs(o.t)), f = o.t >= 0 ? 1 : -1, fz = o.costas ? -1 : 1, lado = o.longe ? (o.longe === o.s ? -1 : 1) : 0, L = (o.a + o.b) * 0.985;
   const noTronco = suave(clamp((o.meia + 24 - Math.abs(o.W[0] - o.cx)) / 48, 0, 1)) * (o.W[1] > o.shY - 30 && o.W[1] < o.hipY + 70 ? 1 : 0), naCara = suave(clamp((o.R * 1.5 - Math.hypot(o.W[0] - o.cab[0], o.W[1] - o.cab[1])) / (o.R * 0.5), 0, 1));
   const zS = lado * 34 * at, d = Math.hypot(o.W[0] - o.S[0], o.W[1] - o.S[1]), k = d > L ? L / d : 1, W: P2 = [o.S[0] + (o.W[0] - o.S[0]) * k, o.S[1] + (o.W[1] - o.S[1]) * k];
@@ -87,19 +93,13 @@ export const camadaNatural = (g: Geo2, s: number, longe: number, costas: boolean
   if (s === longe) return z > 8 ? { cima: 0, baixo: perto ? 2 : 1 } : { cima: 0, baixo: 0 };
   return { cima: 1, baixo: perto ? 2 : 1 };
 };
-/** objetos que ficam dentro da mão fechada: são desenhados antes, e os dedos passam por cima */
-export const SEGURA: Objeto[] = ["celular", "xicara", "copo", "garrafa", "livro", "sacola", "chaves", "caneta", "microfone", "folha", "pao", "moeda", "guardaChuva", "controle", "lupa", "vassoura"];
-export const objetoSeguro = (p: Pen, tipo: Objeto, W: P2, fa: number, s: number, light: number, cor: string | undefined, fase: number) => {
-  const c = add(W, 27, fa), dePe = ["xicara", "copo", "garrafa", "sacola", "chaves", "guardaChuva", "vassoura"].includes(tipo);
-  // o objeto atravessa a mão na direção do polegar (de pé), acompanhando um pouco o antebraço
-  let q = fa - Math.PI / 2; while (q > Math.PI / 2) q -= Math.PI; while (q < -Math.PI / 2) q += Math.PI;
-  const g = clamp(q, -0.6, 0.6) * 0.7, meio: P2 = tipo === "livro" || tipo === "folha" ? [c[0] + Math.sin(fa) * 16, c[1] - 26] : tipo === "celular" ? [c[0], c[1] - 18] : tipo === "pao" ? [c[0], c[1] - 6] : c;
-  if (tipo === "celular") { // quem olha de fora vê as costas do aparelho
-    const k = 1.45, R0 = (x: number, y: number): P2 => [meio[0] + (x * Math.cos(g) + y * Math.sin(g)) * k, meio[1] + (y * Math.cos(g) - x * Math.sin(g)) * k], canto = (x: number, y: number, a: number) => ellP(x, y, 6, 6, 0, 5, a, a + 90);
-    piece(p, [...canto(12, -29, 270), ...canto(12, 29, 0), ...canto(-12, 29, 90), ...canto(-12, -29, 180)].map(([x, y]) => R0(x, y)), cor ?? "#2b2f3a", light, { rim: 3 });
-    const l = R0(-9, -26); p.poly(ellP(l[0], l[1], 7, 7), "#0d1017", 0); p.poly(ellP(l[0], l[1], 3, 3), "#7fb6e6", 0); return;
-  }
-  objetoNaMao(p, tipo, add(meio, -22, dePe ? 0 : g), dePe ? 0 : g, s, light, cor, fase);
+/** objetos com pegada própria: são desenhados antes, e os dedos passam por cima */
+export const SEGURA = Object.keys(PEGADAS) as Objeto[];
+/** punho que deixa o centro do objeto exatamente em `alvo` (a mesa, a mão de outra pessoa) */
+export const punhoPara = (prop: Objeto, alvo: P2, o: Natural): P2 => {
+  let W: P2 = [alvo[0] - (o.t >= 0 ? 1 : -1) * 30, alvo[1]]; const b = corpinho(o);
+  for (let i = 0; i < 12; i++) { const g = bracoNatural({ ...o, W }), C = ondeFica(prop, W, g.fa, b).C; W = [W[0] + (alvo[0] - C[0]) * 0.7, W[1] + (alvo[1] - C[1]) * 0.7]; }
+  return W;
 };
 
 type PernaEntra = { s: number; H: P2; K: P2; A: P2; chao: number; z?: [number, number, number]; pe: number; ar: number };
@@ -115,20 +115,27 @@ export const perna2d = (b: Corpo2D, a: PernaEntra) => {
 export type Tronco2D = { hipY: number; kT: number; eixo: (y: number) => number; sw: number; ww: number; hw: number };
 const larg = (h: number, t: Tronco2D) => (h < 68 ? lerp(t.hw, t.ww, suave(clamp((h - 14) / 54, 0, 1))) : lerp(t.ww, t.sw, suave(clamp((h - 68) / 80, 0, 1))));
 const noTronco = (b: Corpo2D, t: Tronco2D): NoTronco => (h, a, z) => { const y = t.hipY - h * t.kT, w = larg(h, t), c = Math.cos(b.psi), s = Math.sin(b.psi); return ponto([t.eixo(y) + a * w * c + z * s, y], -a * w * s + z * c, b.lw); };
+/** 0 = sem busto. Criança e adolescente nunca têm */
+export const bustoDe = (L: PaperLook) => (!L.anat?.fem || L.mulher === "jovem" || L.idade === "crianca" || L.idade === "pre" ? 0 : L.anat.busto ?? 0.6);
 /** silhueta do tronco (trapézio, peito, cintura e quadril), já girada */
 export const silhueta2d = (b: Corpo2D, t: Tronco2D): P2[] => {
   const c = Math.cos(b.psi), s = Math.sin(b.psi), F = fatiasAnat(b.L.anat!).map(([h, w, z, q]) => { const y = t.hipY - h * t.kT, x = t.eixo(y) + q * s, r = Math.hypot(w * larg(h, t) * c, z * (b.L.anat!.fem && h > 120 ? 0.88 : 1) * lerp(1, t.ww, 0.6) * s); return [y, x - r, x + r]; });
+  const bu = bustoDe(b.L); if (bu > 0) F.forEach((q, i) => { const h = fatiasAnat(b.L.anat!)[i][0], e = bu * 19 * b.lw * Math.exp(-(((h - 160) / (h > 160 ? 34 : 46)) ** 2)); if (s > 0) q[2] += e * s; else q[1] += e * s; }); // de lado o busto aparece só para a frente, e a blusa cai dele até a cintura
   const lado = (k: 1 | 2): P2[] => { const out: P2[] = []; for (let i = 0; i < F.length - 1; i++) { const q = [F[Math.max(0, i - 1)], F[i], F[i + 1], F[Math.min(F.length - 1, i + 2)]]; for (let n = 0; n < 5; n++) { const u = n / 5, cr = (a: number, d: number, e: number, f: number) => 0.5 * (2 * d + (e - a) * u + (2 * a - 5 * d + 4 * e - f) * u * u + (3 * d - a - 3 * e + f) * u ** 3); out.push([cr(q[0][k], q[1][k], q[2][k], q[3][k]), cr(q[0][0], q[1][0], q[2][0], q[3][0])]); } } const z = F[F.length - 1]; out.push([z[k], z[0]]); return out; };
   return [...lado(1), ...lado(2).reverse()];
 };
 export const tronco2d = (b: Corpo2D, t: Tronco2D, poli: P2[], ombros: [P2, P2], cotovelos: [P2, P2], cor: string) => {
   const pt = (q: P2) => ponto(q, 0, b.lw), C = { peito: base(b), ombro: ombros.map(pt), cotovelo: cotovelos.map(pt) } as unknown as Corpo25;
-  troncoAnat(ctx(b), visual(b.L, { shirt: cor }), POSE0, C, poli, noTronco(b, t), Math.cos(b.psi), true);
+  troncoAnat(ctx(b), visual(b.L, { shirt: cor, anat: b.L.anat!.fem ? { ...b.L.anat!, busto: bustoDe(b.L) } : b.L.anat }), POSE0, C, poli, noTronco(b, t), Math.cos(b.psi), true);
 };
-/** pescoço e decote. `cab` = centro da cabeça na tela */
+/** pescoço e decote. `cab` = centro da cabeça na tela. Coluna reta: sai do meio da gola e entra embaixo do crânio, quase da mesma largura em cima e embaixo */
 export const pescoco2d = (b: Corpo2D, t: Tronco2D, cab: P2, R: number) => {
-  const B = base(b), em = noTronco(b, t), x = ctx(b), q = x.pj(em(243, 0, 6)), f = b.L.anat!.fem ? 0.88 : 1, w = 37 * f * lerp(1, t.sw, 0.6) * (1 - 0.16 * Math.abs(Math.sin(b.psi)));
-  const gola = oval(q.x + Math.sin(b.psi) * 5, q.y, w, 17, 30), o = ponto([cab[0], cab[1] + R - 74 * b.lw], 0, b.lw);
-  pescocoAnat(x, visual(b.L), { cabeca: { ...B, o } } as unknown as Corpo25, em, Math.cos(b.psi), gola);
+  const x = ctx(b), q = x.pj(noTronco(b, t)(243, 0, 6)), an = b.L.anat!, m = an.musculo ?? 0.4, f = an.fem ? 0.82 : 1, sn = Math.sin(b.psi), l = Math.abs(sn), lw = b.lw, c = b.L.skin;
+  const gx = lerp(q.x, cab[0] - sn * 3, 0.75), gw = 37 * (an.fem ? 0.9 : 1) * lerp(1, t.sw, 0.6) * (1 - 0.24 * l), gola = oval(gx, q.y, gw, 16, 30), topo: P2 = [cab[0] - sn * 5, cab[1] + R * 0.62], wT = (25 + 4 * m) * f * lw * (1 - 0.04 * l), wB = (26.5 + 6 * m) * f * lw * (1 - 0.04 * l), y1 = q.y - 4;
+  const lado = (s: number): P2[] => [[topo[0] + s * wT, topo[1]], [lerp(topo[0], gx, 0.5) + s * lerp(wT, wB, 0.35), lerp(topo[1], y1, 0.55)], [gx + s * wB, y1 - 5], [gx + s * Math.min(gw, wB + 5), y1 + 3]], d = lado(1), e = lado(-1).reverse(), baixo = oval(gx, q.y, gw, 16, 30).filter((v) => v[1] >= q.y).sort((u, v) => v[0] - u[0]) as P2[], pol: P2[] = [...d, ...baixo, ...e];
+  const lx = Math.cos(b.light) * 9, ly = Math.sin(b.light) * 5;
+  membro(x, [{ d: 0, cor: c, pol: [pol], claro: [pol.map(([u, v]) => [u + lx, v + ly] as P2)], brilho: [], enfeite: () => {
+    x.g.fillStyle = sombraAnime(c); x.g.beginPath(); x.g.ellipse(cab[0] + sn * 6, cab[1] + R * 0.78, R * 0.66, R * 0.5, 0, 0, 7); x.g.fill(); // sombra do queixo
+  } }] as Massa[], { sombra: false });
   return gola;
 };

@@ -88,5 +88,9 @@ Pedido do dono: braços que não se moviam certo, mãos que não pegavam os obje
 - **Corpo inteiro:** em pose comum (só ângulos), `turn: 1` vira 3/4 sozinho. Quer de lado de verdade? `perfil: true`.
 - **De costas:** `turn` agora vai até ±2. 0 = frente, ±1 = de lado, ±2 = de costas (nuca, gola, mochila, pés e braços trocados).
 - **Braço:** a mão vai ao ponto que a pose pede, e o cotovelo é achado em 3D (para baixo, para fora e um pouco para trás). Não dobra mais ao contrário (`bracoNatural` em `corpo2d.ts`).
-- **Objeto:** primeiro o objeto, depois a mão por cima, com os dedos em volta (`objetoSeguro`, lista `SEGURA`). Copo, celular, livro etc. ficam da altura do cotovelo para cima, nunca com o braço caído. Armas seguem o desenho próprio.
+- **Objeto:** primeiro o objeto, depois a mão por cima, com os dedos em volta (hoje em `pegadas.ts`; ver a seção 8). Copo, celular, livro etc. ficam da altura do cotovelo para cima, nunca com o braço caído. Armas seguem o desenho próprio.
 - **Conferir:** `projeto/estudio-de-poses/` (página para girar qualquer personagem, com 15 poses, 14 movimentos e 10 objetos), composição `Volta2D` e telas `rosto`, `gestos` e `volta` da `Anatomia2D`. **Antes de usar uma pose nova num vídeo, girar o boneco e olhar de todos os lados.**
+
+## 8. Pescoço reto, pegadas, mulheres e o outro braço (13/12/2026)
+
+Guia completo em `Como segurar objetos.md`. Cada objeto tem pegada e postura próprias (`pegadas.ts`), pegar e colocar seguem uma ordem (`pegar.ts`), personagem mulher usa `mulher: "adulta"` ou `"jovem"`, e de lado os dois braços aparecem. Teste: composição `Pegar2D`.

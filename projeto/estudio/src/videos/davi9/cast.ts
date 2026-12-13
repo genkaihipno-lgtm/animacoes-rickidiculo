@@ -20,4 +20,4 @@ export const PROFESSOR: PaperLook = {
 /** o melhor amigo */
 export const AMIGO: PaperLook = { skin: "#f0c49a", hair: "#e3c46a", hairStyle: "espetado", shirt: "#1f3566", pants: "#18181d", shoes: "#f4f1ea", sole: "#c9c3b8" };
 /** a garota que ele gosta */
-export const GAROTA: PaperLook = { skin: "#f3d2b6", hair: "#6b4226", hairStyle: "coque", shirt: "#7a1f35", pants: "#1f2a4a", skirt: true, shoes: "#f4f1ea", sole: "#c9c3b8", blush: true };
+export const GAROTA: PaperLook = { mulher: "jovem", skin: "#f3d2b6", hair: "#6b4226", hairStyle: "coque", shirt: "#7a1f35", pants: "#1f2a4a", skirt: true, shoes: "#f4f1ea", sole: "#c9c3b8", blush: true };

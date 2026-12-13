@@ -8,8 +8,8 @@ export const CAIQUE_CORDA: Look25 = { ...CAIQUE, corda: "#ffc933" };
 /** o instinto desperto (ficção): cabelo e olhos claros. Desenho nosso, não copia personagem nenhum */
 export const CAIQUE_DESPERTO: Look25 = { ...CAIQUE_CORDA, hair: "#dfe6f2", iris: "#8fe8ff", irisGlow: true };
 /** Dona Lu, a mãe: coque, vestido magenta, o chinelo mais temido do bairro */
-export const DONA_LU: Look25 = { skin: "#9a5f3c", hair: "#3a2018", hairStyle: "coque", shirt: "#c2417a", pants: "#c2417a", skirt: true, shoes: "#2f7fd6", sole: "#f4f1ea", chinelo: true, argola: "#ffcf4a", iris: "#3a2116", anat: { musculo: 0.35, fem: true } };
+export const DONA_LU: Look25 = { mulher: "adulta", skin: "#9a5f3c", hair: "#3a2018", hairStyle: "coque", shirt: "#c2417a", pants: "#c2417a", skirt: true, shoes: "#2f7fd6", sole: "#f4f1ea", chinelo: true, argola: "#ffcf4a", iris: "#3a2116", anat: { musculo: 0.35, fem: true } };
 /** com um chinelo na mão: um pé fica descalço */
 export const DONA_LU_ARMADA: Look25 = { ...DONA_LU, descalco: 1 };
 /** Vó Dita, 70 anos, mestra de capoeira: toda de branco, coque prateado, corda branca */
-export const VO_DITA: Look25 = { skin: "#7f4b30", hair: "#d9d6d2", hairStyle: "coque", shirt: "#fbf8f0", pants: "#f4efe2", skirt: true, shoes: "#b98a4a", sole: "#f4f1ea", chinelo: true, argola: "#e8dcc0", rugas: true, corda: "#e8dcc0", iris: "#3a2116", anat: { musculo: 0.2, fem: true } };
+export const VO_DITA: Look25 = { mulher: "adulta", skin: "#7f4b30", hair: "#d9d6d2", hairStyle: "coque", shirt: "#fbf8f0", pants: "#f4efe2", skirt: true, shoes: "#b98a4a", sole: "#f4f1ea", chinelo: true, argola: "#e8dcc0", rugas: true, corda: "#e8dcc0", iris: "#3a2116", anat: { musculo: 0.2, fem: true } };

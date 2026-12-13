@@ -211,7 +211,7 @@ export const linhaRosto = (chaves: ChaveRosto[], f: number): Rosto => {
 
 // ---- desenho ---------------------------------------------------------------------------------------------------------------
 const FACE = "#1b1420", BOCA_DENTRO = "#3a1620", LINGUA = "#e9808a";
-export type RostoLook = { skin: string; hair: string; iris?: string; irisGlow?: boolean; browCol?: string; sobrancelha?: "grossa" | "fina" | "unida" | "grisalha"; blushCol?: string; lip?: string };
+export type RostoLook = { skin: string; hair: string; iris?: string; irisGlow?: boolean; browCol?: string; sobrancelha?: "grossa" | "fina" | "unida" | "grisalha"; blushCol?: string; lip?: string; /** mulher: olho um pouco maior, cílios, sobrancelha fina em arco e lábio com cor */ cilios?: boolean };
 const heart = (x: number, y: number, r: number): P2[] => {
   const pts: P2[] = [];
   for (let i = 0; i <= 40; i++) { const a = (i / 40) * Math.PI * 2; pts.push([x + r * 0.95 * Math.pow(Math.sin(a), 3), y - r * (0.8 * Math.cos(a) - 0.3 * Math.cos(2 * a) - 0.12 * Math.cos(3 * a) - 0.05 * Math.cos(4 * a)) - r * 0.1]); }
@@ -262,12 +262,13 @@ export const desenhaRosto = (p: Pen, L: RostoLook, F: Rosto, hx: number, hy0: nu
   for (const s of [-1, 1]) {
     const i = s < 0 ? 0 : 1, farEye = t * s < -0.3;
     if (farEye && at > 0.7) continue;
-    const k = farEye ? 1 - 0.45 * at : 1, X = fx + s * 27 * (1 - 0.35 * at), Y = hy - 4, r = 14;
-    const up = clamp(F.lidUp[i] * (1 - blink), 0, 1.5), low = clamp(F.lidLow[i], 0, 1);
-    const big = Math.max(1, up), rx = r * k * (1 + (big - 1) * 0.4), ry = r * big;
+    const k = farEye ? 1 - 0.45 * at : 1, X = fx + s * 27 * (1 - 0.35 * at), Y = hy - 4, r = L.cilios ? 15.5 : 14;
+    const pisca = L.cilios ? blink : 0, up = pisca > 0.75 ? 0 : clamp(F.lidUp[i] * (1 - (L.cilios ? 0 : blink)), 0, 1.5), low = clamp(F.lidLow[i], 0, 1);
+    const big = Math.max(1, up), rx = r * k * (1 + (big - 1) * 0.4), ry = r * big * (1 - 0.85 * pisca);
     let forma = F.eye[i];
     if (forma === "normal" && up < 0.12) forma = low > 0.4 ? "feliz" : "fechado";
-    const w = 4.5;
+    const w = 4.5, cilio = () => { if (L.cilios) for (const [a, l] of [[-30, 8], [-56, 7]]) { const c = Math.cos(rad(a)), q = Math.sin(rad(a)); line(p, [[X + s * (rx - 1) * c, Y + (r - 1) * q], [X + s * (rx + l * k) * c, Y + (r + l) * q - 2]], 3.4, FACE); } };
+    if (forma === "feliz" || forma === "fechado" || forma === "linha") { if (L.cilios) line(p, [[X + s * rx * 0.9, Y + 1], [X + s * (rx + 6), Y - 4]], 3.4, FACE); }
     if (forma === "feliz") { line(p, bend([X - rx, Y + 4], [X, Y - 9], [X + rx, Y + 4], 6), w, FACE); continue; }
     if (forma === "fechado") { line(p, bend([X - rx, Y - 1], [X, Y + 6], [X + rx, Y - 1], 6), w, FACE); continue; }
     if (forma === "linha") { line(p, [[X - rx, Y], [X + rx, Y]], w, FACE); continue; }
@@ -306,6 +307,7 @@ export const desenhaRosto = (p: Pen, L: RostoLook, F: Rosto, hx: number, hy0: nu
       }
     });
     p.g.save(); p.path(eye, true); p.g.strokeStyle = FACE; p.g.lineWidth = 3.2; p.g.stroke(); p.g.restore();
+    if (L.cilios) { line(p, ellP(X, Y, rx, ry, 0, 16, 195, 345), 5, FACE); cilio(); }
   }
   // sobrancelhas
   const estilo = L.sobrancelha ?? "grossa";
@@ -316,10 +318,10 @@ export const desenhaRosto = (p: Pen, L: RostoLook, F: Rosto, hx: number, hy0: nu
     const i = s < 0 ? 0 : 1;
     if (t * s < -0.3 && at > 0.7) continue;
     const k = t * s < -0.3 ? 1 - 0.45 * at : 1, X = fx + s * 27 * (1 - 0.35 * at);
-    const y0 = hy - 30 - Math.max(0, Math.max(F.lidUp[i], 1) - 1) * 8;
+    const y0 = hy - (L.cilios ? 29 : 30) - Math.max(0, Math.max(F.lidUp[i], 1) - 1) * 8;
     const pin: P2 = [X - s * (4 + F.browX * 9) * k, y0 - F.browIn[i] * 10];
     const pout: P2 = [X + s * 16 * k, y0 - F.browOut[i] * 8];
-    const mid: P2 = [(pin[0] + pout[0]) / 2, (pin[1] + pout[1]) / 2 - F.browCurve * 5];
+    const mid: P2 = [(pin[0] + pout[0]) / 2, (pin[1] + pout[1]) / 2 - F.browCurve * 5 - (L.cilios ? 4 : 0)];
     traco(p, bend(pin, mid, pout, 6), bw, bc, 0.7);
     inners.push(pin);
   }
@@ -344,6 +346,9 @@ export const desenhaBoca = (p: Pen, L: RostoLook, F: Rosto, mx: number, my: numb
     });
     p.g.save(); p.path(m, true); p.g.strokeStyle = FACE; p.g.lineWidth = 3.2; p.g.lineJoin = "round"; p.g.stroke(); p.g.restore();
   };
+  if (L.cilios && L.lip && open <= 0.15 && (F.mouthShape === "line" || F.mouthShape === "smile")) { // lábios: um pouco mais cheios embaixo
+    const m = mw * 0.62, k = F.mouthShape === "smile" ? 5 : 1, y = my + avg * 1.5; p.poly([...bend([mx - m, y - 1], [mx - m * 0.35, y - 5 + k * 0.3], [mx, y - 2 + k * 0.4], 5), ...bend([mx, y - 2 + k * 0.4], [mx + m * 0.35, y - 5 + k * 0.3], [mx + m, y - 1], 5), ...bend([mx + m, y - 1], [mx, y + 10 + k], [mx - m, y - 1], 8)], L.lip, 0);
+  }
   switch (F.mouthShape) {
     case "line":
       if (open > 0.12) aberta(bend(pl, [mx, my - 1 - avg * 3], pr, 8), bend(pr, [mx, my + 6 + 16 * open], pl, 8));

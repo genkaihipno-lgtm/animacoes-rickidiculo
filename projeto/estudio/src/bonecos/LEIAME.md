@@ -215,3 +215,9 @@ corpo do outro (ou punhos se encontrando), ninguém cortado na tela (fora dos pl
 
 ### Girar, pegar objeto e ver de todos os lados (anatomia ligada)
 `turn` de -2 a 2 (0 frente, ±1 de lado, ±2 de costas). Pose comum de lado sai em 3/4; para perfil de verdade, `perfil: true`. Os olhos têm sempre o mesmo tamanho. Objetos da lista `SEGURA` ficam dentro da mão. Página para conferir: `projeto/estudio-de-poses/index.html`, montada com `estudioDePoses.ts` (o comando está no topo do arquivo).
+
+### Segurar, pegar e colocar (anatomia ligada)
+- Só pôr `propR: "xicara"` já dá a pegada e a postura certas (tabela `PEGADAS`, 16 objetos, em `pegadas.ts`). Objeto novo entra lá primeiro.
+- `pegarColocar(f, { prop, de, para, segura, peso })` (`pegar.ts`) devolve a pose de cada quadro. Não alcança o chão: abaixar antes.
+- Personagem mulher: `mulher: "adulta"` ou `"jovem"` (só o rosto, para menina e adolescente).
+- Teste: `Pegar2D`. Guia: `projeto/pesquisas/Como segurar objetos.md`.

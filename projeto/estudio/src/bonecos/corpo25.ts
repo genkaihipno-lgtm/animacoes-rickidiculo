@@ -12,7 +12,8 @@ import { P2, clamp, contorno, lerp, line, rad, sombraAnime, weave } from "./pape
 import { M, casca, oval, type Corpo25, type Look25, type Pose25, type Pt } from "./papel25";
 
 /** musculo 0 = criança magrinha, 0.4 = adolescente que treina, 1 = lutador. fem = ombro menor, cintura fina, quadril maior */
-export type Corpo = { musculo?: number; fem?: boolean; cabeca?: number };
+/** busto: 0..1, só em mulher adulta (crianças e adolescentes ficam sem) */
+export type Corpo = { musculo?: number; fem?: boolean; cabeca?: number; busto?: number };
 type V = THREE.Vector3;
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 /** uma bola da corrente: centro no mundo e raio em unidades de papel */
@@ -61,7 +62,7 @@ export const traz = (x: Ctx, v: V): P2 => { const q = x.pj(v); return [q.x, q.y]
 // ---- braço inteiro, do ombro à ponta dos dedos ---------------------------------------------------------------------------------
 const DEDOS = [39, 43, 40, 32];
 /** i = 0 esquerda da tela, 1 direita. Devolve o que desenhar e a que distância (o braço é um item só na fila) */
-export const bracoAnat = (x: Ctx, L: Look25, P: Pose25, C: Corpo25, i: 0 | 1, pele: string, metal: boolean, manga?: () => void, o: { /** para onde a palma olha */ n?: V; /** ombro nu: o risco some no encontro com o tronco */ solto?: boolean; /** roupa de manga comprida por cima */ roupa?: () => void } = {}) => {
+export const bracoAnat = (x: Ctx, L: Look25, P: Pose25, C: Corpo25, i: 0 | 1, pele: string, metal: boolean, manga?: () => void, o: { /** para onde a palma olha */ n?: V; /** ombro nu: o risco some no encontro com o tronco */ solto?: boolean; /** roupa de manga comprida por cima */ roupa?: () => void; /** fechamento de cada dedo (indicador ao mindinho) e do polegar, 0..1 */ dedos?: number[]; polegar?: number } = {}) => {
   const m = L.anat!.musculo ?? 0.4, s = i ? 1 : -1, fem = L.anat!.fem ? 0.88 : 1, S = C.ombro[i], E = C.cotovelo[i], W = C.punho[i], tam = (i ? P.rTam : P.lTam) * (L.anat!.fem ? 1 : 1.06);
   const fora = E.clone().sub(S.clone().lerp(W, 0.5)); if (fora.lengthSq() < 1e-7) fora.copy(C.peito.Z).negate(); fora.normalize(); // lado do tríceps; o bíceps fica do outro
   const e = (tam - 1) * 0.5 + 1, dS = x.pj(S).d, dE = x.pj(E).d, dW = x.pj(W).d;
@@ -102,12 +103,12 @@ export const bracoAnat = (x: Ctx, L: Look25, P: Pose25, C: Corpo25, i: 0 | 1, pe
     } },
   ];
   for (let k = 0; k < 4; k++) { // dedos: três ossos cada, dobrando para o lado da palma
-    const f = k ? fe : fe * (1 - ap), off = 13.8 - k * 9.2, abre = rad((off / 13.8) * 11 * (1 - f)), L0 = DEDOS[k], dl = d.clone().multiplyScalar(Math.cos(abre)).addScaledVector(w, Math.sin(abre));
+    const f = o.dedos ? o.dedos[k] : k ? fe : fe * (1 - ap), off = 13.8 - k * 9.2, abre = rad((off / 13.8) * 11 * (1 - f)), L0 = DEDOS[k], dl = d.clone().multiplyScalar(Math.cos(abre)).addScaledVector(w, Math.sin(abre));
     const a1 = rad(lerp(7 + k * 3, 80, f)), a2 = a1 + rad(lerp(12 + k * 3, 106, f)), a3 = a2 + rad(lerp(8, 62, f)), anda = (o: V, a: number, q: number) => o.clone().addScaledVector(dl, Math.cos(a) * q * tam * M).addScaledVector(n, Math.sin(a) * q * tam * M);
     const p0 = at(k === 3 ? 35 : 38.5, off, 0), p1 = anda(p0, a1, L0 * 0.45), p2 = anda(p1, a2, L0 * 0.31), p3 = anda(p2, a3, L0 * 0.2), gr = k === 3 ? 0.88 : 1;
     ms.push({ d: (x.pj(p1).d + x.pj(p2).d) / 2 - 0.003, cor: cA, fio: 0.62, ...pecas(x, [[[p0, R(7.4 * gr)], [p1, R(6.9 * gr)], [p2, R(6.1 * gr)], [p3, R(5 * gr)]]]), some: f > 0.6 ? undefined : someEm(x, x.pj(p0), 5 * tam, 15 * tam, linhaA) });
   }
-  const t = (a: [number, number, number], b: [number, number, number]) => at(lerp(a[0], b[0], fe), lerp(a[1], b[1], fe), lerp(a[2], b[2], fe)), q1 = t([23, 22, 8], [21, 21, 14]), q2 = t([37, 29, 10], [33, 11, 24]), q3 = t([48, 31, 10], [35, -3, 25]);
+  const t = (a: [number, number, number], b: [number, number, number]) => { const h = o.polegar ?? fe; return at(lerp(a[0], b[0], h), lerp(a[1], b[1], h), lerp(a[2], b[2], h)); }, q1 = t([23, 22, 8], [21, 21, 14]), q2 = t([37, 29, 10], [33, 11, 24]), q3 = t([48, 31, 10], [35, -3, 25]);
   ms.push({ d: x.pj(q2).d - 0.006, cor: cA, fio: 0.75, ...pecas(x, [[[at(11, 11, 5), R(9.2)], [q1, R(8.2)], [q2, R(7.2)], [q3, R(5.8)]]]), some: someEm(x, x.pj(at(12, 11, 5)), 9 * tam, 19 * tam, linhaA) });
   return { d: Math.min((dS + dE) / 2, (dE + dW) / 2, knuckle.d + 0.02), dBraco: (dS + dE) / 2, pinta: (parte: 0 | 1 | 2 = 0) => membro(x, parte === 1 ? ms.slice(0, 1) : parte === 2 ? ms.slice(1) : ms, { parte: parte > 0 }) };
 };
@@ -210,10 +211,14 @@ export const troncoAnat = (x: Ctx, L: Look25, P: Pose25, C: Corpo25, t: P2[], em
   if (f > 0.05) { // sombra embaixo do peitoral e cunhas de pano saindo da axila e da cintura
     const z = 52;
     for (const s of [-1, 1]) {
-      forma([[176, s * 10, z + 4], [168, s * 44, z - 2], [178, s * 84, 24], [160, s * 76, 30], [154, s * 46, z - 4], [162, s * 18, z + 2]], f * (0.12 + 0.6 * m * m));
+      if (L.anat!.busto === undefined) forma([[176, s * 10, z + 4], [168, s * 44, z - 2], [178, s * 84, 24], [160, s * 76, 30], [154, s * 46, z - 4], [162, s * 18, z + 2]], f * (0.12 + 0.6 * m * m));
       forma([[78, s * 70, 14], [62, s * 24, z - 4], [54, s * 70, 14]], f * 0.5); forma([[46, s * 72, 14], [36, s * 36, z - 6], [26, s * 76, 12]], f * 0.45);
     }
-    risca([[206, 0, z - 6], [170, 0, z + 4]], 2.6, contorno(c), f * 0.5 * m);
+    const bu = L.anat!.busto ?? 0; if (bu > 0) for (const s of [-1, 1]) { // busto: sombra macia embaixo, pano que cai dali e o repuxado saindo da axila
+      forma([[158, s * 12, z + 8], [146, s * 24, z + 6], [142, s * 42, z + 2], [147, s * 60, z - 8], [160, s * 70, 30], [152, s * 56, z - 4], [149, s * 40, z + 4], [152, s * 24, z + 8]], f * (0.35 + 0.4 * bu));
+      forma([[144, s * 46, z], [112, s * 44, z - 4], [144, s * 38, z]], f * 0.4 * bu); forma([[186, s * 78, 20], [174, s * 56, z - 6], [180, s * 78, 20]], f * 0.5 * bu);
+    }
+    if (!bu) risca([[206, 0, z - 6], [170, 0, z + 4]], 2.6, contorno(c), f * 0.5 * m);
   }
   if (cst > 0.05) { // costas: omoplatas, coluna e as dobras da cintura
     const z = -50;
