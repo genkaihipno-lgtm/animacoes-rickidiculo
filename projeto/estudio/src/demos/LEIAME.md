@@ -24,6 +24,9 @@ A base é a pesquisa em `reports/Demonstrações científicas em animação.md`.
 - `efeitos3d.ts`: efeitos three.js. Tem material que brilha com o bloom (`materialBrilho`, cor acima de 1 e `toneMapped: false`) e `halo`.
   Também tem `particulas` (nuvem, fluxo, explosão, surgir, calor; a posição vem da fórmula no shader, então cada quadro só depende do número dele) e fitas para ondas e raios.
   Completam o arquivo os geradores `pontosOndaPresa`, `pontosOndaLivre` e `pontosRaio`, mais `seta3d` e `paraTela` (ponto 3D para pixel, para prender rótulos 2D no 3D).
+- `DemoMola.tsx` + `molaCena.ts`: **modelo atual** (13/12/2026), com as receitas de `projeto/pesquisas/Demonstrações que despertam curiosidade.md`.
+  A mola que fica parada no ar, no campinho do Ivou, com física, câmera, bonecos e lupa saindo da mesma conta (composição `DemoMola`, 26 s; `DemoMolaRascunho` é sem o fundo, ~2 min).
+  Para prender objeto na mão: as juntas do `paperHuman` vêm antes da redução `PAPER_K`; a função `boneco` de `molaCena.ts` já corrige.
 - `DemoCasimir.tsx`: cena de teste com tudo junto (composição `DemoCasimir`, 16 s).
 
 ## Regras

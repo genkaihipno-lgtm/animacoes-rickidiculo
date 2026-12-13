@@ -18,6 +18,7 @@ import { Ivou5, IVOU5_FRAMES } from "./videos/ivou5/Ivou5";
 import { PasseioIvou, PASSEIO_FRAMES } from "./mundos/ivou/Passeio";
 import { FolhaExpressoes, EXPR_W, EXPR_H, FolhaAparencias, AP_W, AP_H, FolhaMateriais, MAT_W, MAT_H, FolhaObjetos, OBJ_W, OBJ_H, FolhaAnatomia, ANAT_W, ANAT_H, DemoAcoes, DEMO_W, DEMO_H, DEMO_FRAMES } from "./bonecos/Folha";
 import { DemoCasimir, CASIMIR_FRAMES } from "./demos/DemoCasimir";
+import { DemoMola, DemoMolaRascunho, MOLA_FRAMES } from "./demos/DemoMola";
 import { Sonda } from "./bonecos/Sonda";
 import { FolhaAcoesPlus, PLUS_W, PLUS_H, DemoAcoesPlus, PLUSV_W, PLUSV_H, PLUSV_FRAMES } from "./bonecos/FolhaPlus";
 import { FolhaScifi, SCIFI_W, SCIFI_H } from "./bonecos/FolhaScifi";
@@ -53,6 +54,8 @@ export const Root: React.FC = () => (
     <Composition id="LutaTeste" component={LutaTeste} durationInFrames={LUTA_V_FRAMES} fps={30} width={LUTA_V_W} height={LUTA_V_H} />
     <Composition id="LutaTesteRevisao" component={LutaTesteRevisao} durationInFrames={1} fps={30} width={LUTA_V_W} height={LUTA_V_H} />
     <Composition id="DemoCasimir" component={DemoCasimir} durationInFrames={CASIMIR_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="DemoMola" component={DemoMola} durationInFrames={MOLA_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="DemoMolaRascunho" component={DemoMolaRascunho} durationInFrames={MOLA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="BonecosDemo" component={DemoAcoes} durationInFrames={DEMO_FRAMES} fps={30} width={DEMO_W} height={DEMO_H} />
     <Composition id="Microondas" component={Microondas} durationInFrames={MICRO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="BonecosScifi" component={FolhaScifi} durationInFrames={1} fps={30} width={SCIFI_W} height={SCIFI_H} />

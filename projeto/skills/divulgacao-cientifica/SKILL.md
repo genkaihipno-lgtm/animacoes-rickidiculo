@@ -54,6 +54,14 @@ Meta: qualquer pessoa entende de primeira, sem pausar e só ouvindo (muita gente
 - Mito na tela marcado como errado (X vermelho, carimbo) e menor que o fato [C].
 - Meta-análise recente: efeito geral mais modesto (g = 0,37), maior em STEM e para aplicar do que para decorar.
 
+## 2b. Demonstração que desperta curiosidade (pesquisa 13/12/2026)
+Guia completo com fontes: `projeto/pesquisas/Demonstrações que despertam curiosidade.md`. Exemplo pronto: `estudio/src/demos/DemoMola.tsx`.
+- Dopamina é mais "quero saber" do que prazer: criar a vontade, segurar e **pagar** com surpresa. Nunca prometer na tela que algo "libera dopamina".
+- Objeto que todo mundo conhece fazendo algo esquisito, em que a maioria erra **com certeza** (curiosidade é máxima no "quase sei").
+- Ordem (~25 s): cena já em andamento com a pergunta → aposta de 3 opções (um personagem erra com o corpo) → segura, o som some → passa **rápido demais** em velocidade real → volta em câmera lenta com **régua parada**, um número e a resposta acendendo → o porquê com **causa de rosto** e duas cores (quem já sabe / quem não sabe) → piada que nasce da física → pergunta nova trocando **uma coisa só**, com quadro parecido com o primeiro.
+- No instante do resultado só uma coisa se mexe. Enfeite fora do assunto piora o aprendizado (58 estudos).
+- Câmera lenta mostra quantas vezes é mais lenta, com o número certo. A pergunta final tem resposta no comentário fixado ou na próxima parte.
+
 ## 3. Números
 - **Contagem, nunca só porcentagem**: "10 em cada 1.000" subiu acertos de 16% para 46%; ginecologistas de 21% para 87% (Gigerenzer) [A/B]. Visual: grade de 100 ou 1.000 bonequinhos (gráfico bonito de juros não corrigiu o viés exponencial).
 - Risco absoluto junto do relativo ("+18%" de câncer com carne processada = ~7,9% → 9,3% na vida). Mortalidade em vez de sobrevida.
