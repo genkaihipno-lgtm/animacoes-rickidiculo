@@ -43,6 +43,11 @@ Esta pasta guarda os projetos de vídeos animados do TikTok (perfil **@Rickidicu
     - **Mudança que a história fez continua nas partes seguintes**, até a história desfazer. Por exemplo: parede quebrada, sala reformada, invenção nova no laboratório, a moeda do bairro nas lojas.
     - **Onde registrar:** no próprio mundo, por um estado ligado ao número da parte (ex.: `estado.parte >= 6`), para as partes antigas continuarem renderizando como eram. Anote no LEIAME do mundo o que entrou em cada parte.
     - **Antes de produzir:** confira se o mundo já tem tudo o que o roteiro usa e acrescente o que faltar. Lugar novo é sempre acrescentado no mundo, nunca montado avulso na cena.
+19. Pedido de 13/12/2026: **caprichar nos frames em toda animação, principalmente nas lutas**. Vale para todo vídeo novo:
+    - Vídeo a **60 quadros por segundo** (`emQ` de `projeto/estudio/src/bonecos/luta60.ts` mantém os tempos antigos). Nunca usar `passo: 2`.
+    - Ações emendadas (`emTempo`), com molas e rastro (`lutador`). A pausa do golpe é câmera lenta (`tempoGolpe`), nunca quadro congelado. Os dois lutadores agem o tempo todo.
+    - Golpe encosta de verdade e ninguém atravessa ninguém (`acertar`).
+    - Antes de enviar: medir com `projeto/estudio/scripts/medir-fluidez.py` (menos de 5% de quadros parados na luta) e olhar quadros seguidos. Guia: `projeto/pesquisas/Fluidez e quadros.md`.
 
 ## Notebook
 Windows, GPU integrada Intel UHD Graphics (o render 3D é lento: prefira renderizar em blocos).
