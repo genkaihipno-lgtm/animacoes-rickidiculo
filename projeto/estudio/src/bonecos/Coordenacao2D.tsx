@@ -42,14 +42,14 @@ export const Coordenacao2D: React.FC = () => {
     } else if (f < C3) {
       const q = f - C2; texto(g, "Coordenação", "olho → cabeça → corpo → braço → mão");
       // anda 2,6 m, freia e para na frente da mesa
-      const D = 1.15, T = 50, u = clamp(q / T, 0, 1), dist = D * (u < 0.7 ? (u / 0.7) * 0.82 : 0.82 + 0.18 * (1 - (1 - (u - 0.7) / 0.3) ** 2)), forca = 1 - sino((q - 32) / 18), x = 285 - (D - dist) * 600;
+      const D = 1.15, T = 50, u = clamp(q / T, 0, 1), dist = D * (u < 0.7 ? (u / 0.7) * 0.82 : 0.82 + 0.18 * (1 - (1 - (u - 0.7) / 0.3) ** 2)), forca = 1 - sino((q - 32) / 18), x = 435 - (D - dist) * 600;
       const para = sino((q - 34) / 18), c: Pegar = { prop: "xicara", lado: 1, de: [474, 552], inicio: 64, segura: 50, para: [474, 552] }, pg = pegarColocar(q, c), my = 1440 - (975 - 578) * 0.86 * 1.22;
       const casa: PaperPose = { ...pose("parado"), turn: 0.7, face: CALMO }, anda = { ...pose("parado"), ...andarSolto(dist, "normal", 1, { forca, acel: q < 34 ? 0 : -Math.sin(Math.PI * clamp((q - 34) / 18, 0, 1)) }), face: CALMO } as PaperPose;
       const vira = coordenar({ ...casa }, [{ f: 222, dur: 10, pose: { turn: 0.1, armL: [38, 128], handL: "open", face: "alegria" }, olhar: [0, 0] }, { f: 231, pose: { turn: 0.1, armL: [148, 22], handL: "open", face: "alegria" }, olhar: [0, 0] }, ...[236, 244, 252].map((F, i) => ({ f: F, dur: 8, pose: { turn: 0.1, armL: [i % 2 ? 140 : 156, i % 2 ? 34 : -6] as [number, number], handL: "open" as const, face: "alegria" as const } }))], q);
       const p = q < 54 ? misturaPose(anda, casa, para) : q < 208 ? { ...casa, anat: undefined, ...pg.pose } : vira;
       boneco(g, IV, comVida(p, f, 3), x, 1440, 1.22);
-      const solta = q < 54 || q >= 208; if (solta) { g.save(); g.translate(285, 1440); g.scale(1.22 * 0.86, 1.22 * 0.86); g.translate(-300, -975); desenhaObjeto(new Pen(g), "xicara", [474, 552], 0, 1, (-125 * Math.PI) / 180, { fase: f / 30, at: 0.7 }); g.restore(); }
-      g.fillStyle = "#7a4f2c"; for (const X of [475, 735]) g.fillRect(X, my, 24, 1440 - my); g.fillStyle = "#a36d3f"; g.fillRect(425, my, 390, 30); g.fillStyle = "#8a5a34"; g.fillRect(425, my + 24, 390, 8);
+      const solta = q < 54 || q >= 208; if (solta) { g.save(); g.translate(435, 1440); g.scale(1.22 * 0.86, 1.22 * 0.86); g.translate(-300, -975); desenhaObjeto(new Pen(g), "xicara", [474, 552], 0, 1, (-125 * Math.PI) / 180, { fase: f / 30, at: 0.7 }); g.restore(); }
+      g.fillStyle = "#7a4f2c"; for (const X of [625, 885]) g.fillRect(X, my, 24, 1440 - my); g.fillStyle = "#a36d3f"; g.fillRect(575, my, 390, 30); g.fillStyle = "#8a5a34"; g.fillRect(575, my + 24, 390, 8);
       const n = ["andando", "freando", "os olhos acham a xícara", "o corpo se prepara e a mão sai", "sente o peso", "os olhos escolhem o lugar", "solta", "tchau"][q < 32 ? 0 : q < 60 ? 1 : q < 72 ? 2 : q < 90 ? 3 : q < 132 ? 4 : q < 180 ? 5 : q < 214 ? 6 : 7]; g.fillStyle = "#0d3d44"; g.font = "700 44px 'Segoe UI', Arial"; g.fillText(n, 540, 1540);
     } else {
       const q = f - C3; texto(g, "Figurantes com vida", q < 200 ? "cada um com o seu jeito e o seu tique" : q < 318 ? "PÁ! Cada um reage na sua hora" : "era só um balão...");
