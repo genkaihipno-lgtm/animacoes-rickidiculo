@@ -13,8 +13,8 @@ import { MundoIvou, loadKit, Kit } from "../mundos/ivou/mundo";
 import { Cam3, Luz3, MODO, PERTO, REVISAO_SCIFI, SC_FRAMES, SC_H, SC_W, camDe, desenharCena, luzesDe, planoEm } from "./lutaScifiCena";
 
 /** o mundo do Ivou com contorno, desfoque e brilho. Reaproveitado por outros testes (Giro25) */
-export type Cenario = { cam: (f: number) => Cam3; luzes?: (f: number) => Luz3[]; desfoque?: (f: number) => number; horario: "dia" | "tarde" | "noite" };
-export const MundoFundo: React.FC<{ kit: Kit } & Cenario> = ({ kit, cam: camera25, luzes, desfoque, horario }) => {
+export type Cenario = { cam: (f: number) => Cam3; luzes?: (f: number) => Luz3[]; desfoque?: (f: number) => number; horario: "dia" | "tarde" | "noite"; /** quadro -> segundos (vídeo a 60 quadros: f / 60) */ tempo?: (f: number) => number };
+export const MundoFundo: React.FC<{ kit: Kit } & Cenario> = ({ kit, cam: camera25, luzes, desfoque, horario, tempo }) => {
   const f = useCurrentFrame(), { camera, scene } = useThree(), gl = useThree((s) => s.gl), size = useThree((s) => s.size);
   const mundo = useMemo(() => new MundoIvou(kit), [kit]);
   const fx = useMemo(() => ({
@@ -41,7 +41,7 @@ export const MundoFundo: React.FC<{ kit: Kit } & Cenario> = ({ kit, cam: camera2
     composer.render(dt);
   }, 1);
   const cam = camera as THREE.PerspectiveCamera, c = camera25(f), dir = new THREE.Vector3();
-  mundo.update(cam, c, f / 30, [], [], { horario, portaLan: 0 });
+  mundo.update(cam, c, tempo ? tempo(f) : f / 30, [], [], { horario, portaLan: 0 });
   noInkFallback(mundo.root);
   acenderGolpe(cam, luzes?.(f) ?? []);
   cam.getWorldDirection(dir);

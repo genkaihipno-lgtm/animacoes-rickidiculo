@@ -3,6 +3,10 @@ import { Pegar2D, PEGAR2D_DUR } from "./bonecos/Pegar2D";
 import { Coordenacao2D, COORD2D_DUR } from "./bonecos/Coordenacao2D";
 import { EstilosPoderes2D, ESTILOS2D_DUR } from "./bonecos/EstilosPoderes2D";
 import { TecnicasFluidas, FLUIDAS_DUR } from "./bonecos/TecnicasFluidas";
+import { Folha25Estilos } from "./bonecos/Folha25Estilos";
+import { Luta25Fluida, Luta25FluidaFolha } from "./bonecos/Luta25Fluida";
+import { L25F_DUR } from "./bonecos/luta25FluidaCena";
+import { Desfile25, DESF25_DUR } from "./bonecos/Desfile25";
 import { CenaTeste, CenaTesteRevisao, CENA_W, CENA_H, CENA_FRAMES } from "./bonecos/CenaTeste";
 import { FolhaLuta, LUTA_W, LUTA_H } from "./bonecos/FolhaLuta";
 import { LutaTeste, LutaTesteRevisao, LUTA_V_W, LUTA_V_H, LUTA_V_FRAMES } from "./bonecos/LutaTeste";
@@ -72,6 +76,10 @@ export const Root: React.FC = () => (
     <Composition id="Coordenacao2D" component={Coordenacao2D} durationInFrames={COORD2D_DUR} fps={30} width={1080} height={1920} />
     <Composition id="EstilosPoderes2D" component={EstilosPoderes2D} durationInFrames={ESTILOS2D_DUR} fps={30} width={1080} height={1920} />
     <Composition id="TecnicasFluidas" component={TecnicasFluidas} durationInFrames={FLUIDAS_DUR} fps={60} width={1080} height={1920} />
+    <Composition id="Folha25Estilos" component={Folha25Estilos} durationInFrames={1} fps={30} width={3120} height={1920} />
+    <Composition id="Luta25Fluida" component={Luta25Fluida} durationInFrames={L25F_DUR} fps={60} width={1080} height={1920} />
+    <Composition id="Luta25FluidaFolha" component={Luta25FluidaFolha} durationInFrames={1} fps={30} width={2640} height={1564} />
+    <Composition id="Desfile25" component={Desfile25} durationInFrames={DESF25_DUR} fps={60} width={1080} height={1920} />
     <Composition id="Pegar2D" component={Pegar2D} durationInFrames={PEGAR2D_DUR} fps={30} width={1080} height={1920} />
     <Composition id="Volta2D" component={Volta2D} durationInFrames={VOLTA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Anatomia2D" component={Anatomia2D} durationInFrames={1} fps={30} width={2160} height={900} />

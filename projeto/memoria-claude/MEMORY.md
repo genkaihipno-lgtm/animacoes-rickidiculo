@@ -7,7 +7,7 @@
 - [Mundo próprio por personagem](mundo-proprio-por-personagem.md) — regra 09/12: cada série tem seu mundo reaproveitado (modelo: mundos/ivou); falta o do Davi
 - [Lutas sci-fi (ref5)](lutas-scifi-ref5.md) — estudo de 12/12, efeitos prontos em efeitosScifi.ts e luta de teste de 12 s
 - [Movimento fluido dos bonecos](movimento-fluido-bonecos.md) — regra 19: TODO vídeo a 60 quadros por segundo com luta60.ts, nunca passo 2; medir e conferir quadros seguidos
-- [Boneco 2.5D](boneco-25d.md) — SÓ em cenas de luta (decisão dele, 13/12); papel recortado com esqueleto 3D; Ivou e Davi prontos em teste (13/12), luta sci-fi refeita com eles; ações antigas passam pela ponte25.ts
+- [Boneco 2.5D](boneco-25d.md) — SÓ em cenas de luta (decisão dele, 13/12); papel recortado com esqueleto 3D; Ivou e Davi prontos em teste (13/12), agora com tudo do 2D (roupas, corpos, objetos, tiques, poderes, 60 quadros); melhoria nova no 2D vem junto para o 2.5D
 - [Demonstrações que despertam curiosidade](demonstracoes-curiosidade.md) — pedido de 13/12: receita com fontes + teste da mola (DemoMola), modelo para as próximas
 - [Demonstrações explicadas](demonstracoes-explicadas.md) — pedido de 13/12: objetiva, passo a passo, por dentro e com o porquê; exemplo DemoSoco
 - [Instinto Superior (Caíque)](instinto-superior-caique.md) — vídeo novo com o Caíque, Dona Lu e Vó Dita, 2.5D em mundo 3D; roteiro v3 (mushin, zoom no corpo) esperando aprovação

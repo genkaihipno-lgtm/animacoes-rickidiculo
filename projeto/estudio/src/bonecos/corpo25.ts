@@ -13,7 +13,8 @@ import { M, casca, oval, type Corpo25, type Look25, type Pose25, type Pt } from 
 
 /** musculo 0 = criança magrinha, 0.4 = adolescente que treina, 1 = lutador. fem = ombro menor, cintura fina, quadril maior */
 /** busto: 0..1, só em mulher adulta (crianças e adolescentes ficam sem) */
-export type Corpo = { musculo?: number; fem?: boolean; cabeca?: number; busto?: number };
+export type Corpo = { musculo?: number; fem?: boolean; cabeca?: number; busto?: number;
+  /** -1 bem magro .. 1 bem gordo: tronco, quadril e barriga (look25 em estilos25.ts preenche) */ peso?: number; /** grossura dos membros (1 = normal) */ gros?: number; /** altura da pessoa (1 = 1,73 m); quem desenha usa telaEscala */ escala?: number; /** calça larga (bombacha) */ largaCalca?: number; /** ombro mais largo ou mais estreito */ ombro?: number };
 type V = THREE.Vector3;
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 /** uma bola da corrente: centro no mundo e raio em unidades de papel */
@@ -62,8 +63,8 @@ export const traz = (x: Ctx, v: V): P2 => { const q = x.pj(v); return [q.x, q.y]
 // ---- braço inteiro, do ombro à ponta dos dedos ---------------------------------------------------------------------------------
 const DEDOS = [39, 43, 40, 32];
 /** i = 0 esquerda da tela, 1 direita. Devolve o que desenhar e a que distância (o braço é um item só na fila) */
-export const bracoAnat = (x: Ctx, L: Look25, P: Pose25, C: Corpo25, i: 0 | 1, pele: string, metal: boolean, manga?: () => void, o: { /** para onde a palma olha */ n?: V; /** ombro nu: o risco some no encontro com o tronco */ solto?: boolean; /** roupa de manga comprida por cima */ roupa?: () => void; /** fechamento de cada dedo (indicador ao mindinho) e do polegar, 0..1 */ dedos?: number[]; polegar?: number } = {}) => {
-  const m = L.anat!.musculo ?? 0.4, s = i ? 1 : -1, fem = L.anat!.fem ? 0.88 : 1, S = C.ombro[i], E = C.cotovelo[i], W = C.punho[i], tam = (i ? P.rTam : P.lTam) * (L.anat!.fem ? 1 : 1.06);
+export const bracoAnat = (x: Ctx, L: Look25, P: Pose25, C: Corpo25, i: 0 | 1, pele: string, metal: boolean, manga?: () => void, o: { /** para onde a palma olha */ n?: V; /** ombro nu: o risco some no encontro com o tronco */ solto?: boolean; /** roupa de manga comprida por cima */ roupa?: () => void; /** fechamento de cada dedo (indicador ao mindinho) e do polegar, 0..1 */ dedos?: number[]; polegar?: number; /** cor da manga comprida (até o pulso) */ manga?: string } = {}) => {
+  const m = L.anat!.musculo ?? 0.4, s = i ? 1 : -1, fem = (L.anat!.fem ? 0.88 : 1) * (L.anat!.gros ?? 1), S = C.ombro[i], E = C.cotovelo[i], W = C.punho[i], tam = (i ? P.rTam : P.lTam) * (L.anat!.fem ? 1 : 1.06);
   const fora = E.clone().sub(S.clone().lerp(W, 0.5)); if (fora.lengthSq() < 1e-7) fora.copy(C.peito.Z).negate(); fora.normalize(); // lado do tríceps; o bíceps fica do outro
   const e = (tam - 1) * 0.5 + 1, dS = x.pj(S).d, dE = x.pj(E).d, dW = x.pj(W).d;
   const cB = x.cor(pele, (dS + dE) / 2, !metal), cA = x.cor(pele, (dE + dW) / 2, !metal), linhaA = contorno(cA);
@@ -110,15 +111,22 @@ export const bracoAnat = (x: Ctx, L: Look25, P: Pose25, C: Corpo25, i: 0 | 1, pe
   }
   const t = (a: [number, number, number], b: [number, number, number]) => { const h = o.polegar ?? fe; return at(lerp(a[0], b[0], h), lerp(a[1], b[1], h), lerp(a[2], b[2], h)); }, q1 = t([23, 22, 8], [21, 21, 14]), q2 = t([37, 29, 10], [33, 11, 24]), q3 = t([48, 31, 10], [35, -3, 25]);
   ms.push({ d: x.pj(q2).d - 0.006, cor: cA, fio: 0.75, ...pecas(x, [[[at(11, 11, 5), R(9.2)], [q1, R(8.2)], [q2, R(7.2)], [q3, R(5.8)]]]), some: someEm(x, x.pj(at(12, 11, 5)), 9 * tam, 19 * tam, linhaA) });
-  return { d: Math.min((dS + dE) / 2, (dE + dW) / 2, knuckle.d + 0.02), dBraco: (dS + dE) / 2, pinta: (parte: 0 | 1 | 2 = 0) => membro(x, parte === 1 ? ms.slice(0, 1) : parte === 2 ? ms.slice(1) : ms, { parte: parte > 0 }) };
+  if (o.manga) { // manga comprida: o pano cobre braço e antebraço; a mão vira uma massa à parte, na cor da pele
+    const sB = x.cor(o.manga, (dS + dE) / 2), sA = x.cor(o.manga, (dE + dW) / 2), mais = (l: Elo[], n: number): Elo[] => l.map(([v, q]) => [v, q + n]), cb = mais(braco, 5), ca: Elo[] = [...mais(ante.slice(0, 4), 5), [ao(E, W, 0.84), r(12.2, 1.4) + 7], [ao(E, W, 0.96), r(12.2, 1.4) + 7]];
+    const a = x.pj(S), b = x.pj(E), q = x.g.createLinearGradient(a.x, a.y, b.x + 0.01, b.y); for (const [u, al] of [[0, "00"], [0.4, "00"], [0.62, "ff"], [0.8, "ff"], [0.95, "00"], [1, "00"]] as [number, string][]) q.addColorStop(u, contorno(sB) + al);
+    ms[0] = { d: ms[0].d, cor: sB, ...emenda(x, cb, [ca[0], ca[1]]), fio0: q, some: q, depois: manga };
+    ms[1] = { d: (dW + knuckle.d) / 2, cor: cA, ...pecas(x, [...palma, [[ao(E, W, 0.9), r(12, 1)], [W.clone(), r(11.8, 1) * e]]]), enfeite: ms[1].enfeite };
+    ms.push({ d: (dE + dW) / 2, cor: sA, ...emenda(x, ca, [cb[3], cb[4]]), some: someEm(x, x.pj(E), 18 + 12 * esti, 36 + 26 * esti, contorno(sA)), enfeite: () => line(x.p, [traz(x, ao(E, W, 0.88, fora, -18)), traz(x, ao(E, W, 0.86)), traz(x, ao(E, W, 0.88, fora, 18))], 2.2 * x.K, sombraAnime(sA)) });
+  }
+  return { ms, at, frente: d, lado: w, palma: n, d: Math.min((dS + dE) / 2, (dE + dW) / 2, knuckle.d + 0.02), dBraco: (dS + dE) / 2, pinta: (parte: 0 | 1 | 2 = 0) => membro(x, parte === 1 ? ms.slice(0, 1) : parte === 2 ? ms.slice(1) : ms, { parte: parte > 0 }) };
 };
 /** manga: mesma massa do tronco. O risco some em cima do ombro e aparece na cava e na barra */
 const mangaElos = (L: Look25, C: Corpo25, i: 0 | 1): Elo[] => {
-  const m = L.anat!.musculo ?? 0.4, f = L.anat!.fem ? 0.86 : 1, S = C.ombro[i], E = C.cotovelo[i], s = i ? 1 : -1;
+  const m = L.anat!.musculo ?? 0.4, f = (L.anat!.fem ? 0.86 : 1) * (L.anat!.gros ?? 1), S = C.ombro[i], E = C.cotovelo[i], s = i ? 1 : -1;
   return [[S.clone().addScaledVector(C.peito.X, -s * 12 * M).addScaledVector(C.peito.Y, -4 * M), (27 + 6 * m) * f], [ao(S, E, 0.12), (27 + 8 * m) * f], [ao(S, E, 0.3), (26.5 + 8 * m) * f], [ao(S, E, 0.5), (26 + 7 * m) * f]];
 };
-export const mangaAnat = (x: Ctx, L: Look25, C: Corpo25, i: 0 | 1) => {
-  const m = L.anat!.musculo ?? 0.4, fem = L.anat!.fem ? 0.88 : 1, A = C.ombro[i], E = C.cotovelo[i], el = mangaElos(L, C, i), S = x.pj(A), c = x.cor(L.shirt, (S.d + x.pj(E).d) / 2), eixo = E.clone().sub(A).normalize(), { g, K } = x;
+export const mangaAnat = (x: Ctx, L: Look25, C: Corpo25, i: 0 | 1, /** a manga continua até o pulso: sem barra aqui */ semBarra = false) => {
+  const m = L.anat!.musculo ?? 0.4, fem = (L.anat!.fem ? 0.88 : 1) * (L.anat!.gros ?? 1), A = C.ombro[i], E = C.cotovelo[i], el = mangaElos(L, C, i), S = x.pj(A), c = x.cor(L.shirt, (S.d + x.pj(E).d) / 2), eixo = E.clone().sub(A).normalize(), { g, K } = x;
   const dentro = A.clone().addScaledVector(C.peito.X, (i ? -1 : 1) * 34 * M), centro = x.pj(A.clone().addScaledVector(C.peito.X, (i ? -1 : 1) * 26 * M).addScaledVector(C.peito.Y, 10 * M));
   // a barra é um anel 3D: o pano acaba nele, e o braço sai de dentro
   const b = ao(A, E, 0.54), u = eixo.clone().cross(Math.abs(eixo.y) < 0.9 ? V3(0, 1) : V3(1)).normalize(), v = eixo.clone().cross(u), ro = el[3][1] + 1, ver = x.olho.clone().sub(b).normalize(), a0 = Math.atan2(ver.dot(v), ver.dot(u));
@@ -126,9 +134,9 @@ export const mangaAnat = (x: Ctx, L: Look25, C: Corpo25, i: 0 | 1) => {
   const t = pecas(x, [el.slice(0, 3)]), luz = pecas(x, [[[dentro, el[0][1]], el[0]], el.slice(2)]), q2 = x.pj(el[2][0]), path = une([...t.pol, casca([...oval(q2.x, q2.y, el[2][1] * q2.k, el[2][1] * q2.k, 18), ...anel])]);
   g.save(); g.lineJoin = "round"; g.strokeStyle = someEm(x, centro, 40, 68, contorno(c)); g.lineWidth = 4.6 * K; g.stroke(path); g.fillStyle = sombraAnime(c); g.fill(path); g.clip(path); g.fillStyle = c; g.fill(une([...t.claro, ...luz.claro]));
   g.fillStyle = weave(g); g.fill(path);
-  if (!bocaVista) line(x.p, Array.from({ length: 19 }, (_, k) => no(a0 + (k / 9 - 1) * 1.5)), 2.2 * K, contorno(c));
+  if (!bocaVista && !semBarra) line(x.p, Array.from({ length: 19 }, (_, k) => no(a0 + (k / 9 - 1) * 1.5)), 2.2 * K, contorno(c));
   g.restore();
-  if (bocaVista) { // a boca da manga aparece: escuro por dentro e o braço passando por ela
+  if (bocaVista && !semBarra) { // a boca da manga aparece: escuro por dentro e o braço passando por ela
     const o = une([anel]); g.save(); g.strokeStyle = contorno(c); g.lineWidth = 2.2 * K; g.fillStyle = mul(sombraAnime(c), [0.7, 0.7, 0.76]); g.fill(o); g.stroke(o); g.restore();
     const pl = x.cor(L.skin, (S.d + x.pj(E).d) / 2, true); membro(x, [{ d: 0, cor: pl, ...pecas(x, [[[ao(A, E, 0.52), (19.5 + 7 * m) * fem], [ao(A, E, 0.78), (16.5 + 4 * m) * fem], [E.clone(), (16 + 2.5 * m) * fem]]]) }], { sombra: false });
   }
@@ -136,11 +144,12 @@ export const mangaAnat = (x: Ctx, L: Look25, C: Corpo25, i: 0 | 1) => {
 
 // ---- perna inteira ---------------------------------------------------------------------------------------------------------------
 export const pernaAnat = (x: Ctx, L: Look25, P: Pose25, C: Corpo25, i: 0 | 1) => {
+  const gz = L.anat!.gros ?? 1, gc = gz * (L.anat!.largaCalca ?? 1), eng = (l: Elo[], k: number): Elo[] => (k === 1 ? l : l.map(([v, q]) => [v, q * k]));
   const m = L.anat!.musculo ?? 0.4, H = C.quadril[i], Kn = C.joelho[i], A = C.torn[i], nua = !!(L.shorts || L.skirt), dH = x.pj(H).d, dK = x.pj(Kn).d, dA = x.pj(A).d;
   const tras = H.clone().lerp(A, 0.5).sub(Kn); if (tras.length() < 0.02) tras.copy(C.bacia.Z).negate(); tras.normalize(); // panturrilha: atrás do joelho
   const cT = nua ? x.cor(L.skin, (dH + dK) / 2, true) : x.cor(L.pants, (dH + dK) / 2), cC = nua ? x.cor(L.skin, (dK + dA) / 2, true) : x.cor(L.pants, (dK + dA) / 2);
-  const coxa: Elo[] = nua ? [[H.clone(), 33 + 5 * m], [ao(H, Kn, 0.3), 32 + 6 * m], [ao(H, Kn, 0.72), 24 + 4 * m], [Kn.clone(), 20 + 2 * m]] : [[H.clone(), 38 + 4 * m], [ao(H, Kn, 0.28), 38 + 6 * m], [ao(H, Kn, 0.7), 31 + 4 * m], [Kn.clone(), 27 + 2 * m]];
-  const cane: Elo[] = nua ? [[Kn.clone(), 20 + 2 * m], [ao(Kn, A, 0.26, tras, 5), 20 + 5 * m], [ao(Kn, A, 0.45, tras, 4), 18 + 4 * m], [ao(Kn, A, 0.78), 12.5 + m], [A.clone(), 12]] : [[Kn.clone(), 27 + 2 * m], [ao(Kn, A, 0.28, tras, 5), 27 + 5 * m], [ao(Kn, A, 0.6, tras, 2), 24 + 2 * m], [ao(Kn, A, 0.9), 21 + m]];
+  const coxa: Elo[] = eng(nua ? [[H.clone(), 33 + 5 * m], [ao(H, Kn, 0.3), 32 + 6 * m], [ao(H, Kn, 0.72), 24 + 4 * m], [Kn.clone(), 20 + 2 * m]] : [[H.clone(), 38 + 4 * m], [ao(H, Kn, 0.28), 38 + 6 * m], [ao(H, Kn, 0.7), 31 + 4 * m], [Kn.clone(), 27 + 2 * m]], nua ? gz : gc);
+  const cane: Elo[] = eng(nua ? [[Kn.clone(), 20 + 2 * m], [ao(Kn, A, 0.26, tras, 5), 20 + 5 * m], [ao(Kn, A, 0.45, tras, 4), 18 + 4 * m], [ao(Kn, A, 0.78), 12.5 + m], [A.clone(), 12]] : [[Kn.clone(), 27 + 2 * m], [ao(Kn, A, 0.28, tras, 5), 27 + 5 * m], [ao(Kn, A, 0.6, tras, 2), 24 + 2 * m], [ao(Kn, A, 0.9), 21 + m]], nua ? gz : gc);
   // dobras de pano: cunhas escuras atrás do joelho e na virilha, do jeito do anime (nada de risquinho)
   const cunha = (a: V, b: V, c: V, col: string) => { x.g.fillStyle = col; x.g.beginPath(); [a, b, c].forEach((q, k) => { const t = traz(x, q); if (k) x.g.lineTo(...t); else x.g.moveTo(...t); }); x.g.fill(); };
   const dob = clamp((1 - H.distanceTo(A) / Math.max(1e-6, H.distanceTo(Kn) + Kn.distanceTo(A))) * 5, 0, 1), ret = 1 - dob, lado = C.bacia.X, sT = sombraAnime(cT), sC = sombraAnime(cC), de = i ? -1 : 1;
@@ -177,14 +186,15 @@ export const pernaAnat = (x: Ctx, L: Look25, P: Pose25, C: Corpo25, i: 0 | 1) =>
       for (const a of [-25, 25]) line(x.p, [traz(x, noPe(a, -18, 16)), traz(x, noPe(a * 0.5, 2, 34)), traz(x, noPe(4 * q, -8, 55))], 6.5 * x.K, cSap); return;
     }
     chapa(0, 9, cSola); if (solaVista) return;
-    membro(x, [{ d: 0, cor: cSap, ...pecas(x, [[dentro(0, 5, -2, 19), dentro(0, -9, -10, 20)], [dentro(0, 5, -2, 19), dentro(0, -7, 26, 17), dentro(0, -13, 48, 16), dentro(0, -16, 59, 13)], [dentro(0, -9, -10, 20), dentro(0, -13, 48, 16)]]), enfeite: () => { for (const z of [14, 25, 36]) line(x.p, [traz(x, noPe(-9, 15 - z * 0.42, z)), traz(x, noPe(9, 15 - z * 0.42, z))], 3 * x.K, "#f4f1ea"); } }], { sombra: false });
+    membro(x, [{ d: 0, cor: cSap, ...pecas(x, [[dentro(0, 5, -2, 19), dentro(0, -9, -10, 20)], [dentro(0, 5, -2, 19), dentro(0, -7, 26, 17), dentro(0, -13, 48, 16), dentro(0, -16, 59, 13)], [dentro(0, -9, -10, 20), dentro(0, -13, 48, 16)]]), enfeite: () => { if (L.calcado === "sapato" || L.calcado === "botina") { line(x.p, [traz(x, noPe(-14, -6, 30)), traz(x, noPe(0, -3, 34)), traz(x, noPe(14, -6, 30))], 2.6 * x.K, contorno(cSap)); return; } for (const z of [14, 25, 36]) line(x.p, [traz(x, noPe(-9, 15 - z * 0.42, z)), traz(x, noPe(9, 15 - z * 0.42, z))], 3 * x.K, "#f4f1ea"); } }], { sombra: false });
   };
   const peFrente = x.pj(noPe(0, 0, 30)).d < dA - 0.07 && dA < dK - 0.1;
   return { d: Math.min((dH + dK) / 2, (dK + dA) / 2), frente: clamp((dH - Math.min(dK, dA)) / 0.3, 0, 1) * clamp((Kn.y - H.y + 0.24) / 0.2, 0, 1), pinta: () => {
     if (!peFrente) pe(); membro(x, ms); if (peFrente) pe();
+    if (L.calcado === "botina") { const bt = x.cor(L.shoes, dA); membro(x, [{ d: 0, cor: bt, ...pecas(x, [[[ao(Kn, A, 0.6, tras, 2), 23 + 3 * m], [ao(Kn, A, 0.8), 20 + 2 * m], [A.clone(), 19]]]), enfeite: () => line(x.p, [traz(x, ao(Kn, A, 0.62, lado, -24)), traz(x, ao(Kn, A, 0.64)), traz(x, ao(Kn, A, 0.62, lado, 24))], 5 * x.K, sombraAnime(bt)) }], { sombra: false }); }
     if (L.shorts && !L.skirt) {
-      const bo = pecas(x, [[[H.clone(), 38 + 4 * m], [ao(H, Kn, 0.3), 38 + 6 * m]]]), ex = Kn.clone().sub(H).normalize(), u = ex.clone().cross(Math.abs(ex.y) < 0.9 ? V3(0, 1) : V3(1)).normalize(), v = ex.clone().cross(u), b = ao(H, Kn, 0.72), q3 = x.pj(ao(H, Kn, 0.3)), ro = 39 + 4 * m;
-      const anel = Array.from({ length: 26 }, (_, k) => traz(x, b.clone().addScaledVector(u, Math.cos((k / 26) * Math.PI * 2) * ro * M).addScaledVector(v, Math.sin((k / 26) * Math.PI * 2) * ro * M))), fim = casca([...oval(q3.x, q3.y, (38 + 6 * m) * q3.k, (38 + 6 * m) * q3.k, 18), ...anel]), dx = Math.cos(x.luz) * 11 * x.K, dy = Math.sin(x.luz) * 5 * x.K;
+      const bo = pecas(x, [eng([[H.clone(), 38 + 4 * m], [ao(H, Kn, 0.3), 38 + 6 * m]], gz)]), ex = Kn.clone().sub(H).normalize(), u = ex.clone().cross(Math.abs(ex.y) < 0.9 ? V3(0, 1) : V3(1)).normalize(), v = ex.clone().cross(u), b = ao(H, Kn, 0.72), q3 = x.pj(ao(H, Kn, 0.3)), ro = (39 + 4 * m) * gz;
+      const anel = Array.from({ length: 26 }, (_, k) => traz(x, b.clone().addScaledVector(u, Math.cos((k / 26) * Math.PI * 2) * ro * M).addScaledVector(v, Math.sin((k / 26) * Math.PI * 2) * ro * M))), fim = casca([...oval(q3.x, q3.y, (38 + 6 * m) * gz * q3.k, (38 + 6 * m) * gz * q3.k, 18), ...anel]), dx = Math.cos(x.luz) * 11 * x.K, dy = Math.sin(x.luz) * 5 * x.K;
       membro(x, [{ d: 0, cor: x.cor(L.pants, (dH + dK) / 2), pol: [...bo.pol, fim], claro: [...bo.claro, fim.map(([a, c]) => [a + dx, c + dy] as P2)], brilho: [] }], { sombra: false });
     }
   } };
@@ -194,6 +204,11 @@ export const pernaAnat = (x: Ctx, L: Look25, P: Pose25, C: Corpo25, i: 0 | 1) =>
 /** fatias [altura, meia largura, meia profundidade, centro para a frente]: trapézio inclinado, peito largo, cintura fina */
 export const fatiasAnat = (c: Corpo): [number, number, number, number][] => {
   const m = c.musculo ?? 0.4, F: [number, number, number, number][] = [[14, 74, 50, 0], [40, 68 + 2 * m, 49, 0], [68, 65 + 3 * m, 47, 1], [96, 71 + 7 * m, 49, 3], [126, 82 + 11 * m, 52, 5], [158, 92 + 14 * m, 55 + 3 * m, 6], [190, 97 + 14 * m, 54 + 3 * m, 4], [212, 93 + 11 * m, 48, 0], [230, 74 + 8 * m, 42, -3], [242, 52 + 8 * m, 37, -4], [249, 38 + 4 * m, 31, -4]];
+  const pe = c.peso ?? 0, om = c.ombro ?? 1, bu = c.fem && c.peso !== undefined ? c.busto ?? 0 : 0;
+  if (pe || om !== 1 || bu) { const gd = Math.max(0, pe), mg = Math.max(0, -pe); F.forEach((f) => { // gordo: barriga para a frente e para os lados; magro: tudo afina; busto: só volume de perfil
+    const b = Math.exp(-(((f[0] - 78) / 58) ** 2)), al = clamp((f[0] - 150) / 60, 0, 1), pei = Math.exp(-(((f[0] - 166) / 20) ** 2)), pes = f[0] > 235 ? 0.4 : 1;
+    f[1] *= (1 + (0.16 + 0.36 * b) * gd * pes - 0.15 * mg * pes) * lerp(1, om, al * pes); f[2] = f[2] * (1 + (0.16 + 0.42 * b) * gd * pes - 0.14 * mg * pes) + 9 * bu * pei; f[3] += 17 * b * gd + 9 * bu * pei; }); }
+  if (c.fem && c.peso !== undefined && !c.busto) return F.map(([h, w, z, q]) => [h, w * 0.93, z * 0.95, q]); // menina e adolescente: tronco reto, sem busto nenhum
   return c.fem ? F.map(([h, w, z, q]) => [h, w * (h < 30 ? 1.06 : h < 110 ? 0.9 : 0.87), z * (h > 140 && h < 195 ? 1.12 : 0.95), q + (h > 140 && h < 195 ? 5 : 0)]) : F;
 };
 export type NoTronco = (h: number, a: number, z: number) => V;
@@ -231,7 +246,7 @@ export const troncoAnat = (x: Ctx, L: Look25, P: Pose25, C: Corpo25, t: P2[], em
 };
 /** pescoço: sai do trapézio (largo embaixo) e entra no crânio, com a sombra do queixo e os dois tendões em V */
 export const pescocoAnat = (x: Ctx, L: Look25, C: Corpo25, em: NoTronco, frente: number, gola: P2[]) => {
-  const m = L.anat!.musculo ?? 0.4, f = L.anat!.fem ? 0.84 : 1, cab = (a: number, b: number, c: number) => C.cabeca.o.clone().addScaledVector(C.cabeca.X, a * M).addScaledVector(C.cabeca.Y, b * M).addScaledVector(C.cabeca.Z, c * M), c = L.skin, b0 = em(240, 0, -2), t0 = cab(0, -34, -10);
+  const m = L.anat!.musculo ?? 0.4, f = (L.anat!.fem ? 0.84 : 1) * (1 + ((L.anat!.gros ?? 1) - 1) * 0.6), cab = (a: number, b: number, c: number) => C.cabeca.o.clone().addScaledVector(C.cabeca.X, a * M).addScaledVector(C.cabeca.Y, b * M).addScaledVector(C.cabeca.Z, c * M), c = L.skin, b0 = em(240, 0, -2), t0 = cab(0, -34, -10);
   const meio: Elo = [b0.clone().lerp(t0, 0.5), (23 + 5 * m) * f], q0 = pecas(x, [[meio, [t0, (22 + 4 * m) * f]]]), mp = x.pj(meio[0]), base = casca([...gola, ...oval(mp.x, mp.y, meio[1] * mp.k, meio[1] * mp.k, 18)]); // a base é a própria gola: o pescoço sai de dentro dela
   membro(x, [{ d: 0, cor: c, pol: [base, ...q0.pol], claro: [base, ...q0.claro], brilho: q0.brilho, enfeite: () => {
     const q = x.pj(cab(0, -36, 16)); x.g.fillStyle = sombraAnime(c); x.g.beginPath(); x.g.ellipse(q.x, q.y, 46 * q.k, 38 * q.k, 0, 0, 7); x.g.fill();
