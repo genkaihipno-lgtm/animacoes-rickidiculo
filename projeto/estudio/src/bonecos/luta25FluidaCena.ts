@@ -47,7 +47,7 @@ const CARGA = (d = 14): Acao2 => A("carga", [K(0, GUARDA), K(d * 0.6, PF({ ...GU
 const L1 = emTempo("l25a", [[0, guarda()], [12, investida({ dist: 0.75 })], [34, direto(), 50], [52, esquivaTras({ dist: 0.55 })], [72, voadora({ dist: 1.25 })], [112, jab(), 40], [121, jab(), 40], [130, chuteGiratorio(), 60], [157, bloqueio({ chega: 6 })], [176, uppercut({ avanco: 0.45 })], [204, guarda()]] as Marca[]);
 const L2 = emTempo("l25b", [[0, guarda()], [15, bloqueio({ chega: 6, forca: "leve" })], [34, bloqueio({ chega: 7, forca: "leve" })], [48, chuteGiratorio(), 40], [86, reacaoMedia()], [104, guarda()], [116, reacaoLeve()], [125, reacaoLeve()], [140, reacaoMedia()], [156, direto(), 150], [186, lancado({ dist: 1, alt: 0.6, caido: 90 })]] as Marca[]);
 const F1 = emTempo("f25a", [[0, guarda()], [14, esquivaBaixo({ segura: 4 })], [34, CARGA(26)], [60, investida({ dist: 1.1 })], [92, guarda()]] as Marca[]);
-const F2 = emTempo("f25b", [[0, carregarPoder({ dur: 40 })], [44, guarda()], [69, lancado({ dist: 0.85, alt: 0.75, caido: 90 })]] as Marca[]);
+const F2 = emTempo("f25b", [[0, carregarPoder({ dur: 40 })], [44, guarda()], [69, lancado({ dist: 0.6, alt: 0.75, caido: 90 })]] as Marca[]);
 
 type Cena = { q: number; a: Op25; b: Op25; hits: { f: number; p: V; z: number }[]; gs: { f: number; dur: number; vel?: number }[] };
 const base = (id: string, look: Look25, acao: Acao2, q: number, x: number, d: 1 | -1, m: Partial<Op25> = {}): Op25 => ({ id, look, acao, q, x: CX + x, z: CZ, chao: CY, d, seed: d > 0 ? 1 : 2, ...m });
@@ -73,7 +73,7 @@ export const cam25f = (t: number): Cam3 => {
   const ch = t.toFixed(2); if (memCam.has(ch)) return memCam.get(ch)!; const i = planoDe(t), l = t - INI[i], fim = INI[i] + PLANOS[i].dur - 0.01; let x0 = 0, x1 = 0, y1 = 0, p = 0;
   for (let k = -6; k <= 6; k++) { const s = clamp(t + k * 2, INI[i], fim), w = 1 + Math.cos((k / 7) * Math.PI), c = cena(s), X = [c.a, c.b].flatMap((o) => (["cabeca", "centro", "pe0", "pe1"] as const).map((n) => pontoEm25(o, c.q, n))); x0 += w * Math.min(...X.map((v) => v.x)); x1 += w * Math.max(...X.map((v) => v.x)); y1 += w * Math.max(...X.map((v) => v.y)); p += w; } x0 /= p; x1 /= p; y1 = y1 / p + 0.25;
   const az = [curva(l, [[0, 58], [40, 34], [90, -24], [140, -52], [185, -40], [222, -16]]), curva(l, [[0, -56], [60, -20], [100, 30], [152, 48]]), curva(l, [[0, 44], [50, 56], [72, 22], [128, -34]])][i], el = [curva(l, [[0, 7], [60, 3], [130, 12], [186, 3], [222, 7]]), curva(l, [[0, 4], [70, 14], [152, 3]]), curva(l, [[0, 4], [60, 2], [128, 9]])][i], pts: [number, number, number][] = [];
-  for (const x of [x0 - 0.16, x1 + 0.16]) for (const z of [CZ - 0.25, CZ + 0.25]) pts.push([x, CY, z], [x, y1, z]);
+  for (const x of [x0 - 0.16, x1 + (i === 2 ? 0.16 + 0.34 * sm(66, 92, l) : 0.16)]) for (const z of [CZ - 0.25, CZ + 0.25]) pts.push([x, CY, z], [x, y1, z]);
   const c = cena(t), b = enquadrar(pts.map((v) => v.map((n) => Math.round(n * 2000) / 2000) as [number, number, number]), Math.round(az * 50) / 50, Math.round(el * 50) / 50, 40, 0, i === 2 ? [40, 340, 1040, 1420] : [60, 360, 1020, 1400]), [dx, dy] = tremorLuta(c.q, [...c.hits.map((h) => ({ f: h.f, forca: i === 2 ? 1 : h.z / 230 })), ...(i === 2 ? [{ f: 20, forca: 0.7 }, { f: 72, forca: 1 }] : [])], { px: 22 }), m = new THREE.Vector3(...b.pos).distanceTo(new THREE.Vector3(...b.look)) / 2600;
   const r: Cam3 = { ...b, pos: [b.pos[0] + dx * m, b.pos[1] + dy * m, b.pos[2]], look: [b.look[0] + dx * m, b.look[1] + dy * m, b.look[2]] }; if (memCam.size > 900) memCam.clear(); memCam.set(ch, r); return r;
 };
