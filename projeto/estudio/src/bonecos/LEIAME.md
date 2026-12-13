@@ -212,3 +212,6 @@ corpo do outro (ou punhos se encontrando), ninguém cortado na tela (fora dos pl
 - As amplitudes das ações dentro do mundo 3D, porque os sprites estão em outra escala.
 - A cor da pele sob a luz do mundo.
 - Sentado de lado com `vestido`: a saia continua caindo reta (não cobre as coxas na horizontal).
+
+### Girar, pegar objeto e ver de todos os lados (anatomia ligada)
+`turn` de -2 a 2 (0 frente, ±1 de lado, ±2 de costas). Pose comum de lado sai em 3/4; para perfil de verdade, `perfil: true`. Os olhos têm sempre o mesmo tamanho. Objetos da lista `SEGURA` ficam dentro da mão. Página para conferir: `projeto/estudio-de-poses/index.html`, montada com `estudioDePoses.ts` (o comando está no topo do arquivo).

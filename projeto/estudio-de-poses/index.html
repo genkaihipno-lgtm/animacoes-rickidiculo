@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Estúdio de poses</title>
+<meta name="claude:search" content="Visor interativo de bonecos 2D animados. A pessoa escolhe o personagem, a pose ou o movimento, o objeto na mão e o rosto, e gira o boneco de corpo inteiro, com vistas de frente, de lado e de costas. Também chamado de turnaround ou model sheet.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10211f);--ink:light-dark(#12302d,#eef7f5);--palco:light-dark(#22a695,#12665c);--faixa:light-dark(#ffcf33,#8a6a00);--fi:light-dark(#2a2000,#fff6d6);--cor:#e5432f;--ln:light-dark(#b9cfcb,#3d5a56)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.p{background:var(--palco);position:relative}
+#palco{display:block;width:100%;height:min(76vh,720px);touch-action:pan-y;cursor:grab}
+form{padding:28px clamp(16px,3vw,44px);display:grid;gap:14px;align-content:center;max-width:560px}
+h1{font:400 clamp(32px,4.4vw,48px)/1.05 "Lilita One",system-ui,sans-serif;margin:0}
+p{margin:0}label{display:grid;gap:4px;font-weight:700}.d{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+select,button{font:700 16px Nunito,system-ui,sans-serif;min-height:46px;border-radius:10px;border:2px solid var(--ln);background:var(--bg);color:var(--ink);padding:0 12px;width:100%;cursor:pointer}
+#tocar{background:var(--cor);border-color:var(--cor);color:#fff}
+input{width:100%;height:44px;margin:0;accent-color:var(--cor)}label i{font-style:normal;float:right}
+:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
+section{background:var(--faixa);color:var(--fi)}
+#vistas{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;max-width:1240px;margin:auto;padding:16px}
+#vistas button{background:none;border:3px solid transparent;color:inherit;padding:6px 2px;font-size:14px;line-height:1.2}
+#vistas button[aria-pressed=true]{border-color:currentColor}#vistas canvas{display:block;width:100%;height:auto}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}#palco{height:54vh}form{padding:20px 16px}#vistas{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style></head><body><main><div class="p"><canvas id="palco" role="img" aria-label="Boneco de corpo inteiro; arraste para girar"></canvas></div>
+<form onsubmit="return false"><h1>Estúdio de poses</h1><p>Arraste o boneco para o lado e veja o corpo inteiro girar.</p>
+<label><span>Giro <i id="graus">45°</i></span><input id="giro" type="range" min="0" max="359" value="45"></label>
+<div class="d"><label>Personagem<select id="quem"></select></label><label>Pose ou movimento<select id="pose"></select></label><label>Na mão<select id="objeto"></select></label><label>Rosto<select id="rosto"></select></label>
+<button id="tocar" type="button">Pausar</button><button id="girar" type="button">Girar sozinho</button></div></form></main>
+<section><div id="vistas"></div></section><script src="boneco.js"></script></body></html>

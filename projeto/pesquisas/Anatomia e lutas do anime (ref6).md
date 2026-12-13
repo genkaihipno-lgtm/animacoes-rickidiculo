@@ -79,3 +79,14 @@ Pedido do dono: "Faça o mesmo nos personagens 2D também, principalmente em que
 - **Conferir:** composição `Anatomia2D` (antes em cima, depois embaixo), com `{"quem":"ivou","tela":"corpo"}`. Telas: `corpo`, `maos`, `roupas`, `anda`.
 
 **Erro antigo corrigido:** o boneco é desenhado 14% menor (`PAPER_K`), mas `acoesPlus.ts` informava as juntas no tamanho cheio. A caixa ficava longe da mão. Agora as juntas saem no tamanho certo e a ponta da mão (`juntas.ponta`) muda com a mão aberta, fechada ou em pé. A revisão automática não pegava porque media com a mesma régua errada: **conferir contato também no olho, com zoom**.
+
+## 7. Olhos, braços, mãos com objeto e visão de todos os lados no 2D (13/12/2026)
+
+Pedido do dono: braços que não se moviam certo, mãos que não pegavam os objetos, personagens sempre de lado e "um olho maior que o outro". Vale com a anatomia ligada (`usarAnatomia(true)`); vídeo antigo continua idêntico.
+
+- **Rosto:** nunca vira perfil completo. O corpo gira, mas o rosto fica em 3/4, com os dois olhos do mesmo tamanho. A orelha de perto anda para o meio da cabeça, a de longe some, e a franja nunca cai por cima do olho.
+- **Corpo inteiro:** em pose comum (só ângulos), `turn: 1` vira 3/4 sozinho. Quer de lado de verdade? `perfil: true`.
+- **De costas:** `turn` agora vai até ±2. 0 = frente, ±1 = de lado, ±2 = de costas (nuca, gola, mochila, pés e braços trocados).
+- **Braço:** a mão vai ao ponto que a pose pede, e o cotovelo é achado em 3D (para baixo, para fora e um pouco para trás). Não dobra mais ao contrário (`bracoNatural` em `corpo2d.ts`).
+- **Objeto:** primeiro o objeto, depois a mão por cima, com os dedos em volta (`objetoSeguro`, lista `SEGURA`). Copo, celular, livro etc. ficam da altura do cotovelo para cima, nunca com o braço caído. Armas seguem o desenho próprio.
+- **Conferir:** `projeto/estudio-de-poses/` (página para girar qualquer personagem, com 15 poses, 14 movimentos e 10 objetos), composição `Volta2D` e telas `rosto`, `gestos` e `volta` da `Anatomia2D`. **Antes de usar uma pose nova num vídeo, girar o boneco e olhar de todos os lados.**

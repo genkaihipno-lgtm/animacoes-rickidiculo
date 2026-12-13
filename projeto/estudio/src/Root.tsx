@@ -1,3 +1,4 @@
+import { Volta2D, VOLTA_FRAMES } from "./bonecos/Volta2D";
 import { CenaTeste, CenaTesteRevisao, CENA_W, CENA_H, CENA_FRAMES } from "./bonecos/CenaTeste";
 import { FolhaLuta, LUTA_W, LUTA_H } from "./bonecos/FolhaLuta";
 import { LutaTeste, LutaTesteRevisao, LUTA_V_W, LUTA_V_H, LUTA_V_FRAMES } from "./bonecos/LutaTeste";
@@ -64,6 +65,7 @@ export const Root: React.FC = () => (
     <Composition id="DemoMolaRascunho" component={DemoMolaRascunho} durationInFrames={MOLA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="DemoSoco" component={DemoSoco} durationInFrames={SOCO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="DemoSocoRascunho" component={DemoSocoRascunho} durationInFrames={SOCO_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="Volta2D" component={Volta2D} durationInFrames={VOLTA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Anatomia2D" component={Anatomia2D} durationInFrames={1} fps={30} width={2160} height={900} />
     <Composition id="Anatomia25" component={Anatomia25} durationInFrames={1} fps={30} width={2160} height={1200} />
     <Composition id="LutaAnime25" component={LutaAnime25} durationInFrames={246} fps={30} width={1080} height={1920} />
