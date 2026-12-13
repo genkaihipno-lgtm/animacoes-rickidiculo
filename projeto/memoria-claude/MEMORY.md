@@ -9,3 +9,4 @@
 - [Movimento fluido dos bonecos](movimento-fluido-bonecos.md) — nada de uma pose por plano; usar fluido.ts e conferir quadros seguidos
 - [Boneco 2.5D](boneco-25d.md) — SÓ em cenas de luta (decisão dele, 13/12); papel recortado com esqueleto 3D; Ivou e Davi prontos em teste (13/12), luta sci-fi refeita com eles; ações antigas passam pela ponte25.ts
 - [Demonstrações que despertam curiosidade](demonstracoes-curiosidade.md) — pedido de 13/12: receita com fontes + teste da mola (DemoMola), modelo para as próximas
+- [Demonstrações explicadas](demonstracoes-explicadas.md) — pedido de 13/12: objetiva, passo a passo, por dentro e com o porquê; exemplo DemoSoco

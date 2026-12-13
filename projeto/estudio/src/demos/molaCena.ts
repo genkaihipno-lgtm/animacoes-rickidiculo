@@ -75,7 +75,7 @@ export const camMola = (f: number): Cam3 => {
 };
 const tela = (f: number) => { const c = camMola(f), cam = new THREE.PerspectiveCamera(c.fov, W / H, 0.03, 800); cam.position.set(...c.pos); cam.lookAt(...c.look); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); return cam; };
 const P = new THREE.Vector3();
-const px = (cam: THREE.Camera, x: number, y: number, z = 0): [number, number] => { P.set(BASE[0] + x, BASE[1] + y, BASE[2] + z).project(cam); return [((P.x + 1) / 2) * W, ((1 - P.y) / 2) * H]; };
+export const px = (cam: THREE.Camera, x: number, y: number, z = 0): [number, number] => { P.set(BASE[0] + x, BASE[1] + y, BASE[2] + z).project(cam); return [((P.x + 1) / 2) * W, ((1 - P.y) / 2) * H]; };
 /** ponto da cena (metros, em volta da mola) -> pixel, para prender os rótulos */
 export const naTelaMola = (f: number, x: number, y: number) => px(tela(f), x, y);
 
@@ -84,7 +84,7 @@ export const naTelaMola = (f: number, x: number, y: number) => px(tela(f), x, y)
 const S0 = 1.74 / 728;
 type Info = { mao: [[number, number], [number, number]]; cabeca: [number, number] };
 /** desenha o boneco em pé em (x, y) metros e devolve mãos e cabeça no mundo (metros) e na tela */
-const boneco = (g: G, cam: THREE.Camera, look: PaperLook, ps: PaperPose, x: number, y: number, sy = 1, tam = 1) => {
+export const boneco = (g: G, cam: THREE.Camera, look: PaperLook, ps: PaperPose, x: number, y: number, sy = 1, tam = 1) => {
   const S = S0 * tam;
   const o = px(cam, x, y), ex = px(cam, x + 0.5, y), ey = px(cam, x, y + 1), J: { v?: Parameters<NonNullable<PaperPose["juntas"]>>[0] } = {};
   const a = [(ex[0] - o[0]) * 2 * S, (ex[1] - o[1]) * 2 * S], b = [-(ey[0] - o[0]) * S * sy, -(ey[1] - o[1]) * S * sy], sx = 1 + (1 - sy) * 0.6;

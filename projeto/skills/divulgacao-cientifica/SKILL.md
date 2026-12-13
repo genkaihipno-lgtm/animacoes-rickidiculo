@@ -62,6 +62,13 @@ Guia completo com fontes: `projeto/pesquisas/Demonstrações que despertam curio
 - No instante do resultado só uma coisa se mexe. Enfeite fora do assunto piora o aprendizado (58 estudos).
 - Câmera lenta mostra quantas vezes é mais lenta, com o número certo. A pergunta final tem resposta no comentário fixado ou na próxima parte.
 
+## 2c. Demonstração explicada passo a passo (pedido do dono, 13/12/2026)
+Para mostrar **o que acontece por dentro e por quê** (osso, motor, choque). Guia: `projeto/pesquisas/Demonstrações explicadas passo a passo.md`. Exemplo: `estudio/src/demos/DemoSoco.tsx`.
+- Ação de verdade → volta ao instante da batida → lupa abre por cima do lugar e a câmera entra → passos numerados (quem, a força, o que ela faz, por que não aguenta) → resultado visto de dentro → sai pela mesma porta → mesma ação mudando uma coisa só → pergunta que a pessoa já sabe responder.
+- Um passo = uma frase de até 8 palavras = um movimento, ao mesmo tempo. A frase diz o que está se mexendo, com verbo de criança.
+- Só a peça da história acende; mesma cor para a mesma coisa; um objeto de casa repete o movimento do lado (graveto = osso).
+- Em episódio, a frase do passo é narrada. Sem sangue: raio X de papel. Nada de conselho médico.
+
 ## 3. Números
 - **Contagem, nunca só porcentagem**: "10 em cada 1.000" subiu acertos de 16% para 46%; ginecologistas de 21% para 87% (Gigerenzer) [A/B]. Visual: grade de 100 ou 1.000 bonequinhos (gráfico bonito de juros não corrigiu o viés exponencial).
 - Risco absoluto junto do relativo ("+18%" de câncer com carne processada = ~7,9% → 9,3% na vida). Mortalidade em vez de sobrevida.
