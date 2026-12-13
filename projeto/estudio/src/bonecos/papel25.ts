@@ -14,6 +14,9 @@ import { Pen, mix, mul } from "../videos/pisa/toon";
 import type { PaperLook } from "../videos/microondas/paper";
 import { P2, clamp, escureceQuente, lerp, line, piece, rad } from "./papel";
 
+/** peças que só o 2.5D tem: faixa na testa, corda de capoeira na cintura, argola na orelha, rugas e pé sem chinelo
+ *  (0 = esquerdo da tela, 1 = direito). Saia = `skirt`; coque = `hairStyle: "coque"` */
+export type Look25 = PaperLook & { faixa?: string; corda?: string; argola?: string; rugas?: boolean; descalco?: 0 | 1 };
 export const M = 0.00205; // metros por unidade: boneco de 1,73 m
 const COXA = 190, CANELA = 185, TORN = 30, BRACO = 150, ANTE = 136, R = 74;
 export const QUADRIL = 412;
@@ -153,7 +156,7 @@ export const esqueleto = (P: Pose25, chao: [number, number, number]): Corpo25 =>
 const FATIAS: [number, number, number, number][] = [[20, 80, 54, 0], [44, 75, 53, 0], [68, 71, 50, 1], [94, 79, 51, 3], [124, 92, 54, 4], [160, 106, 56, 4], [196, 113, 55, 2], [218, 108, 50, 0], [234, 90, 44, -2], [245, 62, 38, -4], [250, 38, 32, -4]];
 export type Extra25 = { /** ângulo (canvas) de onde vem a luz */ luz?: number };
 
-export const boneco25 = (g: CanvasRenderingContext2D, L: PaperLook, P: Pose25, C: Corpo25, tela: Tela, ex: Extra25 = {}) => {
+export const boneco25 = (g: CanvasRenderingContext2D, L: Look25, P: Pose25, C: Corpo25, tela: Tela, ex: Extra25 = {}) => {
   const p = new Pen(g), pj = projetor(tela), light = ex.luz ?? rad(-125), olho = tela.cam.position;
   const meio = pj(C.peito.o), K = meio.k; // px por unidade no meio do corpo (grossura dos filetes)
   const filete = { rim: 4.5 * K };
@@ -169,15 +172,16 @@ export const boneco25 = (g: CanvasRenderingContext2D, L: PaperLook, P: Pose25, C
     const fz = V3(Math.sin(gi), 0, Math.cos(gi)), fx = V3(Math.cos(gi), 0, -Math.sin(gi));
     const noPe = (x: number, y: number, z: number) => pj(T.clone().addScaledVector(fz, z * M).addScaledVector(fx, x * M).add(V3(0, y * M, 0)));
     const sola = (y: number, inf = 0): P2[] => Array.from({ length: 26 }, (_, n) => { const a = (n / 26) * Math.PI * 2, c = Math.cos(a), q = noPe(Math.sin(a) * ((c > 0 ? 31 : 26) + inf), y - TORN, 22 + c * (52 + inf)); return [q.x, q.y] as P2; });
-    const dPerna = (A.d + Kn.d) / 2 + ATRAS, calca = cor(L.pants, (H.d + A.d) / 2), nua = L.shorts ? cor(L.skin, (H.d + A.d) / 2, true) : null;
+    const dPerna = (A.d + Kn.d) / 2 + ATRAS, calca = cor(L.pants, (H.d + A.d) / 2), nua = L.shorts || L.skirt ? cor(L.skin, (H.d + A.d) / 2, true) : null;
     poe(noPe(0, 0, 22).d + ATRAS + 0.02, () => {
       if (L.chinelo) { // sola reta, pé de fora e a tira em V
         const sc = cor(L.shoes, A.d), pe = nua ?? cor(L.skin, A.d, true);
-        piece(p, casca([...sola(0), ...sola(8)]), sc, light, { rim: 2.5 * K });
+        const nu = L.descalco === i; if (!nu) piece(p, casca([...sola(0), ...sola(8)]), sc, light, { rim: 2.5 * K });
         piece(p, casca([...sola(9, -7), ...roda(noPe(0, 2, 0), 21), ...roda(noPe(0, -13, 36), 15)]), pe, light, { shadow: false, rim: 3 * K });
         if (viradoPara(T, fz.clone().add(V3(0, 0.4, 0))) < -0.2) return; // por trás só se vê o calcanhar
         const q = (x: number, y: number, z: number): P2 => { const a = noPe(x, y, z); return [a.x, a.y]; };
         for (const x of [-11, -3, 5, 12]) line(p, [q(x, -15, 64 - Math.abs(x) * 0.4), q(x, -18, 70 - Math.abs(x) * 0.6)], 2 * K, mul(pe, [0.72, 0.6, 0.58])); // dedos
+        if (nu) return;
         line(p, [q(-25, -17, 16), q(-13, 1, 34), q(i ? -5 : 5, -10, 56)], 7 * K, sc); line(p, [q(25, -17, 16), q(13, 1, 34), q(i ? -5 : 5, -10, 56)], 7 * K, sc);
         return;
       }
@@ -188,7 +192,7 @@ export const boneco25 = (g: CanvasRenderingContext2D, L: PaperLook, P: Pose25, C
     poe(dPerna, () => piece(p, envolve([[Kn, nua ? 21 : 27], [A, nua ? 17 : 22]]), nua ?? calca, light, filete));
     poe(Math.min(dPerna - 0.001, (H.d + Kn.d) / 2 + ATRAS), () => {
       piece(p, envolve([[H, nua ? 29 : 35], [Kn, nua ? 22 : 29]]), nua ?? calca, light, filete);
-      if (nua) piece(p, envolve([[H, 36], [pj(C.quadril[i].clone().lerp(C.joelho[i], 0.56)), 34]]), calca, light, filete); // bermuda
+      if (nua && !L.skirt) piece(p, envolve([[H, 36], [pj(C.quadril[i].clone().lerp(C.joelho[i], 0.56)), 34]]), calca, light, filete); // bermuda
     });
   }
   const fatia = (h: number, w: number, z: number, zc: number): P2[] => { const b = C.espinha(h); return Array.from({ length: 28 }, (_, n) => { const a = (n / 28) * Math.PI * 2, q = pj(em(b, Math.sin(a) * w, 0, zc + Math.cos(a) * z)); return [q.x, q.y] as P2; }); };
@@ -249,6 +253,20 @@ export const boneco25 = (g: CanvasRenderingContext2D, L: PaperLook, P: Pose25, C
     line(p, vis, 6 * K, mul(L.shirt, [0.7, 0.7, 0.8]));
   });
 
+  if (L.skirt) { // saia: do quadril até logo abaixo dos joelhos, acompanhando as pernas
+    const jm = C.joelho[0].clone().lerp(C.joelho[1], 0.5).add(V3(0, -34 * M, 0)), barra = Array.from({ length: 30 }, (_, n) => { const a = (n / 30) * Math.PI * 2, q = pj(jm.clone().addScaledVector(C.bacia.X, Math.sin(a) * 104 * M).addScaledVector(C.bacia.Z, Math.cos(a) * 78 * M)); return [q.x, q.y] as P2; });
+    poe(meio.d + 0.012, () => {
+      const t = casca([...fatia(30, 72, 48, 0), ...barra, ...C.joelho.flatMap((q) => roda(pj(q), 36))]); piece(p, t, cor(L.pants, dB), light, filete);
+      p.clip(t, () => { for (const x of [-62, -22, 22, 62]) { const a = pj(em(C.espinha(4), x * 0.7, 0, 46)), b = pj(jm.clone().addScaledVector(C.bacia.X, x * M).addScaledVector(C.bacia.Z, 66 * M)); if (viradoPara(C.bacia.o, C.bacia.Z) > 0) line(p, [[a.x, a.y], [b.x, b.y]], 3.5 * K, mul(L.pants, [0.8, 0.8, 0.88])); } });
+    });
+  }
+  if (L.corda) poe(meio.d - 0.004, () => { // corda: só a metade da cintura virada para a câmera, com as duas pontas soltas do lado
+    const b = C.espinha(16), N = 40, an = Array.from({ length: N }, (_, n) => { const a = (n / N) * Math.PI * 2, sn = Math.sin(a), cs = Math.cos(a); return { q: pj(em(b, sn * 80, 0, cs * 55)), v: viradoPara(b.o, V3().addScaledVector(b.X, sn).addScaledVector(b.Z, cs)) }; });
+    const i0 = Math.max(0, an.findIndex((q, n) => q.v > -0.05 && an[(n + N - 1) % N].v <= -0.05)), vis: P2[] = []; for (let n = 0; n < N; n++) { const q = an[(i0 + n) % N]; if (q.v <= -0.05) break; vis.push([q.q.x, q.q.y]); }
+    line(p, vis, 15 * K, mul(L.corda!, [0.6, 0.58, 0.6])); line(p, vis, 10 * K, L.corda!);
+    if (viradoPara(b.o, b.Z.clone().addScaledVector(b.X, 0.6)) > 0.1) for (const [dx, h] of [[-5, 92], [9, 74]]) { const a = pj(em(b, 40, 0, 50)), e = pj(em(b, 40 + dx, 0, 56).add(V3(0, -h * M, 0))); line(p, [[a.x, a.y], [e.x, e.y]], 11 * K, mul(L.corda!, [0.6, 0.58, 0.6])); line(p, [[a.x, a.y], [e.x, e.y]], 7 * K, L.corda!); }
+  });
+
   // braços e mãos
   for (const i of [0, 1]) {
     const s = i ? 1 : -1, S = pj(C.ombro[i]), E = pj(C.cotovelo[i]), W = pj(C.punho[i]), MA = pj(C.mao[i]), PERTO = -0.15; // o braço solto ao lado do corpo fica na frente da camisa
@@ -297,6 +315,7 @@ export const boneco25 = (g: CanvasRenderingContext2D, L: PaperLook, P: Pose25, C
 const linhaCabelo = (lon: number, estilo?: string) => {
   const a = Math.abs(lon), zig = (n: number, h: number) => h * (1 - Math.abs(((((lon / n) % 2) + 2) % 2) - 1));
   if (estilo === "cachos") return a < 52 ? 30 : a < 78 ? lerp(30, -6, inOut((a - 52) / 26)) : a < 112 ? lerp(-6, -36, inOut((a - 92) / 20 < 0 ? 0 : (a - 92) / 20)) : -40;
+  if (estilo === "coque") return a < 60 ? lerp(40, 26, (a / 60) ** 2) : a < 84 ? lerp(26, -6, inOut((a - 60) / 24)) : a < 104 ? -4 : a < 124 ? lerp(-4, -34, inOut((a - 104) / 20)) : -36; // puxado para trás, liso
   if (a < 58) return 27 + zig(17, 11);
   if (a < 70) return lerp(27, -4, inOut((a - 58) / 12));
   if (a < 84) return lerp(-4, -22, (a - 70) / 14);
@@ -316,7 +335,7 @@ const CACHOS = (() => {
 const arco = (a: P2, b: P2, d: P2, n = 10): P2[] => Array.from({ length: n + 1 }, (_, i) => { const u = i / n, v = 1 - u; return [v * v * a[0] + 2 * u * v * b[0] + u * u * d[0], v * v * a[1] + 2 * u * v * b[1] + u * u * d[1]] as P2; });
 
 /** a cabeça é uma bola: tudo o que é do rosto é desenhado plano (x, y como no boneco antigo) e colado nela */
-const cabeca25 = (p: Pen, L: PaperLook, P: Pose25, B: Base, c: Pt, light: number, tela: Tela) => {
+const cabeca25 = (p: Pen, L: Look25, P: Pose25, B: Base, c: Pt, light: number, tela: Tela) => {
   const g = p.g, r = R * c.k, k = c.k, z = tela.cam.position.clone().sub(B.o).normalize();
   const dx = V3().setFromMatrixColumn(tela.cam.matrixWorld, 1).cross(z).normalize(), dy = z.clone().cross(dx); // direita e cima da tela
   const loc = (x: number, y: number, w: number) => V3().addScaledVector(B.X, x).addScaledVector(B.Y, y).addScaledVector(B.Z, w);
@@ -350,6 +369,8 @@ const cabeca25 = (p: Pen, L: PaperLook, P: Pose25, B: Base, c: Pt, light: number
     g.fillStyle = gr; faz(-3 * k); g.fill();
     for (const b of grupo) if (b.z > -0.1) { g.save(); g.globalAlpha = clamp((b.z + 0.1) * 3, 0, 1) * 0.8; line(p, Array.from({ length: 9 }, (_, i) => { const a = rad(b.v + i * 27), q = b.q * 0.56; return [b.x + Math.cos(a) * q, b.y + Math.sin(a) * q] as P2; }), 3 * k, mul(L.hair, [0.76, 0.77, 0.84])); g.restore(); }
   };
+  const cq = loc(0, 0.72, -0.7).normalize(), coque = () => { const x = c.x + cq.dot(dx) * r * 1.3, y = c.y - cq.dot(dy) * r * 1.3; piece(p, oval(x, y, 33 * k, 31 * k), L.hair, light, { rim: 4 * k }); line(p, arco([x - 15 * k, y + 4 * k], [x, y - 22 * k], [x + 15 * k, y + 6 * k]), 3.5 * k, mul(L.hair, [0.76, 0.76, 0.82])); };
+  if (L.hairStyle === "coque" && cq.dot(z) <= 0.1) coque();
   cachos(bolas.filter((b) => b.z <= 0.02), true);
   orelha(-1, false); orelha(1, false);
   // nariz: um calombo atrás do disco; no giro ele aparece sozinho no contorno
@@ -381,7 +402,16 @@ const cabeca25 = (p: Pen, L: PaperLook, P: Pose25, B: Base, c: Pt, light: number
     for (let n = 0; n <= 10; n++) { const la = rad(lerp(20, -34, n / 10)), lo = rad(lon + (n / 10) * (lon - 180) * 0.1), q = dirT(loc(Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)), 1.02); if (q.z > 0.12) fio.push(q.p); }
     if (fio.length > 2) line(p, fio, 3.6 * k, mul(L.hair, [0.78, 0.76, 0.78]));
   }
+  if (L.hairStyle === "coque" && cq.dot(z) > 0.1) coque();
+  if (L.faixa) { // faixa: anel em volta da cabeça, por cima do cabelo, com as pontas do nó na nuca
+    const fx = L.faixa, ho = bolas.length ? 1.15 : 1.05, N = 72, an = Array.from({ length: N }, (_, n) => { const lo = (n / N) * Math.PI * 2, q = (la: number) => dirT(loc(Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)), lerp(1.03, ho, clamp(1.3 - Math.cos(lo) * 1.3, 0, 1))); return { a: q(rad(39)), b: q(rad(24)) }; });
+    const no = dirT(loc(0, 0.42, -0.9).normalize(), 1.14); if (no.z > -0.5) for (const s of [-1, 1]) piece(p, envolve([[{ x: no.p[0], y: no.p[1], k, d: 0 } as Pt, 7], [{ x: no.p[0] + s * 17 * k - frenteX * 22 * k, y: no.p[1] + 52 * k, k, d: 0 } as Pt, 9]]), mul(fx, [0.88, 0.86, 0.88]), light, { rim: 2.5 * k });
+    const vi = (n: number) => an[n % N].b.z > 0, i0 = an.findIndex((_, n) => vi(n) && !vi(n + N - 1)), A: P2[] = [], Bx: P2[] = [];
+    if (i0 >= 0) { for (let n = i0; n < i0 + N && vi(n); n++) { A.push(an[n % N].a.p); Bx.push(an[n % N].b.p); } if (A.length > 2) piece(p, [...A, ...Bx.reverse()], fx, light, { rim: 3 * k }); }
+  }
   orelha(-1, true); orelha(1, true);
+  if (L.argola) for (const s of [-1, 1]) { const q = dirT(loc(s * 0.98, -0.42, -0.06).normalize(), 1.03); if (q.z > -0.3) line(p, oval(q.p[0], q.p[1] + 8 * k, 8 * k * lerp(0.6, 1, Math.abs(q.z)), 10 * k).concat([oval(q.p[0], q.p[1] + 8 * k, 8 * k * lerp(0.6, 1, Math.abs(q.z)), 10 * k)[0]]), 3.6 * k, L.argola); }
+  if (L.rugas) { const c2 = mul(L.skin, [0.74, 0.66, 0.66]); for (const s of [-1, 1]) { risco(arco([s * 20, 18], [s * 34, 26], [s * 36, 42], 6), 3, c2); risco([[s * 45, -8], [s * 52, -12]], 2.6, c2); risco([[s * 45, -1], [s * 53, 1]], 2.6, c2); } risco(arco([-20, -45], [0, -49], [20, -45], 8), 2.6, c2); }
 
   // nariz de frente: um "c" pequeno que some quando o calombo do perfil aparece
   const dn = frenteX >= 0 ? 1 : -1, some = clamp((0.86 - Math.abs(frenteX)) / 0.2, 0, 1);

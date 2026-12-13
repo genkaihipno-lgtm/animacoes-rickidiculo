@@ -20,6 +20,7 @@ import { FolhaExpressoes, EXPR_W, EXPR_H, FolhaAparencias, AP_W, AP_H, FolhaMate
 import { DemoCasimir, CASIMIR_FRAMES } from "./demos/DemoCasimir";
 import { DemoMola, DemoMolaRascunho, MOLA_FRAMES } from "./demos/DemoMola";
 import { DemoSoco, DemoSocoRascunho, SOCO_FRAMES } from "./demos/DemoSoco";
+import { ElencoCaique } from "./videos/caique/Elenco";
 import { Sonda } from "./bonecos/Sonda";
 import { FolhaAcoesPlus, PLUS_W, PLUS_H, DemoAcoesPlus, PLUSV_W, PLUSV_H, PLUSV_FRAMES } from "./bonecos/FolhaPlus";
 import { FolhaScifi, SCIFI_W, SCIFI_H } from "./bonecos/FolhaScifi";
@@ -59,6 +60,7 @@ export const Root: React.FC = () => (
     <Composition id="DemoMolaRascunho" component={DemoMolaRascunho} durationInFrames={MOLA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="DemoSoco" component={DemoSoco} durationInFrames={SOCO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="DemoSocoRascunho" component={DemoSocoRascunho} durationInFrames={SOCO_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="ElencoCaique" component={ElencoCaique} durationInFrames={1} fps={30} width={2160} height={1500} />
     <Composition id="BonecosDemo" component={DemoAcoes} durationInFrames={DEMO_FRAMES} fps={30} width={DEMO_W} height={DEMO_H} />
     <Composition id="Microondas" component={Microondas} durationInFrames={MICRO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="BonecosScifi" component={FolhaScifi} durationInFrames={1} fps={30} width={SCIFI_W} height={SCIFI_H} />
