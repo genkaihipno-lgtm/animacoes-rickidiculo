@@ -27,3 +27,14 @@ Em `projeto/estudio`:
 - **Pausa antes da pancada:** 8 quadros sem acontecer nada (111 a 118) deixam o voo do Ivou engraçado.
 - **Braço de trás caído, de perfil, aparece entre as pernas:** dobre o cotovelo (`fwdR` com 60° ou mais no antebraço).
 - **Desenho no chão atrás da câmera vira um borrão gigante:** confira `naFrente()` antes de projetar.
+
+## Versão 2: movimento fluido (12/12/2026)
+O dono achou a versão 1 parada: "os personagens muito parados, sem fluidez, apenas tem uma reação". A causa: quase todo plano tinha UMA pose com um balanço menor que 1 grau, o corpo inteiro mudava junto, o tronco era reto e o desenho trocava a cada 2 quadros.
+
+O que mudou:
+- `bonecos/fluido.ts`: molas por parte do corpo (tronco → ombro → antebraço → cabeça), respiração e troca de peso sempre ligadas, e `entortar()`, que curva a coluna do desenho pronto. A ação é lida 2 quadros adiantada, para a mola não atrasar o golpe.
+- Cada plano ganhou atuação própria, com 4 a 12 poses: **preparar → ação → passar do ponto → acomodar**. Nada de uma pose por plano.
+- Boneco em todos os quadros (passo 1) na luta, não mais "em dois".
+- Três arremessos diferentes (mão, chute, duas mãos), em vez do mesmo três vezes.
+
+Conferir: composição `LutaScifiMovimento` com `PROPS='{"de":0,"n":90}'` mostra quadros seguidos lado a lado. Se dois vizinhos a 5 quadros de distância parecem iguais, o plano está parado.

@@ -92,3 +92,14 @@ export const LutaScifiRevisao: React.FC = () => {
   }, [h]);
   return <canvas ref={ref} width={SCR_W} height={SCR_H} />;
 };
+
+/** MOVIMENTO quadro a quadro: os quadros seguidos de um trecho, lado a lado. PROPS {"de":0,"n":40} */
+export const LutaScifiMovimento: React.FC = () => {
+  const ref = useRef<HTMLCanvasElement>(null), h = useMemo(() => delayRender("mov", { timeoutInMilliseconds: 170000 }), []);
+  useEffect(() => {
+    const { de = 0, n = 45 } = getInputProps() as { de?: number; n?: number }, g = ref.current!.getContext("2d")!, c = document.createElement("canvas"); c.width = SC_W; c.height = SC_H; const q = c.getContext("2d")!;
+    for (let i = 0; i < n; i++) { const f = de + i; if (f >= SC_FRAMES) break; desenharCena(q, f); const x = (i % 15) * 180, y = Math.floor(i / 15) * 250; g.fillStyle = i % 2 ? "#2a3268" : "#232a5c"; g.fillRect(x, y, 180, 250); g.drawImage(c, 0, 250, 1080, 1500, x, y, 180, 250); g.fillStyle = "#fff"; g.font = "700 15px sans-serif"; g.fillText(`${f}`, x + 4, y + 16); }
+    continueRender(h);
+  }, [h]);
+  return <canvas ref={ref} width={SCR_W} height={1500} />;
+};
