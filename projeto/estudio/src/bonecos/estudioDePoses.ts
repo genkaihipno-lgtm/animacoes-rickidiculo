@@ -5,7 +5,7 @@ import { PExpr, PaperLook, PaperPose, paperHuman } from "../videos/microondas/pa
 import * as I from "../videos/ivou5/cast";
 import { AMIGO, DAVI_ANTES, DAVI_CIBER, GAROTA, PROFESSOR } from "../videos/davi9/cast";
 import { CAIQUE, DONA_LU, VO_DITA } from "../videos/caique/cast";
-import { comAnatomia } from "./corpo2d";
+import { comAnatomia } from "./corpo2d"; import { Estilo, vestir } from "./estilos";
 import { andar, pose, vida, NomePose } from "./movimento";
 import { ACOES_PLUS, Acao2, NomeAcaoPlus, quadroAcao } from "./acoesPlus";
 import type { Objeto } from "./objetos";
@@ -14,6 +14,13 @@ import { Jeito, NOMES_TIQUES, TIQUES, Tique, TipoEvento, figurante } from "./fig
 
 const sem = (l: PaperLook): PaperLook => ({ ...l, anat: undefined });
 const QUEM: Record<string, PaperLook> = { Ivou: I.IVOU, "Ivou (tapa-olho)": I.IVOU_P, Davi: DAVI_ANTES, "Davi ciborgue": DAVI_CIBER, Caíque: sem(CAIQUE), "Dona Lu": comAnatomia(sem(DONA_LU), { fem: true }), "Vó Dita": comAnatomia(sem(VO_DITA), { fem: true }), Nara: comAnatomia(I.NARA, { fem: true }), Vereador: I.VEREADOR, Professor: PROFESSOR, Amigo: AMIGO, Garota: comAnatomia(GAROTA, { fem: true }) };
+// exemplos de corpo, desleixo e roupas do mundo (bonecos/estilos.ts)
+const base = (skin: string, hair: string, hairStyle: string, x: Partial<PaperLook> = {}) => ({ skin, hair, hairStyle, shirt: "#3f7fc4", pants: "#3a4258", shoes: "#3a3f4a", sole: "#f4f1ea", iris: "#3a2116", ...x }) as PaperLook, M = { mulher: "adulta" } as Partial<PaperLook>, es = (l: PaperLook, e: Estilo): PaperLook => ({ ...l, estilo: { ...l.estilo, ...e } });
+Object.assign(QUEM, Object.fromEntries(Object.entries({
+  "Magrelo alto": es(base("#e8b98f", "#5a3018", "curto", { shirt: "#e0703c" }), { peso: -1, forma: { leg: 1.12 }, nariz: "fino" }), "Gordo barbudo": es(base("#8a5230", "#1e1512", "crespoCurto", { shirt: "#2e9c8c", barba: "cheia" }), { peso: 1, rosto: { papada: 0.8 }, nariz: "largo" }), Desleixado: es(base("#e8b98f", "#5a3018", "curto", { shirt: "#6aa6d8", barba: "porFazer" }), { peso: -0.3, olheiras: 1, desleixo: { amassado: 1, fios: 1, sujo: 1, barraTorta: true, remendo: true, rasgado: true, suor: 1, moscas: true } }),
+  Vaqueiro: vestir(base("#b97a4e", "#231815", "curto"), "gibao"), Baiana: vestir(base("#6b3d24", "#1a1210", "crespoCurto", M), "baiana"), Quimono: vestir(base("#f0cfa8", "#17120f", "coque", M), "quimono", { cor: "#b5364a", cor2: "#f2c14e" }), Sari: vestir(base("#9a5f3c", "#14100e", "lisoLongo", M), "sari"), Agbada: vestir(base("#4f2d1c", "#140e0c", "crespoCurto"), "agbada", { chapeu: "kufi", chapeuCor: "#2f6fa8", chapeuCor2: "#f4f1ea" }), "Poncho andino": vestir(base("#b5784c", "#14100e", "curto"), "poncho", { chapeu: "chullo", chapeuCor: "#c5283d" }),
+  Punk: es(vestir(base("#f0c8a4", "#3ac46a", "moicano"), "punk"), { piercing: true }), Espadachim: vestir(base("#c98f62", "#1c2a5a", "rabo", M), "samurai", { cor: "#2f5f9c", cor2: "#1c2a4a", cor3: "#cfe6f2" }), Ninja: vestir(base("#8a5230", "#c5283d", "espetado"), "ninja", { cor: "#7a1f24", cor2: "#f2a93b", chapeu: "faixaTesta", chapeuCor: "#f2a93b", chapeuCor2: "#7a1f24" }),
+}).map(([n, l]) => [n, comAnatomia(l)])));
 const PARADAS: [string, NomePose][] = [["Parado", "parado"], ["Mãos na cintura", "maosNaCintura"], ["Braços cruzados", "bracosCruzados"], ["Apontando", "apontando"], ["Acenando", "acenando"], ["Pensando", "pensando"], ["Dando de ombros", "deOmbros"], ["Comemorando", "comemorando"], ["Mãos na cabeça", "maosNaCabeca"], ["Mão no peito", "maoNoPeito"], ["Explicando", "explicando"], ["Mexendo no celular", "celular"], ["Agachado", "agachado"], ["Susto", "susto"], ["Medo", "medo"]];
 const ACOES: [string, NomeAcaoPlus][] = [["Pulo", "pulo"], ["Empurrar", "empurrar"], ["Carregar peso", "carregar"], ["Arremessar", "arremessar"], ["Chutar", "chutar"], ["Dançar", "dancar"], ["Comer", "comer"], ["Espreguiçar", "espreguicar"], ["Soco", "soco"], ["Voar", "voar"], ["Pouso de herói", "pousoHeroi"], ["Telecinese", "telecinese"]];
 const OBJ: [string, Objeto | ""][] = [["Nada", ""], ["Xícara", "xicara"], ["Copo", "copo"], ["Garrafa", "garrafa"], ["Celular", "celular"], ["Livro", "livro"], ["Sacola", "sacola"], ["Chaves", "chaves"], ["Caneta", "caneta"], ["Microfone", "microfone"], ["Folha", "folha"], ["Pão", "pao"], ["Moeda", "moeda"], ["Guarda-chuva", "guardaChuva"], ["Controle", "controle"], ["Lupa", "lupa"], ["Vassoura", "vassoura"]];

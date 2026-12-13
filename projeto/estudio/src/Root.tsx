@@ -1,6 +1,7 @@
 import { Volta2D, VOLTA_FRAMES } from "./bonecos/Volta2D";
 import { Pegar2D, PEGAR2D_DUR } from "./bonecos/Pegar2D";
 import { Coordenacao2D, COORD2D_DUR } from "./bonecos/Coordenacao2D";
+import { EstilosPoderes2D, ESTILOS2D_DUR } from "./bonecos/EstilosPoderes2D";
 import { CenaTeste, CenaTesteRevisao, CENA_W, CENA_H, CENA_FRAMES } from "./bonecos/CenaTeste";
 import { FolhaLuta, LUTA_W, LUTA_H } from "./bonecos/FolhaLuta";
 import { LutaTeste, LutaTesteRevisao, LUTA_V_W, LUTA_V_H, LUTA_V_FRAMES } from "./bonecos/LutaTeste";
@@ -68,6 +69,7 @@ export const Root: React.FC = () => (
     <Composition id="DemoSoco" component={DemoSoco} durationInFrames={SOCO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="DemoSocoRascunho" component={DemoSocoRascunho} durationInFrames={SOCO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Coordenacao2D" component={Coordenacao2D} durationInFrames={COORD2D_DUR} fps={30} width={1080} height={1920} />
+    <Composition id="EstilosPoderes2D" component={EstilosPoderes2D} durationInFrames={ESTILOS2D_DUR} fps={30} width={1080} height={1920} />
     <Composition id="Pegar2D" component={Pegar2D} durationInFrames={PEGAR2D_DUR} fps={30} width={1080} height={1920} />
     <Composition id="Volta2D" component={Volta2D} durationInFrames={VOLTA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Anatomia2D" component={Anatomia2D} durationInFrames={1} fps={30} width={2160} height={900} />
