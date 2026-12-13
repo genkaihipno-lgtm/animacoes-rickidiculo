@@ -1,5 +1,7 @@
 # Biblioteca de estilo: as 4 referências (analisadas em 06/12/2026)
 
+> Lutas de ficção científica (ref5, dez/2026): ver `LUTAS-SCIFI-REF5.md`.
+
 Material de **estudo**. Daqui só saem técnicas: nunca copiar os personagens, nomes, histórias, o poder de ninguém, o
 "@" do outro canal ou as cenas. No vídeo, a assinatura é sempre **@Rickidiculo**.
 
