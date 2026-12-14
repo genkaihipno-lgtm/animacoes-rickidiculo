@@ -47,8 +47,8 @@ export const telaDe = (c: Cam, w = W, h = H): Tela => { const cam = new THREE.Pe
 let cam1: HTMLCanvasElement | null = null;
 let cam2: HTMLCanvasElement | undefined;
 export const camada = (g: G, cor: string | undefined, pinta: (q: G) => void, depois?: (c: HTMLCanvasElement, q: G) => void) => {
-  if (!cor && !depois) { pinta(g); return; } const c = cam1 ?? (cam1 = document.createElement("canvas")); c.width = W; c.height = H; const q = c.getContext("2d")!; q.setTransform(g.getTransform()); pinta(q); q.resetTransform();
-  if (cor) { q.save(); q.globalCompositeOperation = "source-atop"; q.globalCompositeOperation = "multiply"; const d = cam2 ?? (cam2 = document.createElement("canvas")); d.width = W; d.height = H; const e = d.getContext("2d")!; e.drawImage(c, 0, 0); e.globalCompositeOperation = "source-in"; e.fillStyle = cor; e.fillRect(0, 0, W, H); q.drawImage(d, 0, 0); q.restore(); }
+  if (!cor && !depois) { pinta(g); return; } const c = cam1 ?? (cam1 = Object.assign(document.createElement("canvas"), { width: W, height: H })); const q = c.getContext("2d")!; q.resetTransform(); q.globalAlpha = 1; q.globalCompositeOperation = "source-over"; q.clearRect(0, 0, W, H); q.setTransform(g.getTransform()); pinta(q); q.resetTransform();
+  if (cor) { q.save(); q.globalCompositeOperation = "source-atop"; q.globalCompositeOperation = "multiply"; const d = cam2 ?? (cam2 = Object.assign(document.createElement("canvas"), { width: W, height: H })); const e = d.getContext("2d")!; e.globalCompositeOperation = "source-over"; e.clearRect(0, 0, W, H); e.drawImage(c, 0, 0); e.globalCompositeOperation = "source-in"; e.fillStyle = cor; e.fillRect(0, 0, W, H); q.drawImage(d, 0, 0); q.restore(); }
   if (depois) depois(c, q); else { g.save(); g.resetTransform(); g.drawImage(c, 0, 0); g.restore(); }
 };
 export const NOITE_COR = "#7f8fd0", MANHA_COR = "#ffdcb4";

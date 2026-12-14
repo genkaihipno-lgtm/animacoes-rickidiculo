@@ -9,13 +9,14 @@ import { InkPass, noInkFallback } from "../pisa/ink";
 import { LensBlur } from "../pisa/lensblur";
 import { GradeEffect, GRADES } from "../pisa/grade";
 import { Kit, MundoIvou, loadKit } from "../../mundos/ivou/mundo";
+import { usarAnatomia } from "../microondas/paper";
 import { CENAS } from "./cenas";
 import { Cam, Cena, FPS, G, H, QUADROS, W, assinatura, legenda, telaDe } from "./nucleo";
 
 const CAM0: Cam = { pos: [0, 1.5, 8], look: [0, 1, 0], fov: 40 };
 export const cenaDe = (T: number): Cena => { let c = CENAS[0]; for (const x of CENAS) if (T >= x.de) c = x; return c; };
 /** tudo o que não é o mundo 3D, no segundo T */
-export const desenhar = (g: G, T: number) => { const c = cenaDe(T); g.clearRect(0, 0, W, H); g.save(); c.pinta?.(g, T, telaDe(c.cam ? c.cam(T) : CAM0)); g.restore(); assinatura(g); if (!c.semLegenda) legenda(g, T); };
+export const desenhar = (g: G, T: number) => { usarAnatomia(true); const c = cenaDe(T); g.clearRect(0, 0, W, H); g.save(); c.pinta?.(g, T, telaDe(c.cam ? c.cam(T) : CAM0)); g.restore(); assinatura(g); if (!c.semLegenda) legenda(g, T); };
 
 const makeBloom = () => { const b = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.6, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 }), mip = b.mipmapBlurPass, setSize = mip.setSize.bind(mip); mip.setSize = (w: number, h: number) => setSize(Math.round((1920 * w) / Math.max(h, 1)), 1920); return b; };
 const fwd = new THREE.Vector3(), fpt = new THREE.Vector3();
@@ -31,6 +32,7 @@ const Mundo: React.FC<{ kit: Kit }> = ({ kit }) => {
     for (const ps of composer.passes) { const u = (ps.fullscreenMaterial as THREE.ShaderMaterial | undefined)?.uniforms; if (u?.cameraNear && u?.cameraFar) { u.cameraNear.value = pc.near; u.cameraFar.value = pc.far; } } composer.render(dt);
   }, 1);
   const cam = camera as THREE.PerspectiveCamera;
+  usarAnatomia(true); // em TODO quadro: se depender da cena anterior, cada bloco do render sai com um boneco diferente
   if (!pula) {
     const k = c.cam!(T), est = { horario: "dia", portaLan: 1, robo: { pos: [106.75, 0, -9.7], ry: 0.4 }, parte: 6, ...(c.est?.(T) ?? {}) } as Parameters<MundoIvou["update"]>[5];
     const alvo = mundo.update(cam, k, T, c.gente?.(T) ?? [], [], est); noInkFallback(mundo.root); if (k.roll) { cam.rotateZ(0); } cam.getWorldDirection(fwd); fpt.set(...(c.foco?.(T) ?? (alvo.toArray() as [number, number, number]))); fx.lens.focus = Math.max(0.05, fpt.sub(cam.position).dot(fwd)); fx.lens.cInf = 0;
@@ -41,9 +43,13 @@ const Mundo: React.FC<{ kit: Kit }> = ({ kit }) => {
 const useT = () => { const f = useCurrentFrame(), ts = (getInputProps() as { ts?: number[] }).ts; return ts ? ts[Math.min(ts.length - 1, f)] : f / FPS; };
 const Desenho: React.FC = () => { const ref = useRef<HTMLCanvasElement>(null), T = useT(); useLayoutEffect(() => { desenhar(ref.current!.getContext("2d")!, T); }, [T]); return <canvas ref={ref} width={W} height={H} style={{ position: "absolute", width: W, height: H }} />; };
 export const Ivou6: React.FC = () => {
+  canvasSeguro();
   const [kit, setKit] = useState<Kit | null>(null), [h] = useState(() => delayRender("mundo ivou", { timeoutInMilliseconds: 170000 })); useEffect(() => { loadKit().then((k) => { setKit(k); continueRender(h); }); }, [h]);
   return <AbsoluteFill style={{ background: "#14142a" }}>{kit ? <ThreeCanvas width={W} height={H} shadows gl={{ alpha: false, antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }} camera={{ fov: 50, near: 0.03, far: 800 }}><Mundo kit={kit} /></ThreeCanvas> : null}<Desenho /></AbsoluteFill>;
 };
+/** todo canvas 2D na memória comum: na placa de vídeo do notebook ele pode ser perdido no meio do render (placas, portas e bonecos somem) */
+let seguro = false;
+const canvasSeguro = () => { if (seguro) return; seguro = true; const P = HTMLCanvasElement.prototype, o = P.getContext as (...a: unknown[]) => unknown; (P as { getContext: unknown }).getContext = function (this: HTMLCanvasElement, t: string, a?: object) { return o.call(this, t, t === "2d" ? { ...a, willReadFrequently: true } : a); }; };
 export const IVOU6_DUR = QUADROS;
 
 /** REVISÃO sem o mundo 3D: PROPS {"ts":[1.2,3]} ou {"de":0,"n":24,"passo":0.1} ou {"cenas":["tenis"],"n":6} */
