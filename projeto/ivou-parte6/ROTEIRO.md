@@ -1,6 +1,8 @@
-# Ivou parte 6: "três mentiras" (roteiro v2, ESPERANDO APROVAÇÃO)
+# Ivou parte 6: "três mentiras" (roteiro v3, ESPERANDO APROVAÇÃO)
 
-- **Duração estimada:** uns 3 min 15 s (472 palavras faladas, mais uns 22 s de ação sem narração). Passa dos 3 min das partes 4 e 5 por causa da ação; a parte 3 teve 3 min 18 s.
+- **Formato:** 9:16 (vídeo curto, no máximo 3 min).
+- **Duração estimada:** uns 2 min 42 s (388 palavras faladas, mais uns 19 s de ação sem narração).
+- **v3 (pedido do dono, 14/12/2026):** mais curto. As datas e os números saíram da fala: alguns viraram texto curto no alto da tela, o resto fica na lista "Real".
 - **v2 (pedido do dono, 14/12/2026):** mais ação, partes em 2D para testar, e o Ivou inventando para ficar um passo à frente. Ele vê o problema e cria algo com o conhecimento infinito dele, até o que ninguém descobriu ainda ou de que todo mundo duvida.
 - **Começa de onde a parte 5 parou:** alguém entrou no servidor da Curva como administrador, de um celular, no centro. Só o Ivou tinha a senha. E a Nara guardou o celular.
 - **Frase da história:** o Ivou quer descobrir quem entregou a senha, MAS o tapa-olho sabe tudo menos ler gente, PORTANTO ele inventa, luta e descobre que o espião era uma coisa que ele mesmo construiu.
@@ -32,55 +34,55 @@ O Ivou, um moleque do bairro, ganhou a inteligência do Evil Morty. E tá saindo
 
 **3. O problema**
 *Visão do tapa-olho: a pupila da Nara dobra. "MENTIRA?" acende e falha.*
-Alguém usou a senha dele. E a Nara escondeu o celular. Mentira? O tapa-olho não sabe. Nem a gente: acertamos quem mente em cinquenta e quatro por cento das vezes. Quase uma moeda pro alto.
+Alguém usou a senha dele. E a Nara escondeu o celular. Mentira? O tapa-olho não sabe. Nem a gente: só acertamos quem mente cinquenta e quatro por cento das vezes.
 
 **4. As três mentiras**
 *Lan house, três conversas rápidas. O robozinho passa rodando no fundo das três (pista, a narração não fala dele).*
-Então ele espalhou um segredo falso: o cofre vai mudar de lugar. Pra Nara: segunda, na padaria. Pra Dona Cida: terça, na igreja. Pro padeiro: quarta, no posto. O carro do vereador ia mostrar quem vazou.
+Então ele contou um segredo falso: o cofre vai mudar de lugar. Pra Nara: segunda, na padaria. Pra Dona Cida: terça, na igreja. Pro padeiro: quarta, no posto. A mentira que vazar... mostra quem vazou.
 *Segunda. O carro preto para na padaria. O Ivou apaga o nome da Nara. Ela vê, da calçada.*
-Segunda. O carro parou na padaria. A mentira da Nara. Ele tirou ela de tudo.
+Segunda, o carro do vereador parou na padaria. A mentira da Nara. Ele tirou ela de tudo.
 
 **5. A virada**
 *Terça, igreja. O mesmo carro. Quarta, posto. O carro de novo. A porta abre: dois seguranças olham direto pro Ivou.*
-Mas na terça... o carro foi na igreja. E na quarta, no posto. As três vazaram. E dessa vez, viram o Ivou.
+Mas na terça, o carro foi na igreja. E na quarta, no posto. As três vazaram. E viram o Ivou.
 
 **6. Perseguição no posto**
 *Caderno do Ivou (2D puro, 4 s): a pata da lagartixa aberta em pelinhos, virando sola de tênis.*
-Só que ele já tinha um passo na frente. A lagartixa anda no teto com milhões de pelinhos no pé. Em dois mil e quatorze, uma pessoa subiu um vidro assim. O Ivou botou isso num tênis.
-*2.5D, 8 s sem narração: ele corre entre as bombas, desliza por baixo do braço de um segurança, sobe a parede do galpão correndo, pula de uma placa pra outra. Agora é a cena do começo: a sola pega poeira, pelinho por pelinho solta. Ele cai.*
+Só que ele tava um passo na frente. A lagartixa gruda com pelinhos no pé. Uma pessoa já subiu um vidro assim. O Ivou botou isso num tênis.
+*2.5D, 7 s sem narração: ele corre entre as bombas, desliza por baixo do braço de um segurança, sobe a parede do galpão correndo, pula de uma placa pra outra. Agora é a cena do começo: a sola pega poeira, pelinho por pelinho solta. Ele cai.*
 Mas lagartixa odeia poeira.
 *Uma moto entra derrapando. Ele cai na garupa. É a Nara.*
-Quem segurou a queda... foi a Nara. A que ele tirou de tudo.
+Quem salvou ele... foi a Nara.
 
 **7. A lanterna do ontem**
 *Lan house, noite. Os dois sem se falar. Caderno do Ivou (2D puro): um vidro por dentro, riscos de luz presos feito insetos no mel.*
-Na lan house, ele precisava ver o passado. Cientistas já prenderam a luz num cristal por um minuto. O Ivou viu o que ninguém descobriu: todo vidro guarda um pouquinho da luz de ontem.
-*Pessoas de época rindo de uma pedra caindo do céu; a pedra cai do lado delas.*
-Parece loucura? Já duvidaram até de pedra caindo do céu. E caía.
+Pra achar o espião, ele precisava ver o passado. Cientistas já guardaram luz num cristal por um minuto. O Ivou descobriu o que ninguém sabe: todo vidro guarda a luz de ontem.
+*Encarte de 2 s: pessoas de época rindo de uma pedra caindo do céu; a pedra cai do lado delas.*
+Loucura? Já duvidaram até de pedra caindo do céu.
 *Ele acende a lanterna na janela. A luz se solta e pinta fantasmas azuis na sala: as conversas, de trás pra frente.*
-A lanterna do ontem só lê uma vez. E mostrou as três conversas. Em todas, no canto... o robozinho.
-*Fantasma do Ivou digitando; o robozinho atrás, a lente no teclado. Corte por dentro: webcam com etiqueta de fábrica "1234".*
-A câmera veio da sucata, com a senha de fábrica. Em dois mil e dezesseis, um programa tomou centenas de milhares de aparelhos só testando senha assim. Ninguém entregou o Ivou. Ele construiu o espião.
+A lanterna mostrou as três conversas. Em todas, no canto... o robozinho.
+*Fantasma do Ivou digitando; o robozinho atrás, a lente no teclado. Corte por dentro: webcam com etiqueta de fábrica "1234". Texto no alto por 3 s: "2016: um programa tomou centenas de milhares de aparelhos assim".*
+A câmera veio da sucata, com a senha de fábrica. Igual em milhares de câmeras. Ninguém entregou o Ivou. Ele construiu o espião.
 *Outro fantasma: a Nara passando o celular, a rua inteira colocando dinheiro. Tela: "Vaquinha: servidor novo pro Ivou".*
-E a luz mostrou mais uma coisa. O segredo da Nara era uma vaquinha da rua. De presente, pra ele.
+E o segredo da Nara? Uma vaquinha da rua. De presente, pra ele.
 
 **8. A luta**
 *Antes dele falar, a lente do robozinho fica vermelha. Ele arranca o cartão da chave do cofre e foge pela porta. Na rua, o carro preto e os dois seguranças.*
-Não deu tempo de pedir desculpa. Alguém ligou o robozinho de longe... e ele fugiu com a chave do cofre.
-*2.5D, 12 s quase sem narração. Rua à noite, chuva fina. Um segurança agarra o Ivou; a Nara puxa o tapete da calçada da Dona Cida e derruba o outro. O Ivou gira, cola o tênis no portão limpo e passa por cima. Os dois cercam ele na parede.*
+Não deu tempo de pedir desculpa. O robozinho fugiu com a chave do cofre.
+*2.5D, 10 s quase sem narração. Rua à noite, chuva fina. Um segurança agarra o Ivou; a Nara puxa o tapete da calçada da Dona Cida e derruba o outro. O Ivou gira, cola o tênis no portão limpo e passa por cima. Os dois cercam ele na parede.*
 *Caderno do Ivou (2D puro, 4 s): a luz como água de rio, dando a volta numa pedra.*
-Cercado, ele abriu a última invenção. A luz dá a volta nele, feito água na pedra. Com micro-ondas, isso já foi feito. Com gente... só o Ivou.
+Cercado, ele abriu a última invenção. Uma capa que faz a luz dar a volta, feito água na pedra. Já fizeram com micro-ondas. Com gente... só o Ivou.
 *Ele some. Os seguranças se trombam. Tela preta: a visão dele.*
 Só que se a luz não encosta em você... você fica cego.
 *No preto, acende uma janelinha: a câmera do robozinho, filmando a rua.*
-E quem tava filmando a rua? O espião.
+Mas o espião... tava filmando tudo.
 *Ele se guia pela câmera do inimigo: desvia de um, o outro acerta a lixeira, a mão invisível pega o robozinho no ar. A capa cai. A rua inteira saiu pra calçada, de braços cruzados. Os seguranças recuam pro carro.*
 
 **9. As saídas**
-*Manhã. Senha nova, tampinha na lente. Cinco chaves de papel: Nara, Dona Cida, padeiro, costureira, barbeiro. Três encaixam, o cofre abre.*
-Senha nova e tampa na lente. E a chave, ele quebrou em cinco pedaços, pra cinco vizinhos. Três juntos abrem. Um sozinho, nem o Ivou. A chave reserva da internet também é dividida assim: entre sete pessoas.
+*Manhã. Senha nova, tampinha na lente. Cinco chaves de papel: Nara, Dona Cida, padeiro, costureira, barbeiro. Três encaixam, o cofre abre. Texto no alto por 3 s: "A chave reserva da internet também é dividida: 7 pessoas".*
+Senha nova, tampa na lente. E a chave virou cinco pedaços, pra cinco vizinhos. Três juntos abrem. Sozinho, nem o Ivou.
 *Porta da Nara. Ele sem o tapa-olho. Entrega o primeiro pedaço.*
-O primeiro pedaço foi pra Nara. Sem tapa-olho. Com desculpa.
+O primeiro foi pra Nara. Com um pedido de desculpa.
 
 **10. Pergunta pro público**
 *Os dois olhando pra câmera. Texto no alto: "E você?"*
@@ -88,7 +90,7 @@ E você? Testaria quem você ama... pra ter certeza?
 
 **11. Gancho da parte 7**
 *Esconderijo. Ele aponta a lanterna pra lente da webcam. A luz se solta e forma um rosto, devagar. A câmera para na borda: um tapa-olho igual ao dele.*
-Faltava uma luz pra ler: a da lente da câmera. Pra ver quem mais olhava por ela. O rosto apareceu. E usava... um tapa-olho igual ao dele.
+Faltava ler um vidro: a lente da câmera. Apareceu o rosto de outra pessoa. Com um tapa-olho... igual ao dele.
 *Corta seco.*
 Segue aí, na parte sete.
 

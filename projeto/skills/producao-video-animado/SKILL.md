@@ -8,7 +8,7 @@ description: "Conduz um vídeo animado do canal do roteiro à entrega: aprovaç�
 As regras do dono (`CLAUDE.md` ou `REGRAS-DO-CANAL.md`) mandam mais do que esta skill.
 
 ## 1. Ordem do trabalho
-1. **Formato:** vertical 1080x1920 (TikTok) ou 16:9 1920x1080 (YouTube, vídeo longo). Decidir ANTES de desenhar.
+1. **Formato:** vertical 1080x1920 (TikTok) ou 16:9 1920x1080 (YouTube, vídeo longo). **Perguntar ao dono em todo vídeo, antes do roteiro** (pedido de 14/12/2026): 9:16 é vídeo curto, de até 3 minutos; 16:9 é vídeo longo.
 2. **Roteiro** com história, tabela problema → solução e fontes. Esperar o "sim".
 3. **Voz:** perguntar sobre emoções. Crédito só com o "sim". Senha e chave quem digita é o dono.
 4. **Mundo e elenco**, depois as cenas em blocos, mostrando fotos.
