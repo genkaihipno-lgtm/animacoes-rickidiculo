@@ -21,6 +21,7 @@ import { Corpo2D, SEGURA, Tronco2D, braco2d, bracoNatural, camadaNatural, comAna
 import { cabelo3d, cabeloPreso, giroCabeca } from "../../bonecos/cabelo3d";
 import { casca } from "../../bonecos/papel25";
 import { Estilo, GeoEstilo, ajustaCorpo, ajustaFace, chapeuEstilo, fiosEstilo, mangaEstilo, moldaRosto, narizEstilo, orelha, papada, rostoEstilo, roupaEstilo, saiaEstilo, sobreBracos } from "../../bonecos/estilos";
+import { testeira } from "../../bonecos/testeira";
 import { PEGADAS, desenhaObjeto, ladoMao, noObjeto, ondeFica } from "../../bonecos/pegadas";
 import { AlvoMao, Braco3, CorpoGeo, Juntas, bracoAnat, camadasBraco } from "../../bonecos/anatomia";
 
@@ -90,6 +91,8 @@ export type PaperLook = {
   mulher?: "adulta" | "jovem"; labio?: string;
   /** corpo, rosto, desleixo, roupa do mundo, chapéu e adornos (bonecos/estilos.ts; só na anatomia nova) */
   estilo?: Estilo;
+  /** faixa na testa (bonecos/testeira.ts) e comprimento da saia em coxas (0,62 = acima do joelho; 1,25 = no meio da canela) */
+  faixa?: string; saiaLonga?: number;
   /** cachos cheios até o ombro (só na anatomia nova) */
   cabeloCheio?: boolean;
 };
@@ -472,7 +475,7 @@ const drawBody = (p: Pen, L: PaperLook, o: PaperPose) => {
   for (const s of [-1, 1]) if (s !== far) drawLeg(s, s < 0 ? legL : legR);
   const pelvis: P2[] = [[tx(waistY + 26) - HW * 0.96, waistY + 26], [tx(waistY + 26) + HW * 0.96, waistY + 26], [hipJ(1)[0] + 34 * narrow, hipY + 26], [tx(hipY), hipY + 34], [hipJ(-1)[0] - 34 * narrow, hipY + 26]];
   if (L.skirt || L.vestido) { // saia: trapézio do quadril até acima do joelho, com pregas (vestido: mais comprido, cor da blusa)
-    const kY = hipY + THIGH * (L.vestido ? 0.85 : 0.62), sw = (HW + (L.vestido ? 44 : 34)) * (1 - 0.2 * at);
+    const kY = hipY + THIGH * (L.saiaLonga ?? (L.vestido ? 0.85 : 0.62)), sw = (HW + (L.vestido ? 44 : 34)) * (1 - 0.2 * at);
     const saiaCol = L.vestido ? L.shirt : L.pants;
     const sk: P2[] = [[tx(waistY + 26) - HW * 0.92, waistY + 24], [tx(waistY + 26) + HW * 0.92, waistY + 24], [tx(kY) + sw + 10, kY], ...bend([tx(kY) + sw, kY + 4], [tx(kY), kY + 16], [tx(kY) - sw, kY + 4], 8), [tx(kY) - sw - 10, kY]];
     if (AN && L.skirt && !L.vestido) { const y0 = hipY - 26, w0 = HW * 0.84; sk[0] = [tx(y0) + t * 6 - w0, y0]; sk[1] = [tx(y0) + t * 6 + w0, y0]; }
@@ -703,6 +706,7 @@ export const paperHead = (p: Pen, L00: PaperLook, o: PaperPose, c: P2, t: number
   if (o.costas) { // nuca
     if (preso) cab3("frente"); else nuca(p, L, hx, hy, R, t, light); if (!preso && ehLongo(L.hairStyle)) cabeloNuca(p, L, hx, hy, R, t, light, o.hairSwing ?? 0);
     if (!L.capuz) chapeu(p, L.chapeu, L.chapeuCor ?? "#3a6ea5", L.chapeuCor2 ?? "#f2c14e", hx, hy, R, t, light);
+    if (L.faixa) testeira(p, L.faixa, hx, hy, R, t, true, light, L.hairStyle === "cachos");
     if (ES) { fiosEstilo(p, L, hx, hy, R, t, true, o.fase ?? 0, o.hairSwing ?? 0); chapeuEstilo(p, L, hx, hy, R, t, true, light, fx); }
     if (L.fone) fone(p, L.fone, hx, hy, R, t, light);
     p.rot = prevRot; if (pm !== null) usarMaterial(pm); return;
@@ -747,6 +751,7 @@ export const paperHead = (p: Pen, L00: PaperLook, o: PaperPose, c: P2, t: number
   bigode(p, L.barba, L.barbaCor ?? L.hair, fx, hy, tF, light);
   oculos(p, L.oculos, L.oculosCor ?? "#2b2733", fx, hy, tF);
   if (!L.capuz) chapeu(p, L.chapeu, L.chapeuCor ?? "#3a6ea5", L.chapeuCor2 ?? "#f2c14e", hx, hy, R, t, light);
+  if (L.faixa) testeira(p, L.faixa, hx, hy, R, t, false, light, L.hairStyle === "cachos");
   if (ES) chapeuEstilo(p, L, hx, hy, R, t, false, light, fx);
   if (o.luzTela) luzTela(p, hx, hy, R, o.luzTela);
   if (L.fone) fone(p, L.fone, hx, hy, R, t, light);

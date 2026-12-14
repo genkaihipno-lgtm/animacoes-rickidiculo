@@ -33,6 +33,8 @@ import { LutaAnime25, LutaAnimeMovimento } from "./bonecos/LutaAnime25";
 import { Anatomia2D } from "./bonecos/Anatomia2D";
 import { Anatomia25 } from "./bonecos/Anatomia25";
 import { ElencoCaique } from "./videos/caique/Elenco";
+import { INSTINTO_DUR, Instinto, InstintoFolha } from "./videos/instinto/Instinto";
+import { FotosCaique } from "./mundos/caique/Fundo";
 import { PorDentroCaique } from "./videos/caique/PorDentro";
 import { Sonda } from "./bonecos/Sonda";
 import { FolhaAcoesPlus, PLUS_W, PLUS_H, DemoAcoesPlus, PLUSV_W, PLUSV_H, PLUSV_FRAMES } from "./bonecos/FolhaPlus";
@@ -87,6 +89,9 @@ export const Root: React.FC = () => (
     <Composition id="LutaAnime25" component={LutaAnime25} durationInFrames={246} fps={30} width={1080} height={1920} />
     <Composition id="LutaAnimeMovimento" component={LutaAnimeMovimento} durationInFrames={1} fps={30} width={2160} height={1920} />
     <Composition id="ElencoCaique" component={ElencoCaique} durationInFrames={1} fps={30} width={2160} height={1500} />
+    <Composition id="Instinto" component={Instinto} durationInFrames={INSTINTO_DUR} fps={60} width={1080} height={1920} />
+    <Composition id="InstintoFolha" component={InstintoFolha} durationInFrames={1} fps={30} width={2160} height={2560} />
+    <Composition id="FotosCaique" component={FotosCaique} durationInFrames={8} fps={60} width={1080} height={1920} />
     <Composition id="PorDentroCaique" component={PorDentroCaique} durationInFrames={1} fps={30} width={2160} height={1280} />
     <Composition id="BonecosDemo" component={DemoAcoes} durationInFrames={DEMO_FRAMES} fps={30} width={DEMO_W} height={DEMO_H} />
     <Composition id="Microondas" component={Microondas} durationInFrames={MICRO_FRAMES} fps={30} width={1080} height={1920} />

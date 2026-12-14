@@ -1,4 +1,6 @@
-# Como despertar o Instinto Superior na vida real (roteiro v3, ESPERANDO APROVAÇÃO, 13/12/2026)
+# Como despertar o Instinto Superior na vida real (roteiro v3, APROVADO em 13/12/2026)
+
+- **Como foi produzido:** dia a dia em 2D num mundo 3D; luta e chinelo em 2.5D no mesmo mundo; narração com emoções; a Vó Dita tem voz própria (Lucinda).
 
 - **Pedido do dono (v3):** falar do **mushin**; o personagem **treinar mais**; a demonstração acontecer **no corpo dele**: zoom da câmera e explicação do que cada treino faz (ex.: meditação ajuda na espiritualidade, na mentalidade e relaxa o corpo).
 - **Mantido da v2:** Caíque (17, Salvador), Dona Lu (mãe), Vó Dita (70, mestra de capoeira), 2.5D em mundo 3D, objetivo de desviar do chinelo, placar.
