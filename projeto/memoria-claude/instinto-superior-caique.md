@@ -10,6 +10,7 @@ Em 13/12/2026 o dono aprovou o roteiro v3 (mushin, seis treinos, zoom dentro do 
 - **Narração:** com emoções; a Vó Dita tem voz própria, a "Lucinda".
 - **Render longo:** "Me mostra antes": mostrar fotos e um trecho da luta e esperar o "sim".
 - **Prévia de 13/12:** pediu solução para os problemas ([[todo-problema-tem-solucao]]); e sentiu falta do treino da montanha distante (enzan no metsuke) e do zanshin; final novo (v5) com eles escrito no ROTEIRO, esperando o "sim" dele para narração, cenas e render.
+- **13/12, depois:** vai para o **YouTube em 16:9 (1920x1080)**, com cenas mais abertas, vídeo longo, mais história, treinos e pessoas. Roteiro longo em `projeto/instinto-superior/ROTEIRO-LONGO.md`, esperando o "sim" (créditos do ElevenLabs e render longo também).
 
 Arquivos: `projeto/instinto-superior/` (voz, sons, mixagem), `estudio/src/videos/instinto/` (cenas), `estudio/src/mundos/caique/` (mundo dele, com LEIAME).
 
