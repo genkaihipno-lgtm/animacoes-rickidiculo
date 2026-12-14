@@ -51,6 +51,7 @@ As regras do dono (`CLAUDE.md` ou `REGRAS-DO-CANAL.md`) mandam mais do que esta 
 - Narração inteira de uma vez por voz. Tags de emoção em inglês entre colchetes, só onde a emoção muda. Números por extenso.
 - Extrair o tempo de cada palavra (`words.json`) e prender cenas e efeitos nas palavras. `cronograma.py` encaixa pausas e falas de outras vozes.
 - Mixagem: voz na frente, música que abaixa quando alguém fala, **-14 LUFS**, pico abaixo de -1 dB. Silêncio é efeito: use antes do maior golpe.
+- **Sons prontos de luta, batalha, energia, ficção científica e perseguição em `projeto/sons/`** (240, CC0; `LISTA.json` diz quando chega a batida; camadas no LEIAME). Olhe ali antes de sintetizar.
 - Efeitos sintetizados em `sfx.py` evitam problema de licença. Música do Incompetech leva crédito.
 - ffmpeg novo: `-filter_complex_script` saiu; use `-/filter_complex arquivo.txt`. `afade` quer `0.04`, não `.04`.
 

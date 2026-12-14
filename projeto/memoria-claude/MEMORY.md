@@ -19,3 +19,4 @@
 - [Ivou inventor](ivou-inventor.md) — pedido de 14/12: mais ação e uma invenção para cada problema (base real + salto + ponto fraco) em todo roteiro do Ivou
 - [Formato do vídeo](formato-do-video.md) — perguntar SEMPRE 9:16 (curto, até 3 min) ou 16:9 (longo) antes do roteiro
 - [Pergunta final que gera comentário](pergunta-final-comentarios.md) — objetiva, pede a teoria do próximo episódio sem dizer "o que você espera"
+- [Sons de luta e sci-fi](sons-de-luta.md) — 240 sons CC0 em projeto/sons (LISTA.json com o tempo da batida), pedido de 14/12

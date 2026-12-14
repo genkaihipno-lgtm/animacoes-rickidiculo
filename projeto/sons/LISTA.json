@@ -1,0 +1,1442 @@
+[
+ {
+  "arq": "1-golpes/soco-forte-01.ogg",
+  "dur": 0.47,
+  "batida": 0.032,
+  "origem": "kenney/impact-sounds/Audio/impactPunch_heavy_000.ogg"
+ },
+ {
+  "arq": "1-golpes/soco-forte-02.ogg",
+  "dur": 0.42,
+  "batida": 0.028,
+  "origem": "kenney/impact-sounds/Audio/impactPunch_heavy_001.ogg"
+ },
+ {
+  "arq": "1-golpes/soco-forte-03.ogg",
+  "dur": 0.37,
+  "batida": 0.02,
+  "origem": "kenney/impact-sounds/Audio/impactPunch_heavy_002.ogg"
+ },
+ {
+  "arq": "1-golpes/soco-forte-04.ogg",
+  "dur": 0.37,
+  "batida": 0.02,
+  "origem": "kenney/impact-sounds/Audio/impactPunch_heavy_003.ogg"
+ },
+ {
+  "arq": "1-golpes/soco-forte-05.ogg",
+  "dur": 0.42,
+  "batida": 0.028,
+  "origem": "kenney/impact-sounds/Audio/impactPunch_heavy_004.ogg"
+ },
+ {
+  "arq": "1-golpes/soco-medio-01.ogg",
+  "dur": 0.3,
+  "batida": 0.031,
+  "origem": "kenney/impact-sounds/Audio/impactPunch_medium_000.ogg"
+ },
+ {
+  "arq": "1-golpes/soco-medio-02.ogg",
+  "dur": 0.29,
+  "batida": 0.032,
+  "origem": "kenney/impact-sounds/Audio/impactPunch_medium_001.ogg"
+ },
+ {
+  "arq": "1-golpes/soco-medio-03.ogg",
+  "dur": 0.37,
+  "batida": 0.04,
+  "origem": "kenney/impact-sounds/Audio/impactPunch_medium_002.ogg"
+ },
+ {
+  "arq": "1-golpes/soco-medio-04.ogg",
+  "dur": 0.32,
+  "batida": 0.035,
+  "origem": "kenney/impact-sounds/Audio/impactPunch_medium_003.ogg"
+ },
+ {
+  "arq": "1-golpes/soco-medio-05.ogg",
+  "dur": 0.38,
+  "batida": 0.04,
+  "origem": "kenney/impact-sounds/Audio/impactPunch_medium_004.ogg"
+ },
+ {
+  "arq": "1-golpes/soco-estalado-01.ogg",
+  "dur": 0.58,
+  "batida": 0.142,
+  "origem": "opengameart/37-hitspunches/independent_nu_ljudbank-hits_and_punches/hits/hit01.mp3.flac"
+ },
+ {
+  "arq": "1-golpes/soco-estalado-02.ogg",
+  "dur": 0.74,
+  "batida": 0.054,
+  "origem": "opengameart/37-hitspunches/independent_nu_ljudbank-hits_and_punches/hits/hit02.mp3.flac"
+ },
+ {
+  "arq": "1-golpes/soco-estalado-03.ogg",
+  "dur": 0.56,
+  "batida": 0.121,
+  "origem": "opengameart/37-hitspunches/independent_nu_ljudbank-hits_and_punches/hits/hit03.mp3.flac"
+ },
+ {
+  "arq": "1-golpes/soco-estalado-04.ogg",
+  "dur": 0.64,
+  "batida": 0.143,
+  "origem": "opengameart/37-hitspunches/independent_nu_ljudbank-hits_and_punches/hits/hit04.mp3.flac"
+ },
+ {
+  "arq": "1-golpes/soco-estalado-05.ogg",
+  "dur": 0.59,
+  "batida": 0.118,
+  "origem": "opengameart/37-hitspunches/independent_nu_ljudbank-hits_and_punches/hits/hit05.mp3.flac"
+ },
+ {
+  "arq": "1-golpes/soco-estalado-06.ogg",
+  "dur": 0.54,
+  "batida": 0.072,
+  "origem": "opengameart/37-hitspunches/independent_nu_ljudbank-hits_and_punches/hits/hit06.mp3.flac"
+ },
+ {
+  "arq": "1-golpes/soco-estalado-07.ogg",
+  "dur": 0.72,
+  "batida": 0.165,
+  "origem": "opengameart/37-hitspunches/independent_nu_ljudbank-hits_and_punches/hits/hit07.mp3.flac"
+ },
+ {
+  "arq": "1-golpes/soco-estalado-08.ogg",
+  "dur": 0.66,
+  "batida": 0.144,
+  "origem": "opengameart/37-hitspunches/independent_nu_ljudbank-hits_and_punches/hits/hit08.mp3.flac"
+ },
+ {
+  "arq": "1-golpes/soco-estalado-09.ogg",
+  "dur": 0.45,
+  "batida": 0.173,
+  "origem": "opengameart/37-hitspunches/independent_nu_ljudbank-hits_and_punches/hits/hit09.mp3.flac"
+ },
+ {
+  "arq": "1-golpes/soco-estalado-10.ogg",
+  "dur": 0.38,
+  "batida": 0.02,
+  "origem": "opengameart/37-hitspunches/independent_nu_ljudbank-hits_and_punches/hits/hit10.mp3.flac"
+ },
+ {
+  "arq": "1-golpes/soco-estalado-11.ogg",
+  "dur": 0.52,
+  "batida": 0.05,
+  "origem": "opengameart/37-hitspunches/independent_nu_ljudbank-hits_and_punches/hits/hit11.mp3.flac"
+ },
+ {
+  "arq": "1-golpes/soco-estalado-12.ogg",
+  "dur": 0.44,
+  "batida": 0.056,
+  "origem": "opengameart/37-hitspunches/independent_nu_ljudbank-hits_and_punches/hits/hit12.mp3.flac"
+ },
+ {
+  "arq": "1-golpes/soco-seco-01.ogg",
+  "dur": 0.43,
+  "batida": 0.008,
+  "origem": "opengameart/punch/qubodupPunch/qubodupPunch/qubodupPunch01.flac"
+ },
+ {
+  "arq": "1-golpes/soco-seco-02.ogg",
+  "dur": 0.47,
+  "batida": 0.013,
+  "origem": "opengameart/punch/qubodupPunch/qubodupPunch/qubodupPunch02.flac"
+ },
+ {
+  "arq": "1-golpes/soco-seco-03.ogg",
+  "dur": 0.43,
+  "batida": 0.008,
+  "origem": "opengameart/punch/qubodupPunch/qubodupPunch/qubodupPunch03.flac"
+ },
+ {
+  "arq": "1-golpes/soco-seco-04.ogg",
+  "dur": 0.44,
+  "batida": 0.011,
+  "origem": "opengameart/punch/qubodupPunch/qubodupPunch/qubodupPunch04.flac"
+ },
+ {
+  "arq": "1-golpes/soco-seco-05.ogg",
+  "dur": 0.44,
+  "batida": 0.007,
+  "origem": "opengameart/punch/qubodupPunch/qubodupPunch/qubodupPunch05.flac"
+ },
+ {
+  "arq": "1-golpes/tapa-01.ogg",
+  "dur": 0.39,
+  "batida": 0.012,
+  "origem": "opengameart/40-wet-towel-clubpoundhitattack-sounds/wet_towel_on_body/wet_towel_on_body/wet_towel_on_body-01.flac"
+ },
+ {
+  "arq": "1-golpes/tapa-02.ogg",
+  "dur": 0.49,
+  "batida": 0.058,
+  "origem": "opengameart/40-wet-towel-clubpoundhitattack-sounds/wet_towel_on_body/wet_towel_on_body/wet_towel_on_body-02.flac"
+ },
+ {
+  "arq": "1-golpes/tapa-03.ogg",
+  "dur": 0.52,
+  "batida": 0.072,
+  "origem": "opengameart/40-wet-towel-clubpoundhitattack-sounds/wet_towel_on_body/wet_towel_on_body/wet_towel_on_body-03.flac"
+ },
+ {
+  "arq": "1-golpes/tapa-04.ogg",
+  "dur": 0.39,
+  "batida": 0.014,
+  "origem": "opengameart/40-wet-towel-clubpoundhitattack-sounds/wet_towel_on_body/wet_towel_on_body/wet_towel_on_body-04.flac"
+ },
+ {
+  "arq": "1-golpes/tapa-05.ogg",
+  "dur": 0.37,
+  "batida": 0.036,
+  "origem": "opengameart/40-wet-towel-clubpoundhitattack-sounds/wet_towel_on_body/wet_towel_on_body/wet_towel_on_body-05.flac"
+ },
+ {
+  "arq": "1-golpes/tapa-06.ogg",
+  "dur": 0.36,
+  "batida": 0.039,
+  "origem": "opengameart/40-wet-towel-clubpoundhitattack-sounds/wet_towel_on_body/wet_towel_on_body/wet_towel_on_body-06.flac"
+ },
+ {
+  "arq": "1-golpes/tapa-07.ogg",
+  "dur": 0.53,
+  "batida": 0.088,
+  "origem": "opengameart/40-wet-towel-clubpoundhitattack-sounds/wet_towel_on_body/wet_towel_on_body/wet_towel_on_body-07.flac"
+ },
+ {
+  "arq": "1-golpes/tapa-08.ogg",
+  "dur": 0.47,
+  "batida": 0.127,
+  "origem": "opengameart/40-wet-towel-clubpoundhitattack-sounds/wet_towel_on_body/wet_towel_on_body/wet_towel_on_body-08.flac"
+ },
+ {
+  "arq": "1-golpes/pancada-01.ogg",
+  "dur": 0.31,
+  "batida": 0.011,
+  "origem": "opengameart/thwack-sounds/thwack-1.0/PCM/thwack-01.wav"
+ },
+ {
+  "arq": "1-golpes/pancada-02.ogg",
+  "dur": 0.2,
+  "batida": 0.015,
+  "origem": "opengameart/thwack-sounds/thwack-1.0/PCM/thwack-02.wav"
+ },
+ {
+  "arq": "1-golpes/pancada-03.ogg",
+  "dur": 0.16,
+  "batida": 0.011,
+  "origem": "opengameart/thwack-sounds/thwack-1.0/PCM/thwack-03.wav"
+ },
+ {
+  "arq": "1-golpes/pancada-04.ogg",
+  "dur": 0.61,
+  "batida": 0.01,
+  "origem": "opengameart/thwack-sounds/thwack-1.0/PCM/thwack-04.wav"
+ },
+ {
+  "arq": "1-golpes/pancada-05.ogg",
+  "dur": 0.33,
+  "batida": 0.011,
+  "origem": "opengameart/thwack-sounds/thwack-1.0/PCM/thwack-05.wav"
+ },
+ {
+  "arq": "1-golpes/pancada-06.ogg",
+  "dur": 0.36,
+  "batida": 0.006,
+  "origem": "opengameart/thwack-sounds/thwack-1.0/PCM/thwack-06.wav"
+ },
+ {
+  "arq": "1-golpes/pancada-07.ogg",
+  "dur": 0.41,
+  "batida": 0.03,
+  "origem": "opengameart/thwack-sounds/thwack-1.0/PCM/thwack-07.wav"
+ },
+ {
+  "arq": "1-golpes/pancada-08.ogg",
+  "dur": 0.7,
+  "batida": 0.041,
+  "origem": "opengameart/thwack-sounds/thwack-1.0/PCM/thwack-08.wav"
+ },
+ {
+  "arq": "1-golpes/pancada-09.ogg",
+  "dur": 0.47,
+  "batida": 0.027,
+  "origem": "opengameart/thwack-sounds/thwack-1.0/PCM/thwack-09.wav"
+ },
+ {
+  "arq": "1-golpes/pancada-10.ogg",
+  "dur": 0.5,
+  "batida": 0.012,
+  "origem": "opengameart/thwack-sounds/thwack-1.0/PCM/thwack-10.wav"
+ },
+ {
+  "arq": "1-golpes/bloqueio-01.ogg",
+  "dur": 0.56,
+  "batida": 0.02,
+  "origem": "opengameart/10-impactshield-blocks/impact_-_starninjas/impact.1.ogg"
+ },
+ {
+  "arq": "1-golpes/bloqueio-02.ogg",
+  "dur": 0.31,
+  "batida": 0.015,
+  "origem": "opengameart/10-impactshield-blocks/impact_-_starninjas/impact.10.ogg"
+ },
+ {
+  "arq": "1-golpes/bloqueio-03.ogg",
+  "dur": 0.34,
+  "batida": 0.032,
+  "origem": "opengameart/10-impactshield-blocks/impact_-_starninjas/impact.2.ogg"
+ },
+ {
+  "arq": "1-golpes/bloqueio-04.ogg",
+  "dur": 0.3,
+  "batida": 0.071,
+  "origem": "opengameart/10-impactshield-blocks/impact_-_starninjas/impact.3.ogg"
+ },
+ {
+  "arq": "1-golpes/bloqueio-05.ogg",
+  "dur": 0.63,
+  "batida": 0.015,
+  "origem": "opengameart/10-impactshield-blocks/impact_-_starninjas/impact.4.ogg"
+ },
+ {
+  "arq": "1-golpes/bloqueio-06.ogg",
+  "dur": 0.29,
+  "batida": 0.025,
+  "origem": "opengameart/10-impactshield-blocks/impact_-_starninjas/impact.5.ogg"
+ },
+ {
+  "arq": "1-golpes/bloqueio-07.ogg",
+  "dur": 0.4,
+  "batida": 0.023,
+  "origem": "opengameart/10-impactshield-blocks/impact_-_starninjas/impact.6.ogg"
+ },
+ {
+  "arq": "1-golpes/bloqueio-08.ogg",
+  "dur": 0.32,
+  "batida": 0.043,
+  "origem": "opengameart/10-impactshield-blocks/impact_-_starninjas/impact.7.ogg"
+ },
+ {
+  "arq": "1-golpes/bloqueio-09.ogg",
+  "dur": 0.28,
+  "batida": 0.022,
+  "origem": "opengameart/10-impactshield-blocks/impact_-_starninjas/impact.8.ogg"
+ },
+ {
+  "arq": "1-golpes/bloqueio-10.ogg",
+  "dur": 0.38,
+  "batida": 0.042,
+  "origem": "opengameart/10-impactshield-blocks/impact_-_starninjas/impact.9.ogg"
+ },
+ {
+  "arq": "1-golpes/corpo-no-chao-01.ogg",
+  "dur": 0.47,
+  "batida": 0.084,
+  "origem": "opengameart/12-wet-towel-hittingfallingpunching-floor-sounds/wet_towel_on_floor/wet_towel_on_floor/wet_towel_on_floor-01.flac"
+ },
+ {
+  "arq": "1-golpes/corpo-no-chao-02.ogg",
+  "dur": 0.49,
+  "batida": 0.088,
+  "origem": "opengameart/12-wet-towel-hittingfallingpunching-floor-sounds/wet_towel_on_floor/wet_towel_on_floor/wet_towel_on_floor-02.flac"
+ },
+ {
+  "arq": "1-golpes/corpo-no-chao-03.ogg",
+  "dur": 0.47,
+  "batida": 0.024,
+  "origem": "opengameart/12-wet-towel-hittingfallingpunching-floor-sounds/wet_towel_on_floor/wet_towel_on_floor/wet_towel_on_floor-03.flac"
+ },
+ {
+  "arq": "1-golpes/corpo-no-chao-04.ogg",
+  "dur": 0.46,
+  "batida": 0.044,
+  "origem": "opengameart/12-wet-towel-hittingfallingpunching-floor-sounds/wet_towel_on_floor/wet_towel_on_floor/wet_towel_on_floor-04.flac"
+ },
+ {
+  "arq": "1-golpes/corpo-no-chao-05.ogg",
+  "dur": 0.38,
+  "batida": 0.016,
+  "origem": "opengameart/12-wet-towel-hittingfallingpunching-floor-sounds/wet_towel_on_floor/wet_towel_on_floor/wet_towel_on_floor-05.flac"
+ },
+ {
+  "arq": "1-golpes/corpo-no-chao-06.ogg",
+  "dur": 0.55,
+  "batida": 0.024,
+  "origem": "opengameart/12-wet-towel-hittingfallingpunching-floor-sounds/wet_towel_on_floor/wet_towel_on_floor/wet_towel_on_floor-06.flac"
+ },
+ {
+  "arq": "1-golpes/gemido-esforco-01.ogg",
+  "dur": 0.42,
+  "batida": 0.154,
+  "origem": "opengameart/15-vocal-male-strainhurtpainjump-sounds/slightscreams/slightscream-01.flac"
+ },
+ {
+  "arq": "1-golpes/gemido-esforco-02.ogg",
+  "dur": 0.31,
+  "batida": 0.114,
+  "origem": "opengameart/15-vocal-male-strainhurtpainjump-sounds/slightscreams/slightscream-02.flac"
+ },
+ {
+  "arq": "1-golpes/gemido-esforco-03.ogg",
+  "dur": 0.54,
+  "batida": 0.191,
+  "origem": "opengameart/15-vocal-male-strainhurtpainjump-sounds/slightscreams/slightscream-03.flac"
+ },
+ {
+  "arq": "1-golpes/gemido-esforco-04.ogg",
+  "dur": 0.54,
+  "batida": 0.129,
+  "origem": "opengameart/15-vocal-male-strainhurtpainjump-sounds/slightscreams/slightscream-04.flac"
+ },
+ {
+  "arq": "1-golpes/gemido-esforco-05.ogg",
+  "dur": 0.63,
+  "batida": 0.122,
+  "origem": "opengameart/15-vocal-male-strainhurtpainjump-sounds/slightscreams/slightscream-05.flac"
+ },
+ {
+  "arq": "1-golpes/gemido-esforco-06.ogg",
+  "dur": 0.45,
+  "batida": 0.149,
+  "origem": "opengameart/15-vocal-male-strainhurtpainjump-sounds/slightscreams/slightscream-06.flac"
+ },
+ {
+  "arq": "1-golpes/gemido-esforco-07.ogg",
+  "dur": 0.45,
+  "batida": 0.09,
+  "origem": "opengameart/15-vocal-male-strainhurtpainjump-sounds/slightscreams/slightscream-07.flac"
+ },
+ {
+  "arq": "1-golpes/gemido-esforco-08.ogg",
+  "dur": 0.37,
+  "batida": 0.172,
+  "origem": "opengameart/15-vocal-male-strainhurtpainjump-sounds/slightscreams/slightscream-08.flac"
+ },
+ {
+  "arq": "2-golpe-no-ar/vento-golpe-01.ogg",
+  "dur": 0.26,
+  "batida": 0.044,
+  "origem": "opengameart/swish-bamboo-stick-weapon-swhoshes/swoshes/swosh-01.flac"
+ },
+ {
+  "arq": "2-golpe-no-ar/vento-golpe-02.ogg",
+  "dur": 0.2,
+  "batida": 0.044,
+  "origem": "opengameart/swish-bamboo-stick-weapon-swhoshes/swoshes/swosh-02.flac"
+ },
+ {
+  "arq": "2-golpe-no-ar/vento-golpe-03.ogg",
+  "dur": 0.55,
+  "batida": 0.05,
+  "origem": "opengameart/swish-bamboo-stick-weapon-swhoshes/swoshes/swosh-03.flac"
+ },
+ {
+  "arq": "2-golpe-no-ar/vento-golpe-04.ogg",
+  "dur": 0.25,
+  "batida": 0.047,
+  "origem": "opengameart/swish-bamboo-stick-weapon-swhoshes/swoshes/swosh-04.flac"
+ },
+ {
+  "arq": "2-golpe-no-ar/vento-golpe-05.ogg",
+  "dur": 0.41,
+  "batida": 0.099,
+  "origem": "opengameart/swish-bamboo-stick-weapon-swhoshes/swoshes/swosh-05.flac"
+ },
+ {
+  "arq": "2-golpe-no-ar/vento-golpe-06.ogg",
+  "dur": 0.24,
+  "batida": 0.047,
+  "origem": "opengameart/swish-bamboo-stick-weapon-swhoshes/swoshes/swosh-06.flac"
+ },
+ {
+  "arq": "2-golpe-no-ar/vento-golpe-07.ogg",
+  "dur": 0.33,
+  "batida": 0.061,
+  "origem": "opengameart/swish-bamboo-stick-weapon-swhoshes/swoshes/swosh-07.flac"
+ },
+ {
+  "arq": "2-golpe-no-ar/vento-golpe-08.ogg",
+  "dur": 0.32,
+  "batida": 0.04,
+  "origem": "opengameart/swish-bamboo-stick-weapon-swhoshes/swoshes/swosh-08.flac"
+ },
+ {
+  "arq": "2-golpe-no-ar/vento-golpe-09.ogg",
+  "dur": 0.19,
+  "batida": 0.048,
+  "origem": "opengameart/swish-bamboo-stick-weapon-swhoshes/swoshes/swosh-09.flac"
+ },
+ {
+  "arq": "2-golpe-no-ar/vento-golpe-10.ogg",
+  "dur": 0.29,
+  "batida": 0.054,
+  "origem": "opengameart/swish-bamboo-stick-weapon-swhoshes/swoshes/swosh-10.flac"
+ },
+ {
+  "arq": "2-golpe-no-ar/vento-golpe-11.ogg",
+  "dur": 0.3,
+  "batida": 0.036,
+  "origem": "opengameart/swish-bamboo-stick-weapon-swhoshes/swoshes/swosh-11.flac"
+ },
+ {
+  "arq": "2-golpe-no-ar/vento-golpe-12.ogg",
+  "dur": 0.35,
+  "batida": 0.037,
+  "origem": "opengameart/swish-bamboo-stick-weapon-swhoshes/swoshes/swosh-12.flac"
+ },
+ {
+  "arq": "2-golpe-no-ar/vento-golpe-13.ogg",
+  "dur": 0.48,
+  "batida": 0.096,
+  "origem": "opengameart/swish-bamboo-stick-weapon-swhoshes/swoshes/swosh-13.flac"
+ },
+ {
+  "arq": "2-golpe-no-ar/vento-golpe-14.ogg",
+  "dur": 0.37,
+  "batida": 0.055,
+  "origem": "opengameart/swish-bamboo-stick-weapon-swhoshes/swoshes/swosh-14.flac"
+ },
+ {
+  "arq": "2-golpe-no-ar/vento-longo-01.ogg",
+  "dur": 0.82,
+  "batida": 0.348,
+  "origem": "opengameart/swish-bamboo-stick-weapon-swhoshes/swoshes/swosh-30.flac"
+ },
+ {
+  "arq": "2-golpe-no-ar/vento-longo-02.ogg",
+  "dur": 1.34,
+  "batida": 0.684,
+  "origem": "opengameart/swish-bamboo-stick-weapon-swhoshes/swoshes/swosh-31.flac"
+ },
+ {
+  "arq": "2-golpe-no-ar/vento-longo-03.ogg",
+  "dur": 1.38,
+  "batida": 0.865,
+  "origem": "opengameart/swish-bamboo-stick-weapon-swhoshes/swoshes/swosh-32.flac"
+ },
+ {
+  "arq": "2-golpe-no-ar/vento-longo-04.ogg",
+  "dur": 0.74,
+  "batida": 0.368,
+  "origem": "opengameart/swish-bamboo-stick-weapon-swhoshes/swoshes/swosh-33.flac"
+ },
+ {
+  "arq": "2-golpe-no-ar/vento-longo-05.ogg",
+  "dur": 0.87,
+  "batida": 0.619,
+  "origem": "opengameart/swish-bamboo-stick-weapon-swhoshes/swoshes/swosh-34.flac"
+ },
+ {
+  "arq": "2-golpe-no-ar/mega-vento-01.ogg",
+  "dur": 0.47,
+  "batida": 0.125,
+  "origem": "opengameart/wind-hit-time-morph/qubodup-timehitwind/qubodup-megaswosh1.wav"
+ },
+ {
+  "arq": "2-golpe-no-ar/mega-vento-02.ogg",
+  "dur": 0.56,
+  "batida": 0.065,
+  "origem": "opengameart/wind-hit-time-morph/qubodup-timehitwind/qubodup-megaswosh2.wav"
+ },
+ {
+  "arq": "2-golpe-no-ar/camera-lenta.ogg",
+  "dur": 0.84,
+  "batida": 0.724,
+  "origem": "opengameart/wind-hit-time-morph/qubodup-timehitwind/qubodup-slomo1.wav"
+ },
+ {
+  "arq": "3-espada/espada-01.ogg",
+  "dur": 0.83,
+  "batida": 0.179,
+  "origem": "opengameart/20-sword-sound-effects-attacks-and-clashes/sword_-_starninjas_1/sword - StarNinjas/sword.1.ogg"
+ },
+ {
+  "arq": "3-espada/espada-02.ogg",
+  "dur": 0.95,
+  "batida": 0.234,
+  "origem": "opengameart/20-sword-sound-effects-attacks-and-clashes/sword_-_starninjas_1/sword - StarNinjas/sword.10.ogg"
+ },
+ {
+  "arq": "3-espada/espada-03.ogg",
+  "dur": 0.81,
+  "batida": 0.104,
+  "origem": "opengameart/20-sword-sound-effects-attacks-and-clashes/sword_-_starninjas_1/sword - StarNinjas/sword.2.ogg"
+ },
+ {
+  "arq": "3-espada/espada-04.ogg",
+  "dur": 0.59,
+  "batida": 0.194,
+  "origem": "opengameart/20-sword-sound-effects-attacks-and-clashes/sword_-_starninjas_1/sword - StarNinjas/sword.3.ogg"
+ },
+ {
+  "arq": "3-espada/espada-05.ogg",
+  "dur": 0.54,
+  "batida": 0.158,
+  "origem": "opengameart/20-sword-sound-effects-attacks-and-clashes/sword_-_starninjas_1/sword - StarNinjas/sword.4.ogg"
+ },
+ {
+  "arq": "3-espada/espada-06.ogg",
+  "dur": 0.86,
+  "batida": 0.161,
+  "origem": "opengameart/20-sword-sound-effects-attacks-and-clashes/sword_-_starninjas_1/sword - StarNinjas/sword.5.ogg"
+ },
+ {
+  "arq": "3-espada/espadas-batendo-01.ogg",
+  "dur": 0.88,
+  "batida": 0.011,
+  "origem": "opengameart/20-sword-sound-effects-attacks-and-clashes/sword_clash_-_starninjas_0/sword_clash.1.ogg"
+ },
+ {
+  "arq": "3-espada/espadas-batendo-02.ogg",
+  "dur": 0.58,
+  "batida": 0.012,
+  "origem": "opengameart/20-sword-sound-effects-attacks-and-clashes/sword_clash_-_starninjas_0/sword_clash.10.ogg"
+ },
+ {
+  "arq": "3-espada/espadas-batendo-03.ogg",
+  "dur": 0.45,
+  "batida": 0.011,
+  "origem": "opengameart/20-sword-sound-effects-attacks-and-clashes/sword_clash_-_starninjas_0/sword_clash.2.ogg"
+ },
+ {
+  "arq": "3-espada/espadas-batendo-04.ogg",
+  "dur": 0.64,
+  "batida": 0.018,
+  "origem": "opengameart/20-sword-sound-effects-attacks-and-clashes/sword_clash_-_starninjas_0/sword_clash.3.ogg"
+ },
+ {
+  "arq": "3-espada/espadas-batendo-05.ogg",
+  "dur": 0.57,
+  "batida": 0.02,
+  "origem": "opengameart/20-sword-sound-effects-attacks-and-clashes/sword_clash_-_starninjas_0/sword_clash.4.ogg"
+ },
+ {
+  "arq": "3-espada/espadas-batendo-06.ogg",
+  "dur": 0.37,
+  "batida": 0.017,
+  "origem": "opengameart/20-sword-sound-effects-attacks-and-clashes/sword_clash_-_starninjas_0/sword_clash.5.ogg"
+ },
+ {
+  "arq": "4-energia/carregar-01.ogg",
+  "dur": 4.13,
+  "batida": 3.644,
+  "origem": "opengameart/electricity-game-sound-pack/charge.wav"
+ },
+ {
+  "arq": "4-energia/carregar-02.ogg",
+  "dur": 5.67,
+  "batida": 0.503,
+  "origem": "opengameart/electricity-game-sound-pack/chargestart.wav"
+ },
+ {
+  "arq": "4-energia/ligar-poder.ogg",
+  "dur": 1.3,
+  "batida": 0.255,
+  "origem": "opengameart/electricity-game-sound-pack/powerup.wav"
+ },
+ {
+  "arq": "4-energia/desligar-poder.ogg",
+  "dur": 1.99,
+  "batida": 0.411,
+  "origem": "opengameart/electricity-game-sound-pack/powerdown.wav"
+ },
+ {
+  "arq": "4-energia/faisca.ogg",
+  "dur": 4.94,
+  "batida": 2.782,
+  "origem": "opengameart/electricity-game-sound-pack/snaploop.wav"
+ },
+ {
+  "arq": "4-energia/modo-furia.ogg",
+  "dur": 3.37,
+  "batida": 1.512,
+  "origem": "opengameart/rage-mode/rage.wav"
+ },
+ {
+  "arq": "4-energia/sobrecarga.ogg",
+  "dur": 5.61,
+  "batida": 3.296,
+  "origem": "opengameart/overloading-sound/overloading.wav"
+ },
+ {
+  "arq": "4-energia/dreno.ogg",
+  "dur": 2.28,
+  "batida": 0.095,
+  "origem": "opengameart/energy-drain/qubodup-PowerDrain/qubodup-PowerDrain/flac/qubodup-PowerDrain.flac"
+ },
+ {
+  "arq": "4-energia/congelar.ogg",
+  "dur": 1.94,
+  "batida": 0.893,
+  "origem": "opengameart/freeze-spell-0/freeze.wav"
+ },
+ {
+  "arq": "4-energia/magia-01.ogg",
+  "dur": 1.59,
+  "batida": 0.604,
+  "origem": "opengameart/magic-spell-sfx/magical_1.ogg"
+ },
+ {
+  "arq": "4-energia/magia-02.ogg",
+  "dur": 1.38,
+  "batida": 0.285,
+  "origem": "opengameart/magic-spell-sfx/magical_2.ogg"
+ },
+ {
+  "arq": "4-energia/magia-03.ogg",
+  "dur": 1.82,
+  "batida": 0.216,
+  "origem": "opengameart/magic-spell-sfx/magical_3.ogg"
+ },
+ {
+  "arq": "4-energia/magia-04.ogg",
+  "dur": 1.81,
+  "batida": 0.433,
+  "origem": "opengameart/magic-spell-sfx/magical_4.ogg"
+ },
+ {
+  "arq": "4-energia/magia-05.ogg",
+  "dur": 1.44,
+  "batida": 0.259,
+  "origem": "opengameart/magic-spell-sfx/magical_5.ogg"
+ },
+ {
+  "arq": "4-energia/magia-06.ogg",
+  "dur": 1.11,
+  "batida": 0.446,
+  "origem": "opengameart/magic-spell-sfx/magical_6.ogg"
+ },
+ {
+  "arq": "4-energia/magia-07.ogg",
+  "dur": 1.54,
+  "batida": 0.83,
+  "origem": "opengameart/magic-spell-sfx/magical_7.ogg"
+ },
+ {
+  "arq": "4-energia/campo-de-forca-01.ogg",
+  "dur": 0.75,
+  "batida": 0.129,
+  "origem": "kenney/sci-fi-sounds/Audio/forceField_000.ogg"
+ },
+ {
+  "arq": "4-energia/campo-de-forca-02.ogg",
+  "dur": 0.75,
+  "batida": 0.14,
+  "origem": "kenney/sci-fi-sounds/Audio/forceField_001.ogg"
+ },
+ {
+  "arq": "4-energia/campo-de-forca-03.ogg",
+  "dur": 0.75,
+  "batida": 0.143,
+  "origem": "kenney/sci-fi-sounds/Audio/forceField_002.ogg"
+ },
+ {
+  "arq": "4-energia/campo-de-forca-04.ogg",
+  "dur": 0.76,
+  "batida": 0.137,
+  "origem": "kenney/sci-fi-sounds/Audio/forceField_003.ogg"
+ },
+ {
+  "arq": "4-energia/campo-de-forca-05.ogg",
+  "dur": 0.75,
+  "batida": 0.135,
+  "origem": "kenney/sci-fi-sounds/Audio/forceField_004.ogg"
+ },
+ {
+  "arq": "4-energia/escudo-01.ogg",
+  "dur": 1.04,
+  "batida": 0.42,
+  "origem": "opengameart/space-ship-shield-sounds/space shield sounds/space shield sounds - 1.wav"
+ },
+ {
+  "arq": "4-energia/escudo-02.ogg",
+  "dur": 1.05,
+  "batida": 0.17,
+  "origem": "opengameart/space-ship-shield-sounds/space shield sounds/space shield sounds - 2.wav"
+ },
+ {
+  "arq": "4-energia/escudo-03.ogg",
+  "dur": 1.05,
+  "batida": 0.269,
+  "origem": "opengameart/space-ship-shield-sounds/space shield sounds/space shield sounds - 3.wav"
+ },
+ {
+  "arq": "4-energia/escudo-04.ogg",
+  "dur": 1.04,
+  "batida": 0.42,
+  "origem": "opengameart/space-ship-shield-sounds/space shield sounds/space shield sounds - 4.wav"
+ },
+ {
+  "arq": "4-energia/escudo-05.ogg",
+  "dur": 1.06,
+  "batida": 0.407,
+  "origem": "opengameart/space-ship-shield-sounds/space shield sounds/space shield sounds - 5.wav"
+ },
+ {
+  "arq": "4-energia/escudo-06.ogg",
+  "dur": 1.05,
+  "batida": 0.403,
+  "origem": "opengameart/space-ship-shield-sounds/space shield sounds/space shield sounds - 6.wav"
+ },
+ {
+  "arq": "4-energia/escudo-07.ogg",
+  "dur": 1.05,
+  "batida": 0.351,
+  "origem": "opengameart/space-ship-shield-sounds/space shield sounds/space shield sounds - 7.wav"
+ },
+ {
+  "arq": "4-energia/escudo-08.ogg",
+  "dur": 1.05,
+  "batida": 0.409,
+  "origem": "opengameart/space-ship-shield-sounds/space shield sounds/space shield sounds - 8.wav"
+ },
+ {
+  "arq": "4-energia/escudo-09.ogg",
+  "dur": 1.05,
+  "batida": 0.408,
+  "origem": "opengameart/space-ship-shield-sounds/space shield sounds/space shield sounds - 9.wav"
+ },
+ {
+  "arq": "4-energia/campo-loop.ogg",
+  "dur": 5.24,
+  "batida": 1.754,
+  "origem": "opengameart/seamless-energy-emission-loop/movingshield_sound.ogg"
+ },
+ {
+  "arq": "5-ficcao/teleporte-01.ogg",
+  "dur": 1.43,
+  "batida": 0.301,
+  "origem": "opengameart/teleport-spell/teleport.wav"
+ },
+ {
+  "arq": "5-ficcao/teleporte-02.ogg",
+  "dur": 0.52,
+  "batida": 0.054,
+  "origem": "opengameart/teleport/172206__fins__teleport.wav"
+ },
+ {
+  "arq": "5-ficcao/teleporte-eletrico.ogg",
+  "dur": 0.76,
+  "batida": 0.007,
+  "origem": "opengameart/electricity-game-sound-pack/teleport_1.wav"
+ },
+ {
+  "arq": "5-ficcao/portal.ogg",
+  "dur": 0.57,
+  "batida": 0.471,
+  "origem": "opengameart/portal-sound/PortalSFX/PortalSFX/porta.ogg"
+ },
+ {
+  "arq": "5-ficcao/raio-01.ogg",
+  "dur": 0.92,
+  "batida": 0.04,
+  "origem": "opengameart/50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav/50-Free-SciFi-SFX-blacklodgegames.com_/50-Free-SciFi-SFX-blacklodgegames.com/blg_beam_01.wav"
+ },
+ {
+  "arq": "5-ficcao/raio-02.ogg",
+  "dur": 0.96,
+  "batida": 0.3,
+  "origem": "opengameart/50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav/50-Free-SciFi-SFX-blacklodgegames.com_/50-Free-SciFi-SFX-blacklodgegames.com/blg_beam_02.wav"
+ },
+ {
+  "arq": "5-ficcao/raio-03.ogg",
+  "dur": 0.88,
+  "batida": 0.271,
+  "origem": "opengameart/50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav/50-Free-SciFi-SFX-blacklodgegames.com_/50-Free-SciFi-SFX-blacklodgegames.com/blg_beam_03.wav"
+ },
+ {
+  "arq": "5-ficcao/laser-grande-01.ogg",
+  "dur": 0.68,
+  "batida": 0.007,
+  "origem": "kenney/sci-fi-sounds/Audio/laserLarge_000.ogg"
+ },
+ {
+  "arq": "5-ficcao/laser-grande-02.ogg",
+  "dur": 0.63,
+  "batida": 0.006,
+  "origem": "kenney/sci-fi-sounds/Audio/laserLarge_001.ogg"
+ },
+ {
+  "arq": "5-ficcao/laser-grande-03.ogg",
+  "dur": 0.62,
+  "batida": 0.007,
+  "origem": "kenney/sci-fi-sounds/Audio/laserLarge_002.ogg"
+ },
+ {
+  "arq": "5-ficcao/laser-grande-04.ogg",
+  "dur": 0.51,
+  "batida": 0.006,
+  "origem": "kenney/sci-fi-sounds/Audio/laserLarge_003.ogg"
+ },
+ {
+  "arq": "5-ficcao/laser-grande-05.ogg",
+  "dur": 0.55,
+  "batida": 0.005,
+  "origem": "kenney/sci-fi-sounds/Audio/laserLarge_004.ogg"
+ },
+ {
+  "arq": "5-ficcao/laser-digital-01.ogg",
+  "dur": 1.21,
+  "batida": 0.195,
+  "origem": "opengameart/63-digital-sound-effects-lasers-phasers-space-etc/Digital_SFX_Set/laser1.mp3"
+ },
+ {
+  "arq": "5-ficcao/laser-digital-02.ogg",
+  "dur": 1.17,
+  "batida": 0.149,
+  "origem": "opengameart/63-digital-sound-effects-lasers-phasers-space-etc/Digital_SFX_Set/laser2.mp3"
+ },
+ {
+  "arq": "5-ficcao/laser-digital-03.ogg",
+  "dur": 1.14,
+  "batida": 0.076,
+  "origem": "opengameart/63-digital-sound-effects-lasers-phasers-space-etc/Digital_SFX_Set/laser3.mp3"
+ },
+ {
+  "arq": "5-ficcao/laser-digital-04.ogg",
+  "dur": 1.14,
+  "batida": 0.141,
+  "origem": "opengameart/63-digital-sound-effects-lasers-phasers-space-etc/Digital_SFX_Set/laser4.mp3"
+ },
+ {
+  "arq": "5-ficcao/laser-digital-05.ogg",
+  "dur": 1.09,
+  "batida": 0.082,
+  "origem": "opengameart/63-digital-sound-effects-lasers-phasers-space-etc/Digital_SFX_Set/laser5.mp3"
+ },
+ {
+  "arq": "5-ficcao/canhao-laser.ogg",
+  "dur": 3.5,
+  "batida": 2.083,
+  "origem": "opengameart/doomsday-laser-cannon-sound-effect/doomsday_laser_cannon_short.wav"
+ },
+ {
+  "arq": "5-ficcao/robo-01.ogg",
+  "dur": 0.55,
+  "batida": 0.089,
+  "origem": "opengameart/50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav/50-Free-SciFi-SFX-blacklodgegames.com_/50-Free-SciFi-SFX-blacklodgegames.com/blg_a_robo_01.wav"
+ },
+ {
+  "arq": "5-ficcao/robo-02.ogg",
+  "dur": 0.56,
+  "batida": 0.434,
+  "origem": "opengameart/50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav/50-Free-SciFi-SFX-blacklodgegames.com_/50-Free-SciFi-SFX-blacklodgegames.com/blg_a_robo_02.wav"
+ },
+ {
+  "arq": "5-ficcao/robo-03.ogg",
+  "dur": 0.55,
+  "batida": 0.45,
+  "origem": "opengameart/50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav/50-Free-SciFi-SFX-blacklodgegames.com_/50-Free-SciFi-SFX-blacklodgegames.com/blg_a_robo_03.wav"
+ },
+ {
+  "arq": "5-ficcao/robo-04.ogg",
+  "dur": 0.52,
+  "batida": 0.246,
+  "origem": "opengameart/50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav/50-Free-SciFi-SFX-blacklodgegames.com_/50-Free-SciFi-SFX-blacklodgegames.com/blg_a_robo_04.wav"
+ },
+ {
+  "arq": "5-ficcao/robo-05.ogg",
+  "dur": 0.53,
+  "batida": 0.384,
+  "origem": "opengameart/50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav/50-Free-SciFi-SFX-blacklodgegames.com_/50-Free-SciFi-SFX-blacklodgegames.com/blg_a_robo_05.wav"
+ },
+ {
+  "arq": "5-ficcao/robo-06.ogg",
+  "dur": 0.52,
+  "batida": 0.297,
+  "origem": "opengameart/50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav/50-Free-SciFi-SFX-blacklodgegames.com_/50-Free-SciFi-SFX-blacklodgegames.com/blg_a_robo_06.wav"
+ },
+ {
+  "arq": "5-ficcao/robo-07.ogg",
+  "dur": 0.54,
+  "batida": 0.342,
+  "origem": "opengameart/50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav/50-Free-SciFi-SFX-blacklodgegames.com_/50-Free-SciFi-SFX-blacklodgegames.com/blg_a_robo_07.wav"
+ },
+ {
+  "arq": "5-ficcao/robo-08.ogg",
+  "dur": 0.6,
+  "batida": 0.327,
+  "origem": "opengameart/50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav/50-Free-SciFi-SFX-blacklodgegames.com_/50-Free-SciFi-SFX-blacklodgegames.com/blg_a_robo_08.wav"
+ },
+ {
+  "arq": "5-ficcao/nave-passando-01.ogg",
+  "dur": 1.26,
+  "batida": 0.415,
+  "origem": "opengameart/50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav/50-Free-SciFi-SFX-blacklodgegames.com_/50-Free-SciFi-SFX-blacklodgegames.com/blg_alien_starship_flyby_01.wav"
+ },
+ {
+  "arq": "5-ficcao/nave-passando-02.ogg",
+  "dur": 1.22,
+  "batida": 0.398,
+  "origem": "opengameart/50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav/50-Free-SciFi-SFX-blacklodgegames.com_/50-Free-SciFi-SFX-blacklodgegames.com/blg_alien_starship_flyby_02.wav"
+ },
+ {
+  "arq": "5-ficcao/nave-passando-03.ogg",
+  "dur": 1.34,
+  "batida": 0.418,
+  "origem": "opengameart/50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav/50-Free-SciFi-SFX-blacklodgegames.com_/50-Free-SciFi-SFX-blacklodgegames.com/blg_alien_starship_flyby_03.wav"
+ },
+ {
+  "arq": "5-ficcao/nave-passando-04.ogg",
+  "dur": 1.17,
+  "batida": 0.395,
+  "origem": "opengameart/50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav/50-Free-SciFi-SFX-blacklodgegames.com_/50-Free-SciFi-SFX-blacklodgegames.com/blg_alien_starship_flyby_04.wav"
+ },
+ {
+  "arq": "5-ficcao/nave-passando-05.ogg",
+  "dur": 1.28,
+  "batida": 0.424,
+  "origem": "opengameart/50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav/50-Free-SciFi-SFX-blacklodgegames.com_/50-Free-SciFi-SFX-blacklodgegames.com/blg_alien_starship_flyby_05.wav"
+ },
+ {
+  "arq": "5-ficcao/energia-zumbido-01.ogg",
+  "dur": 1.0,
+  "batida": 0.383,
+  "origem": "opengameart/50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav/50-Free-SciFi-SFX-blacklodgegames.com_/50-Free-SciFi-SFX-blacklodgegames.com/blg_energy_field_01.wav"
+ },
+ {
+  "arq": "5-ficcao/energia-zumbido-02.ogg",
+  "dur": 0.53,
+  "batida": 0.401,
+  "origem": "opengameart/50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav/50-Free-SciFi-SFX-blacklodgegames.com_/50-Free-SciFi-SFX-blacklodgegames.com/blg_energy_field_02.wav"
+ },
+ {
+  "arq": "5-ficcao/energia-zumbido-03.ogg",
+  "dur": 1.13,
+  "batida": 0.496,
+  "origem": "opengameart/50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav/50-Free-SciFi-SFX-blacklodgegames.com_/50-Free-SciFi-SFX-blacklodgegames.com/blg_energy_field_03.wav"
+ },
+ {
+  "arq": "5-ficcao/energia-zumbido-04.ogg",
+  "dur": 0.92,
+  "batida": 0.375,
+  "origem": "opengameart/50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav/50-Free-SciFi-SFX-blacklodgegames.com_/50-Free-SciFi-SFX-blacklodgegames.com/blg_energy_field_04.wav"
+ },
+ {
+  "arq": "5-ficcao/energia-zumbido-05.ogg",
+  "dur": 0.63,
+  "batida": 0.296,
+  "origem": "opengameart/50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav/50-Free-SciFi-SFX-blacklodgegames.com_/50-Free-SciFi-SFX-blacklodgegames.com/blg_energy_field_05.wav"
+ },
+ {
+  "arq": "5-ficcao/energia-zumbido-06.ogg",
+  "dur": 0.8,
+  "batida": 0.358,
+  "origem": "opengameart/50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav/50-Free-SciFi-SFX-blacklodgegames.com_/50-Free-SciFi-SFX-blacklodgegames.com/blg_energy_field_06.wav"
+ },
+ {
+  "arq": "5-ficcao/dobra-espacial.ogg",
+  "dur": 7.37,
+  "batida": 4.338,
+  "origem": "opengameart/warp-engine-engage-sound/warp engine engage_0-16bit.wav"
+ },
+ {
+  "arq": "5-ficcao/maquina-desligando.ogg",
+  "dur": 2.12,
+  "batida": 0.487,
+  "origem": "opengameart/machine-shutting-down/MachinePowerOff.ogg"
+ },
+ {
+  "arq": "5-ficcao/alarme-01.ogg",
+  "dur": 1.98,
+  "batida": 0.855,
+  "origem": "opengameart/30-cc0-sfx-loops/sfx_loops/alarm_01.ogg"
+ },
+ {
+  "arq": "5-ficcao/alarme-02.ogg",
+  "dur": 0.64,
+  "batida": 0.059,
+  "origem": "opengameart/30-cc0-sfx-loops/sfx_loops/alarm_02.ogg"
+ },
+ {
+  "arq": "5-ficcao/alarme-03.ogg",
+  "dur": 1.04,
+  "batida": 0.971,
+  "origem": "opengameart/30-cc0-sfx-loops/sfx_loops/alarm_03.ogg"
+ },
+ {
+  "arq": "5-ficcao/computador-01.ogg",
+  "dur": 5.0,
+  "batida": 2.171,
+  "origem": "kenney/sci-fi-sounds/Audio/computerNoise_000.ogg"
+ },
+ {
+  "arq": "5-ficcao/computador-02.ogg",
+  "dur": 5.0,
+  "batida": 3.548,
+  "origem": "kenney/sci-fi-sounds/Audio/computerNoise_001.ogg"
+ },
+ {
+  "arq": "6-batalha/explosao-01.ogg",
+  "dur": 0.78,
+  "batida": 0.005,
+  "origem": "kenney/sci-fi-sounds/Audio/explosionCrunch_000.ogg"
+ },
+ {
+  "arq": "6-batalha/explosao-02.ogg",
+  "dur": 1.36,
+  "batida": 0.008,
+  "origem": "kenney/sci-fi-sounds/Audio/explosionCrunch_001.ogg"
+ },
+ {
+  "arq": "6-batalha/explosao-03.ogg",
+  "dur": 1.25,
+  "batida": 0.236,
+  "origem": "kenney/sci-fi-sounds/Audio/explosionCrunch_002.ogg"
+ },
+ {
+  "arq": "6-batalha/explosao-04.ogg",
+  "dur": 1.55,
+  "batida": 0.006,
+  "origem": "kenney/sci-fi-sounds/Audio/explosionCrunch_003.ogg"
+ },
+ {
+  "arq": "6-batalha/explosao-05.ogg",
+  "dur": 1.97,
+  "batida": 0.047,
+  "origem": "kenney/sci-fi-sounds/Audio/explosionCrunch_004.ogg"
+ },
+ {
+  "arq": "6-batalha/explosao-grande.ogg",
+  "dur": 4.43,
+  "batida": 0.057,
+  "origem": "opengameart/chunky-explosion/Chunky Explosion.mp3"
+ },
+ {
+  "arq": "6-batalha/explosao-grave-01.ogg",
+  "dur": 1.94,
+  "batida": 0.246,
+  "origem": "kenney/sci-fi-sounds/Audio/lowFrequency_explosion_000.ogg"
+ },
+ {
+  "arq": "6-batalha/explosao-grave-02.ogg",
+  "dur": 0.98,
+  "batida": 0.123,
+  "origem": "kenney/sci-fi-sounds/Audio/lowFrequency_explosion_001.ogg"
+ },
+ {
+  "arq": "6-batalha/explosao-longe.ogg",
+  "dur": 2.88,
+  "batida": 0.843,
+  "origem": "opengameart/explosion-somewhere-far/explosion_somewhere_far.mp3"
+ },
+ {
+  "arq": "6-batalha/explosao-abafada.ogg",
+  "dur": 2.3,
+  "batida": 0.015,
+  "origem": "opengameart/muffled-distant-explosion/NenadSimic - Muffled Distant Explosion.wav"
+ },
+ {
+  "arq": "6-batalha/desabamento.ogg",
+  "dur": 3.89,
+  "batida": 1.755,
+  "origem": "opengameart/cave-in/cave_in_-_starninjas.ogg"
+ },
+ {
+  "arq": "6-batalha/tremor-01.ogg",
+  "dur": 6.0,
+  "batida": 2.939,
+  "origem": "opengameart/rumbling-sound-effects/rumbling17.wav"
+ },
+ {
+  "arq": "6-batalha/tremor-02.ogg",
+  "dur": 6.0,
+  "batida": 5.019,
+  "origem": "opengameart/rumbling-sound-effects/rumbling18.wav"
+ },
+ {
+  "arq": "6-batalha/vidro-quebrando-01.ogg",
+  "dur": 0.49,
+  "batida": 0.012,
+  "origem": "opengameart/75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_glass_breaking_01.ogg"
+ },
+ {
+  "arq": "6-batalha/vidro-quebrando-02.ogg",
+  "dur": 0.36,
+  "batida": 0.01,
+  "origem": "opengameart/75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_glass_breaking_02.ogg"
+ },
+ {
+  "arq": "6-batalha/vidro-quebrando-03.ogg",
+  "dur": 0.64,
+  "batida": 0.007,
+  "origem": "opengameart/75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_glass_breaking_03.ogg"
+ },
+ {
+  "arq": "6-batalha/vidro-quebrando-04.ogg",
+  "dur": 0.63,
+  "batida": 0.029,
+  "origem": "opengameart/75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_glass_breaking_04.ogg"
+ },
+ {
+  "arq": "6-batalha/vidro-quebrando-05.ogg",
+  "dur": 0.41,
+  "batida": 0.008,
+  "origem": "opengameart/75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_glass_breaking_05.ogg"
+ },
+ {
+  "arq": "6-batalha/vidro-quebrando-06.ogg",
+  "dur": 0.78,
+  "batida": 0.536,
+  "origem": "opengameart/75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_glass_breaking_06.ogg"
+ },
+ {
+  "arq": "6-batalha/coisa-quebrando-01.ogg",
+  "dur": 0.99,
+  "batida": 0.103,
+  "origem": "opengameart/75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_breaking_01.ogg"
+ },
+ {
+  "arq": "6-batalha/coisa-quebrando-02.ogg",
+  "dur": 0.39,
+  "batida": 0.01,
+  "origem": "opengameart/75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_breaking_02.ogg"
+ },
+ {
+  "arq": "6-batalha/coisa-quebrando-03.ogg",
+  "dur": 0.41,
+  "batida": 0.055,
+  "origem": "opengameart/75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_breaking_03.ogg"
+ },
+ {
+  "arq": "6-batalha/metal-caindo-01.ogg",
+  "dur": 0.79,
+  "batida": 0.231,
+  "origem": "opengameart/75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_metal_falling_01.ogg"
+ },
+ {
+  "arq": "6-batalha/metal-caindo-02.ogg",
+  "dur": 0.63,
+  "batida": 0.072,
+  "origem": "opengameart/75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_metal_falling_02.ogg"
+ },
+ {
+  "arq": "6-batalha/metal-caindo-03.ogg",
+  "dur": 0.25,
+  "batida": 0.025,
+  "origem": "opengameart/75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_metal_falling_03.ogg"
+ },
+ {
+  "arq": "6-batalha/metal-caindo-04.ogg",
+  "dur": 0.28,
+  "batida": 0.02,
+  "origem": "opengameart/75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_metal_falling_04.ogg"
+ },
+ {
+  "arq": "6-batalha/metal-caindo-05.ogg",
+  "dur": 0.32,
+  "batida": 0.016,
+  "origem": "opengameart/75-cc0-breaking-falling-hit-sfx/sfx_breaking_and_falling/bfh1_metal_falling_05.ogg"
+ },
+ {
+  "arq": "6-batalha/metal-batida-01.ogg",
+  "dur": 0.16,
+  "batida": 0.005,
+  "origem": "kenney/impact-sounds/Audio/impactMetal_heavy_000.ogg"
+ },
+ {
+  "arq": "6-batalha/metal-batida-02.ogg",
+  "dur": 0.36,
+  "batida": 0.005,
+  "origem": "kenney/impact-sounds/Audio/impactMetal_heavy_001.ogg"
+ },
+ {
+  "arq": "6-batalha/metal-batida-03.ogg",
+  "dur": 0.11,
+  "batida": 0.005,
+  "origem": "kenney/impact-sounds/Audio/impactMetal_heavy_002.ogg"
+ },
+ {
+  "arq": "6-batalha/metal-batida-04.ogg",
+  "dur": 0.2,
+  "batida": 0.005,
+  "origem": "kenney/impact-sounds/Audio/impactMetal_heavy_003.ogg"
+ },
+ {
+  "arq": "6-batalha/metal-batida-05.ogg",
+  "dur": 0.13,
+  "batida": 0.005,
+  "origem": "kenney/impact-sounds/Audio/impactMetal_heavy_004.ogg"
+ },
+ {
+  "arq": "7-perseguicao/arrancada.ogg",
+  "dur": 4.2,
+  "batida": 0.291,
+  "origem": "opengameart/car-acceleration/car acceleration.wav"
+ },
+ {
+  "arq": "7-perseguicao/motor-loop-01.ogg",
+  "dur": 0.86,
+  "batida": 0.787,
+  "origem": "opengameart/racing-car-engine-sound-loops/loop_0.wav"
+ },
+ {
+  "arq": "7-perseguicao/motor-loop-02.ogg",
+  "dur": 0.67,
+  "batida": 0.527,
+  "origem": "opengameart/racing-car-engine-sound-loops/loop_1_0.wav"
+ },
+ {
+  "arq": "7-perseguicao/motor-loop-03.ogg",
+  "dur": 0.68,
+  "batida": 0.575,
+  "origem": "opengameart/racing-car-engine-sound-loops/loop_2_0.wav"
+ },
+ {
+  "arq": "7-perseguicao/motor-loop-04.ogg",
+  "dur": 0.62,
+  "batida": 0.58,
+  "origem": "opengameart/racing-car-engine-sound-loops/loop_3_0.wav"
+ },
+ {
+  "arq": "7-perseguicao/motor-loop-05.ogg",
+  "dur": 0.63,
+  "batida": 0.409,
+  "origem": "opengameart/racing-car-engine-sound-loops/loop_4_0.wav"
+ },
+ {
+  "arq": "7-perseguicao/motor-loop-06.ogg",
+  "dur": 0.63,
+  "batida": 0.413,
+  "origem": "opengameart/racing-car-engine-sound-loops/loop_5_0.wav"
+ },
+ {
+  "arq": "7-perseguicao/carro-ligando.ogg",
+  "dur": 1.85,
+  "batida": 0.459,
+  "origem": "opengameart/car-sound-effects-pack-low-quality/car_engine_start_up_0.ogg"
+ },
+ {
+  "arq": "7-perseguicao/porta-carro-01.ogg",
+  "dur": 0.59,
+  "batida": 0.093,
+  "origem": "opengameart/car-sound-effects-pack-low-quality/car_door_close_0.ogg"
+ },
+ {
+  "arq": "7-perseguicao/porta-carro-02.ogg",
+  "dur": 0.35,
+  "batida": 0.124,
+  "origem": "opengameart/car-sound-effects-pack-low-quality/car_door_open_0.ogg"
+ },
+ {
+  "arq": "7-perseguicao/passo-pedra-01.ogg",
+  "dur": 0.37,
+  "batida": 0.009,
+  "origem": "opengameart/fantozzis-footsteps-grasssand-stone/Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-StoneL1.flac"
+ },
+ {
+  "arq": "7-perseguicao/passo-pedra-02.ogg",
+  "dur": 0.33,
+  "batida": 0.063,
+  "origem": "opengameart/fantozzis-footsteps-grasssand-stone/Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-StoneL2.flac"
+ },
+ {
+  "arq": "7-perseguicao/passo-pedra-03.ogg",
+  "dur": 0.33,
+  "batida": 0.09,
+  "origem": "opengameart/fantozzis-footsteps-grasssand-stone/Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-StoneL3.flac"
+ },
+ {
+  "arq": "7-perseguicao/passo-pedra-04.ogg",
+  "dur": 0.36,
+  "batida": 0.047,
+  "origem": "opengameart/fantozzis-footsteps-grasssand-stone/Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-StoneR1.flac"
+ },
+ {
+  "arq": "7-perseguicao/passo-pedra-05.ogg",
+  "dur": 0.31,
+  "batida": 0.022,
+  "origem": "opengameart/fantozzis-footsteps-grasssand-stone/Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-StoneR2.flac"
+ },
+ {
+  "arq": "7-perseguicao/passo-pedra-06.ogg",
+  "dur": 0.34,
+  "batida": 0.046,
+  "origem": "opengameart/fantozzis-footsteps-grasssand-stone/Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-StoneR3.flac"
+ },
+ {
+  "arq": "7-perseguicao/pulo-queda-01.ogg",
+  "dur": 0.58,
+  "batida": 0.159,
+  "origem": "opengameart/jump-landing/Jump 1.wav"
+ },
+ {
+  "arq": "7-perseguicao/pulo-queda-02.ogg",
+  "dur": 0.56,
+  "batida": 0.169,
+  "origem": "opengameart/jump-landing/Jump 2.wav"
+ },
+ {
+  "arq": "7-perseguicao/pulo-queda-03.ogg",
+  "dur": 0.68,
+  "batida": 0.278,
+  "origem": "opengameart/jump-landing/Jump 3.wav"
+ },
+ {
+  "arq": "7-perseguicao/arrastar-01.ogg",
+  "dur": 1.14,
+  "batida": 0.398,
+  "origem": "opengameart/scrapes/scrapes/scrape-1.wav"
+ },
+ {
+  "arq": "7-perseguicao/arrastar-02.ogg",
+  "dur": 1.28,
+  "batida": 0.447,
+  "origem": "opengameart/scrapes/scrapes/scrape-2.wav"
+ },
+ {
+  "arq": "7-perseguicao/arrastar-03.ogg",
+  "dur": 1.39,
+  "batida": 0.969,
+  "origem": "opengameart/scrapes/scrapes/scrape-3.wav"
+ },
+ {
+  "arq": "7-perseguicao/arrastar-04.ogg",
+  "dur": 1.39,
+  "batida": 0.679,
+  "origem": "opengameart/scrapes/scrapes/scrape-4.wav"
+ },
+ {
+  "arq": "7-perseguicao/arrastar-05.ogg",
+  "dur": 1.56,
+  "batida": 0.763,
+  "origem": "opengameart/scrapes/scrapes/scrape-5.wav"
+ },
+ {
+  "arq": "7-perseguicao/arrastar-06.ogg",
+  "dur": 1.29,
+  "batida": 0.594,
+  "origem": "opengameart/scrapes/scrapes/scrape-6.wav"
+ },
+ {
+  "arq": "7-perseguicao/arrastar-07.ogg",
+  "dur": 1.31,
+  "batida": 0.61,
+  "origem": "opengameart/scrapes/scrapes/scrape-7.wav"
+ },
+ {
+  "arq": "7-perseguicao/arrastar-08.ogg",
+  "dur": 1.47,
+  "batida": 0.685,
+  "origem": "opengameart/scrapes/scrapes/scrape-8.wav"
+ },
+ {
+  "arq": "7-perseguicao/chuva.ogg",
+  "dur": 20.0,
+  "batida": 2.771,
+  "origem": "opengameart/amb-rain-loop-1/amb_rain_loop_1.wav"
+ },
+ {
+  "arq": "7-perseguicao/chuva-trovao.ogg",
+  "dur": 30.0,
+  "batida": 22.555,
+  "origem": "opengameart/rain-long-thunder/rain-thunder.ogg"
+ },
+ {
+  "arq": "7-perseguicao/multidao.ogg",
+  "dur": 12.0,
+  "batida": 2.188,
+  "origem": "opengameart/crowd-shoutingspeaking-ambience/crowd_shouting.ogg"
+ }
+]

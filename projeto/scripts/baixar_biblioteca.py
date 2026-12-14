@@ -10,7 +10,7 @@ Fontes e licenças:
 - OpenGameArt: só os pacotes marcados como CC0 na própria página.
 - Incompetech (Kevin MacLeod): CC BY 4.0, PEDE CRÉDITO na descrição (texto em musica/CREDITOS.txt).
 """
-import json, os, re, sys, time, urllib.parse, urllib.request, zipfile
+import json, os, re, subprocess, sys, time, urllib.parse, urllib.request, zipfile
 
 sys.stdout.reconfigure(encoding="utf-8")
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "biblioteca")
@@ -48,6 +48,15 @@ def extrair(zipf, pasta):
         return
     with zipfile.ZipFile(zipf) as z:
         z.extractall(pasta)
+
+
+def extrair_7z(arq, pasta):
+    """O tar do Windows 10/11 abre .7z e recusa caminhos que saem da pasta."""
+    if os.path.isdir(pasta) and os.listdir(pasta):
+        return
+    os.makedirs(pasta, exist_ok=True)
+    tar = os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "System32", "tar.exe")
+    subprocess.run([tar, "-xf", arq, "-C", pasta], check=True)
 
 
 def registro(fonte, item, status):
@@ -161,6 +170,29 @@ OGA = [
     "100-cc0-sfx", "100-cc0-sfx-2", "80-cc0-creature-sfx", "50-cc0-retro-synth-sfx", "25-cc0-bang-firework-sfx",
     "40-cc0-water-splash-slime-sfx", "80-cc0-rpg-sfx", "50-cc0-sci-fi-sfx", "cc0-sound-effects",
     "51-ui-sound-effects-buttons-switches-and-clicks", "100-cc0-metal-and-wood-impact-sound-effects",
+    # 14/12/2026: luta (pedido do dono)
+    "37-hitspunches", "battle-sound-effects", "10-impactshield-blocks", "12-wet-towel-hittingfallingpunching-floor-sounds",
+    "40-wet-towel-clubpoundhitattack-sounds", "3-melee-sounds", "punch", "thwack-sounds", "150-combat-sound-effects",
+    "15-vocal-male-strainhurtpainjump-sounds", "75-cc0-breaking-falling-hit-sfx", "metal-impact-sounds",
+    # golpe no ar e espada
+    "swish-bamboo-stick-weapon-swhoshes", "swishes-sound-pack", "air-whoosh", "wierd-whooshes",
+    "20-sword-sound-effects-attacks-and-clashes", "medieval-sound-effects-weapon-impacts", "light-sabre-sounds",
+    # ficção científica
+    "63-digital-sound-effects-lasers-phasers-space-etc", "60-cc0-sci-fi-sfx", "doomsday-laser-cannon-sound-effect",
+    "seamless-energy-emission-loop", "space-sound-effects", "portal-sound", "space-ship-shield-sounds", "sci-fi-sounds",
+    "robot-1", "machine-shutting-down", "siclone-sound-effects", "50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav",
+    "overloading-sound", "7-space-sounds", "warp-engine-engage-sound", "electricity-game-sound-pack", "teleport",
+    # poderes
+    "rage-mode", "teleport-spell", "freeze-spell-0", "energy-drain", "magic-spell-sfx", "wind-hit-time-morph",
+    # batalha grande: explosão, tremor, desabamento, motor
+    "chunky-explosion", "muffled-distant-explosion", "synthesized-explosion", "explosion-somewhere-far",
+    "cave-in", "rocket-engine", "sci-fi-rts-war-unit-sounds", "helicopter-sounds", "rpg-sound-pack",
+    # perseguição: motor, chuva, passos, pulo, vidro, rua
+    "motor-sound-effect", "racing-car-engine-sound-loops", "car-acceleration", "car-sound-effects-pack-low-quality",
+    "supertuxkart-sound-effects", "30-cc0-sfx-loops", "rain-long-thunder", "amb-rain-loop-1", "storm-siren",
+    "fantozzis-footsteps-grasssand-stone", "jump-and-run-and-stand", "jump-landing-sound", "jump-landing",
+    "glass-break", "mechanical-sounds", "scrapes", "202-more-sound-effects", "droning-sound-effects",
+    "95-sfx-pack-beats-warrior-nian", "crowd-shoutingspeaking-ambience",
 ]
 
 
@@ -173,7 +205,8 @@ def opengameart():
             if not lic or "CC0" not in lic.group(0):
                 registro("opengameart", slug, "pulado (não é CC0)")
                 continue
-            links = sorted(set(re.findall(r"https://opengameart\.org/sites/default/files/[^\"'<>\s]+\.(?:zip|wav|ogg|mp3)", html)))
+            links = sorted(set(re.findall(r"https://opengameart\.org/sites/default/files/[^\"'<>\s]+\.(?:zip|7z|wav|ogg|mp3|flac)", html)))
+            links = [u for u in links if "/audio_preview/" not in u] or links  # a prévia repetida do site às vezes dá 404
             if not links:
                 registro("opengameart", slug, "sem arquivo")
                 continue
@@ -183,6 +216,8 @@ def opengameart():
                 baixar(u, dest)
                 if dest.lower().endswith(".zip"):
                     extrair(dest, os.path.splitext(dest)[0])
+                elif dest.lower().endswith(".7z"):
+                    extrair_7z(dest, os.path.splitext(dest)[0])
             registro("opengameart", slug, f"ok ({len(links)} arquivo(s))")
         except Exception as e:  # noqa: BLE001
             registro("opengameart", slug, f"FALHOU ({e})")
