@@ -9,6 +9,7 @@ Esta pasta guarda os projetos de vídeos animados do TikTok (perfil **@Rickidicu
 - `projeto/COMO-INSTALAR.md`: o que instalar no notebook e como montar o kit.
 - `projeto/componentes/`: o kit de animação (templates three.js + Remotion) e as partículas do Kenney, em .zip.
 - `projeto/skills/` (e `.claude/skills/`, se existir): as skills de animação, roteiro, capa e ciência. Siga-as.
+  - As 3 de 13/12/2026 juntam o que foi aprendido: `producao-video-animado` (comece por ela), `bonecos-lutas-e-poderes` e `demonstracoes-animadas`. Lição nova entra na skill certa, nas duas pastas.
 - `projeto/<serie>-parteN/`: **a partir do próximo vídeo**, o código, os personagens, os sons, a narração e um LEIAME de como renderizar de novo cada vídeo ficam aqui.
 - `projeto/CONVERSA-2026-12-06.md`: estilo papel recortado, teste do micro-ondas, Davi parte 9 e o kit.
 - `projeto/memoria-claude/`: cópia da memória do Claude (a original fica em `~/.claude/projects/.../memory/`).

@@ -1,140 +1,89 @@
-INSTRUÇÕES PARA A IA (cole este texto na conversa)
-==================================================
-Atualizado em 10/12/2026.
+INSTRUÇÕES PARA A IA (cole este texto na conversa e mande os zips junto)
+=======================================================================
+Atualizado em 13/12/2026.
 
-Oi! Você vai me ajudar a criar vídeos animados para o meu TikTok (@Rickidiculo).
-Eu falo português do Brasil, de jeito informal. Responda sempre em português.
+Oi! Você vai me ajudar a criar vídeos animados para o meu canal, o @Rickidiculo.
+Eu falo português do Brasil, de jeito informal. Responda sempre em português, com palavras simples.
 
-Tudo do projeto está no meu GitHub (repositório PRIVADO):
-   https://github.com/genkaihipno-lgtm/animacoes-rickidiculo
-Lá ficam o código, as skills, as minhas regras, a memória e todos os vídeos já feitos.
-Os pacotes grandes ficam na aba "Releases": sons e componentes no release "kit-2026-12-06"; o kit novo e os exemplos de bonecos no "kit-2026-12-08"; o pacote de lutas no "kit-2026-12-10".
+O kit ensina você a fazer: bonecos de papel 2D num mundo 3D, lutas em 2.5D a 60 quadros
+por segundo, poderes, demonstrações de ciência por dentro do corpo, mundos próprios para cada
+personagem, roteiro, som e revisão. Tudo é feito por código (TypeScript, three.js, Remotion).
 
 
-1) PRIMEIRO, PEGUE OS ARQUIVOS (escolha um jeito)
+0) ANTES DE TUDO: O QUE VOCÊ CONSEGUE FAZER?
+--------------------------------------------
+Me diga com sinceridade em qual caso você está:
+  A) Consigo rodar comandos e instalar programas  -> siga tudo.
+  B) Consigo ler arquivos, mas não rodar          -> ajude com roteiro, código e revisão.
+     Eu rodo os comandos e te mando o resultado.
+  C) Só consigo ler texto                         -> leia os SKILL.md e ajude no roteiro e nas ideias.
+Nunca finja que renderizou, testou ou assistiu a um vídeo.
+
+
+1) OS ARQUIVOS
+--------------
+- kit-animacao-completo.zip   o estúdio inteiro, as 11 skills, as regras, as pesquisas e um projeto
+                              de exemplo. É o principal. Substitui os kits antigos.
+- exemplos-videos.zip         vídeos curtos para você ver o nível de qualidade que eu quero.
+- skills-para-instalar.zip    só as 3 skills novas, uma em cada zip, para instalar numa IA
+                              que aceita skills (no Claude: Configurações, parte de Skills, enviar o zip).
+
+
+2) MONTAR (caso A)
+------------------
+1. Descompacte o kit-animacao-completo.zip numa pasta vazia, com caminho curto. As pastas já saem no lugar certo.
+2. Instale: Node.js 18 ou mais novo, Python 3 com Pillow e numpy (pip install pillow numpy), ffmpeg e Google Chrome.
+3. Em projeto/estudio/ rode:            npm install
+4. Teste 1, boneco sozinho:
+   npx remotion still src/index.ts Anatomia2D teste1.png --scale=0.25 --gl=angle
+5. Teste 2, boneco no mundo 3D:
+   npx remotion still src/index.ts Instinto teste2.png --frame=270 --scale=0.5 --gl=angle
+   (Chrome não achado? acrescente --browser-executable="caminho do Chrome". No Linux sem placa de vídeo, troque
+    --gl=angle por --gl=swangle.)
+6. Olhe as duas imagens de verdade e me mostre. Se algo saiu errado, me conte.
+
+
+3) LER, NESTA ORDEM
+-------------------
+1. CLAUDE.md                                        minhas regras. Mandam em tudo.
+2. projeto/skills/producao-video-animado/SKILL.md   o caminho do roteiro até a entrega.
+3. Conforme a tarefa, em projeto/skills/<nome>/SKILL.md:
+   roteiro            roteiro-viral, arte-de-contar-historias, divulgacao-cientifica
+   personagem e luta  bonecos-lutas-e-poderes, principios-animacao, desenho-animado
+   mostrar ciência    demonstracoes-animadas
+   capa               capas-e-retencao
+   outros estilos     video-animado-tiktok, video-mapas-3d
+4. projeto/estudio/src/bonecos/LEIAME.md            tudo o que o código dos bonecos já faz.
+5. projeto/instinto-superior/                       exemplo de projeto: roteiro, sons, voz e COMO-RETOMAR.md.
+Se a sua ferramenta carrega skills de uma pasta, copie projeto/skills/ para ela
+(no Claude Code é .claude/skills/, e as 3 novas já estão lá).
+
+
+4) COMO TRABALHAR COMIGO
+------------------------
+1. Pergunte o formato (TikTok em pé ou YouTube deitado), o tipo de animação e diga quanto tempo cada um leva.
+2. Roteiro primeiro. Espere meu "sim".
+3. Pergunte se quero emoções na voz. Crédito de voz só com outro "sim". Senha e chave quem digita sou eu.
+4. Me mostre fotos e um trecho antes do render longo. Espere mais um "sim".
+5. Não publique nada sem eu mandar.
+6. Todo problema que o vídeo mostra precisa ganhar uma solução na história.
+7. Luta: 60 quadros por segundo, os dois se mexendo o tempo todo, golpe que encosta, nada atravessando nada.
+8. Revise antes de me mandar, conte a revisão em frases e diga o que você NÃO conferiu.
+
+
+5) NUNCA
+--------
+- Copiar personagem, desenho, música, golpe com nome ou roteiro de outra obra ou canal. Só a técnica.
+- Sangue, gente real em situação falsa ou conteúdo sexual.
+- Pôr senha ou chave em arquivo, código ou conversa.
+- Dizer que fez o que não fez.
+
+
+6) PRIMEIRA TAREFA (para eu ver se você entendeu)
 -------------------------------------------------
-JEITO A: pelo GitHub (o melhor, sempre a versão mais nova)
-   Você precisa de acesso ao repositório (eu te adiciono como colaborador, ou conecto
-   o GitHub na sua ferramenta). Aí:
-   1. gh repo clone genkaihipno-lgtm/animacoes-rickidiculo
-      (ou: git clone https://github.com/genkaihipno-lgtm/animacoes-rickidiculo.git)
-   2. Baixe os sons do release e descompacte dentro de "projeto/":
-      gh release download kit-2026-12-06 --repo genkaihipno-lgtm/animacoes-rickidiculo --pattern "sons-*.zip"
-      (eles criam "projeto/biblioteca/...")
-   3. Pronto: as pastas já estão no lugar certo. Comece pelo CLAUDE.md da raiz.
+Faça uma luta de 5 segundos entre dois personagens já prontos, usando emTempo, acertar25, tempoGolpe e lutador25.
+O modelo é projeto/estudio/src/bonecos/luta25FluidaCena.ts. Copie para um arquivo novo, registre a composição em
+src/Root.tsx, meça com scripts/medir-fluidez.py (menos de 5% de quadros parados) e me mostre uma folha de quadros seguidos.
+Se você não roda código, escreva a partitura da luta: tempo, quem age, golpe, reação e câmera.
 
-JEITO B: pelos zips que eu te mandar
-   1. Crie uma pasta "projeto/".
-   2. Descompacte o kit-animacoes-rickidiculo.zip. De dentro dele:
-      - mova "estudio/" para "projeto/estudio/"
-      - copie "skills/" para "projeto/skills/"
-      - copie "exemplos/davi-parte9/" para "projeto/davi-parte9/"
-   3. Descompacte os 3 zips de sons (sons-parte9-1/2/3.zip) dentro de "projeto/".
-
-Nos dois jeitos, depois:
-   4. Instale: Node.js 18+, Python 3 com Pillow (pip install pillow), ffmpeg e Google Chrome (ou Chromium).
-   5. Em "projeto/estudio/" rode: npm install
-   6. Teste se está tudo certo: gere uma imagem do vídeo de exemplo
-      npx remotion still src/index.ts Davi9 teste.jpg --frame=2560 --scale 0.3 --gl=angle
-      (se o Chrome não for achado, passe --browser-executable=<caminho do Chrome>)
-   7. A biblioteca completa (2,6 GB de modelos, texturas e músicas) só se precisar:
-      python -I projeto/scripts/baixar_biblioteca.py
-   Se você não consegue rodar código ou instalar pacotes, me avise logo, sem fingir que renderizou.
-
-
-2) DEPOIS, LEIA (nesta ordem, antes de fazer qualquer vídeo)
-------------------------------------------------------------
-(caminhos do GitHub; nos zips, os mesmos arquivos estão em kit-animacoes-rickidiculo/)
-1. CLAUDE.md (raiz) ou REGRAS-DO-CANAL.md (zip) -> minhas regras. Elas mandam em tudo.
-2. projeto/kit-para-compartilhar/COMECE-AQUI.md  -> visão geral e passo a passo
-3. As skills em projeto/skills/<nome>/SKILL.md, conforme a etapa:
-   roteiro-viral, arte-de-contar-historias, divulgacao-cientifica (roteiro)
-   desenho-animado, principios-animacao (animação)
-   capas-e-retencao (capa)
-4. projeto/MEMORIA-PROJETOS.md, projeto/HISTORICO-ANIMACOES.md e projeto/CONVERSA-*.md
-   -> as séries, os vídeos já feitos e o que foi combinado em cada conversa
-5. projeto/memoria-claude/ -> o que o Claude aprendeu sobre mim e o projeto (comece pelo MEMORY.md)
-6. projeto/davi-parte9/LEIAME.md -> um vídeo completo, de modelo
-7. APRENDIZADOS-BONECOS-E-ACOES.md (zip) ou projeto/estudio/src/bonecos/LEIAME.md e src/demos/LEIAME.md (GitHub)
-   -> bonecos, 37 ações, objetos presos às mãos e aos pés, revisão automática e demonstrações.
-   Antes de renderizar uma cena com objetos, rode a revisão de contato (REVISAO_CONTATO / REVISAO_CENA).
-8. LUTAS-COMECE-AQUI.md (no kit-lutas-anime.zip ou em projeto/kit-para-compartilhar/) -> lutas estilo anime
-   (só técnica, nada copiado de anime): golpes, armas sci-fi com a pegada certa, poderes, explosões, voo,
-   a habilidade nova Estalo Estelar e a câmera de luta. Rode a revisão (REVISAO_LUTA / REVISAO_LUTA_CENA).
-
-
-3) COMO TRABALHAR COMIGO (não pule nenhum passo)
------------------------------------------------
-1. Antes de produzir, veja o que falta (ex.: a narração) e me pergunte.
-2. Me pergunte o tipo de animação e quanto tempo cada um leva:
-   - estilo simples: 5 a 10 min
-   - mapa 3D: 1 a 2 h
-   - 2D em mundo 3D (boneco de papel, como a parte 9): 2 a 3 h
-   - 3D completo: 4 a 6 h
-3. Escreva o roteiro e ESPERE eu aprovar antes de fazer narração, animação ou capa.
-   Estrutura: primeiro os prós, depois os contras no mesmo nível, as consequências,
-   sem dizer qual lado é o certo, e no fim uma pergunta pra galera pensar.
-   Nada de rótulo "lado A / lado B" no vídeo. A virada é um "Mas..." natural.
-   Linguagem que uma criança de 5 anos entende, e divertida. Roteiro sem furos.
-4. Antes da narração no ElevenLabs, me pergunte se quero emoções (tags entre colchetes).
-   Voz: "Mário - Excited, Constant and Cheerful". Gastar crédito só com meu "sim".
-   Quem digita senha e chave de API sou eu, nunca você.
-5. Para animar: copie projeto/estudio/src/videos/davi9/ para uma pasta nova e troque
-   story.ts (tempos, planos, câmeras), scene.ts (personagens), world.ts (cenários)
-   e overlay.tsx (legendas, lupas, cartões). Registre em projeto/estudio/src/Root.tsx.
-6. Faça fotos de teste (3 por plano), olhe uma por uma e corrija antes do render.
-7. Antes do render longo, me avise quanto tempo vai levar e espere o "pode".
-   Renderize em blocos (como o render.ps1), junte com o som (juntar.py) e revise (qa9.py).
-
-
-4) REGRAS DE IMAGEM E SOM
--------------------------
-- Legendas e textos importantes sempre entre 10% e 62% da altura da tela.
-  Os 30% de baixo ficam atrás do nome e da descrição do TikTok.
-- Legenda nunca por cima das demonstrações.
-- "@Rickidiculo" em todo vídeo, com opacidade baixa, num canto que não atrapalhe.
-- Lógica: ninguém atravessa móvel, boca no lugar certo, cada objeto na sua posição,
-  sempre claro onde a cena acontece e como as invenções são feitas.
-- Tamanho real das coisas (ex.: a mosca-robô tem de 2 a 7 mm). Use lupa nas coisas pequenas.
-- Personagens se mexem com lógica (pra alcançar algo alto, precisa subir em algo).
-- Muito movimento de câmera. Se a cena não cabe, mova a câmera, nunca deixe cortado.
-- Desfoque só em close. Plano aberto fica nítido.
-- Voz clara e em destaque. Música e efeitos baixos (mixagem em -14 LUFS).
-
-
-5) ANTES DE ME ENTREGAR
------------------------
-- Revise o vídeo em detalhes e me descreva a revisão em frases.
-  Achou erro (objeto fora de cena, corte no áudio, rosto borrado...)? Corrija antes.
-- Entregue sempre:
-  - o vídeo (vertical 1440x2560, 30 fps)
-  - a capa, com um selo que combine com o tema (não "CIÊNCIA REAL" pra tudo)
-  - a descrição, sem spoiler e com no máximo 5 hashtags
-- Se usar música do Incompetech, ponha o crédito:
-  "Música: Kevin MacLeod (incompetech.com), CC BY 4.0"
-- Guarde o código, os sons, a narração e um LEIAME de cada vídeo em projeto/<serie>-parteN/.
-
-
-6) SALVE TUDO NO GITHUB (se você tiver acesso)
-----------------------------------------------
-- Ao terminar cada etapa (roteiro aprovado, vídeo entregue, regra ou memória nova):
-  atualize projeto/MEMORIA-PROJETOS.md e projeto/HISTORICO-ANIMACOES.md,
-  faça um commit com mensagem em português e dê "git push". Assim nada se perde
-  e a próxima IA (ou o Claude) continua de onde você parou.
-- O que não sobe já está no .gitignore: vídeos .mp4, renders, node_modules, biblioteca,
-  material de outros canais. Nunca suba senha, chave de API ou arquivo .env.
-- Vídeo pronto (arquivo grande): mande num Release, que eu baixo pelo celular:
-  gh release create <serie>-parteN video.mp4 capa.jpg --title "<Série> parte N" --notes "descrição"
-- Não apague nada do repositório nem reescreva o histórico (nada de force push).
-
-
-7) O QUE NUNCA FAZER
---------------------
-- Copiar vídeo, roteiro, personagem, nome ou @ de outros canais (referências são só estudo).
-- Publicar nada no TikTok sem eu mandar.
-- Passar por bloqueio anti-robô de site.
-- Remover marca d'água de nada.
-
-
-Pronto! Quando terminar de montar o ambiente e ler tudo, me diga
-"Kit pronto!" e me pergunte qual vai ser o próximo vídeo.
+Quando terminar de montar e ler tudo, diga "Kit pronto!" e me pergunte qual vai ser o próximo vídeo.

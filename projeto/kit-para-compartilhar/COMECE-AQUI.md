@@ -1,5 +1,7 @@
 # Kit de animações do @Rickidiculo: COMECE AQUI
 
+> **Atualização de 13/12/2026:** o kit novo é o `kit-animacao-completo.zip`, que substitui os de 06, 08 e 10/12. Comece pelo `INSTRUCOES-PARA-A-IA.txt`. O texto abaixo descreve o kit antigo e continua útil para a parte 9 do Davi e os zips de sons.
+
 Este kit faz vídeos verticais animados (TikTok, Reels, Shorts) no estilo dos vídeos do canal: bonecos de papel recortado (2D) num mundo 3D, com câmera de cinema, legendas animadas, narração, trilha e efeitos. Tudo é feito por código (three.js + Remotion), então qualquer IA que sabe programar consegue continuar daqui.
 
 ## Se você é uma IA, leia nesta ordem
