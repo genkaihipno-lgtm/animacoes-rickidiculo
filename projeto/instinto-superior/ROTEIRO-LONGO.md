@@ -1,8 +1,8 @@
-# Como despertar o Instinto Superior na vida real (versão longa, YouTube 16:9): v7, 13/12/2026, ESPERANDO APROVAÇÃO
+# Como despertar o Instinto Superior na vida real (versão longa, YouTube 16:9): v8, 13/12/2026, ESPERANDO APROVAÇÃO
 
 - **Pedidos do dono:** tela 16:9 para o YouTube, cenas mais abertas, vídeo mais longo, mais história, mais treinos, mais pessoas. Todo problema com solução (regra 20). Treino da montanha distante e zanshin.
 - **Frase da história:** o Caíque quer desviar do chinelo da mãe, MAS reagir é lento demais e ele passa vergonha na frente da rua inteira, PORTANTO aprende a adivinhar, a soltar e a continuar atento, e descobre que cada pessoa da ladeira sabia um pedaço do caminho.
-- **O placar conta a história:** 214 x 0 → 300 x 0 → 399 x 1 → 400 x 1 → 400 x 4.
+- **O placar conta a história:** 214 x 0 → 300 x 0 → 399 x 1 → 400 x 1 → 400 x 4 → ladrão 1 x 0.
 - **As duas fases do instinto (como no anime):** no meio do vídeo ele desperta só o **presságio**: aura e olho prateado, mas cabelo ainda ESCURO; o corpo desvia sozinho, só que incompleto. No fim vem o **completo**: o cabelo fica branco. O público que conhece percebe; quem não conhece entende pela narração.
 - **Estilo:** dia a dia em 2D no mundo 3D; luta e chinelo em 2.5D.
 
@@ -155,12 +155,12 @@
 **25. Com ele mesmo: a vontade e a escolha**
 *Praia. A onda da vontade sobe, passa e vai embora. Depois, a mão dele: atrás dela aparecem todas as repetições e todas as pessoas que ensinaram.*
 > E a vontade que não para? Respira, e deixa ela passar. E se ficar forte demais, pede ajuda.
-> E quem escolheu? Ele. Lá no treino, cada vez que repetiu.
+> E quem escolheu? Quem sabe a resposta tá no treino, em cada vez que ele repetiu.
 
 ### PARTE 8: O ÚLTIMO CHINELO
 
 **26. A volta**
-*Domingo, a ladeira inteira de novo. O mesmo lugar do tombo. Ele não congela: respira. O olhar abre. Finta: nem pisca. Chinelo um, chinelo dois: desvia dos dois, sem aura nenhuma, só com o treino. Placar 400 x 3. A rua grita, o Tico pula, a mãe sorri.*
+*Domingo, a ladeira inteira de novo. O mesmo lugar do tombo. Ele não congela: respira. O olhar abre. Finta: nem pisca. Chinelo um, chinelo dois: desvia dos dois, sem aura nenhuma, só com o treino. Placar 400 x 3. A rua grita, o Tico pula, a mãe sorri. No canto do quadro, sem destaque, um homem de capuz parado na esquina olha os celulares de todo mundo (pista para quem rever).*
 > Domingo. A mesma rua. A mesma porta. A mãe girou o ombro. Finta... ele nem se mexeu. Aí veio o par. Ele desviou dos DOIS! A rua gritou. Ele, não.
 *Na janela de cima, uma mão enrugada tira um chinelo do pé.*
 > Porque ainda tinha... o da avó.
@@ -177,11 +177,30 @@
 6. *As ilusões voltam e se juntam nele, uma por uma. A consciência encaixa por último: ele pisca, surpreso, com o chinelo da Vó na mão. Sem olhar.*
 7. *Silêncio de um segundo. Aí o som volta inteiro, com a ladeira explodindo. Placar 400 x 4.*
 
-**28. O abraço**
-*O cabelo volta a ser preto, aos poucos. A Vó aprova com a cabeça, da janela. A mãe abre os braços, e dessa vez ele NÃO desvia.*
+**28. O ladrão (novo)**
+*Uns 20 segundos. A festa some de repente: o homem de capuz pula na frente de todo mundo e enfia a mão na cintura.*
+> Só que o chinelo da avó não era o último perigo do dia.
+> **LADRÃO:** Perdeu, perdeu! Passa tudo!
+1. *Rostos com medo. A Dona Lu puxa uma criança para trás dela. O cabo da arma mal aparece na cintura.*
+2. *O Caíque está longe, no alto da escadaria, ainda de cabelo branco. Detalhe no OMBRO do ladrão: ele começa a girar. É o mesmo sinal do chinelo.*
+> Mas, antes do braço, mexe o ombro. E isso o Caíque já tinha visto... quatrocentas vezes.
+3. *O som some outra vez. Ele desce a escadaria inteira num risco de luz, passando ENTRE as pessoas sem encostar em ninguém e deixando ilusões pelo caminho. A roupa e os cabelos da rua só balançam depois que ele passou.*
+4. *O ladrão puxa... e a mão sai VAZIA. Ele olha a mão. Olha para o lado. O Caíque está ali, calmo, segurando o pulso dele. A arma já está no chão, longe, embaixo do pé da Vó Dita. Ela não chegou a apontar para ninguém.*
+> Quando a mão saiu... não tinha mais nada nela.
+5. *O ladrão tenta se soltar. O Caíque não bate: só gira o corpo, como na ginga, e ele senta no chão sozinho, tonto.*
+> Nenhum soco. Os samurais tinham até um nome pra isso: mutô-dori. Tomar a espada do outro... de mãos vazias.
+6. *O ladrão levanta para fugir. PLAC! O chinelo da Dona Lu, na testa. Placar novo: LADRÃO 1 x 0.*
+> Já o ladrão... não tinha treinado pra desviar de chinelo.
+7. *Viatura no pé da ladeira, o ladrão sentado atrás. O Tico, com o celular na mão, descobre que esqueceu de gravar.*
+> Agora, presta atenção: isso aqui é desenho. Na vida real, não reage. Entrega o celular e depois liga pro um nove zero. Nenhum celular vale você.
+
+**29. O abraço**
+*O cabelo volta a ser preto, aos poucos. O Caíque olha a própria mão, a mesma da cena 20. Antes ela se mexeu sozinha e ele teve medo. Agora ela se mexeu para proteger, e ele sorri.*
+> E lembra da pergunta? Se o corpo foi sozinho, quem escolheu? Ele. Podia ter batido. Escolheu proteger.
+*A Vó aprova com a cabeça. A mãe abre os braços, e dessa vez ele NÃO desvia.*
 > **DONA LU:** Muito bem. Agora vai lavar a louça!
 
-**29. Pergunta**
+**30. Pergunta**
 *Todo mundo na escadaria. Ele olha para o público. No olho dele, um brilho prateado. O chinelo volta a girar e liga com o começo.*
 > E você? Pretende despertar o seu instinto superior?
 
@@ -196,7 +215,8 @@
 | Cai na finta | Montanha distante |
 | O segundo chinelo | Zanshin |
 | A vontade que não para | Respirar, deixar passar, pedir ajuda |
-| "Foi você que escolheu?" | Escolheu no treino |
+| "Foi você que escolheu?" | O treino prepara, e na hora do ladrão ele escolhe proteger |
+| O ladrão | No desenho, o Caíque desarma sem bater. Na vida real: não reagir, entregar e ligar 190 |
 
 ## Ciência dos treinos novos (os antigos estão no ROTEIRO.md)
 | Treino | O que se sabe | Cuidado |
@@ -204,7 +224,8 @@
 | Ritmo | Quem acompanha batida regular costuma bater um pouco antes dela ([revisão](https://pmc.ncbi.nlm.nih.gov/articles/PMC3677131)) | Não vale para todo povo nem toda pessoa ([estudo](https://arxiv.org/pdf/2107.03971)): por isso "quase sempre". Ligar isso a desviar é ideia nossa |
 | Plateia | Treinar com pressão ajudou na hora da pressão, efeito médio, 14 estudos ([análise](https://shura.shu.ac.uk/25578)) | 394 pessoas, esporte e polícia |
 | Dormir | Vantagem pequena do sono para guardar movimento, 48 estudos ([análise](https://boris.unibe.ch/146534)) | Discute-se se melhora ou só conserva ([estudo](https://pmc.ncbi.nlm.nih.gov/articles/PMC4412892)): falar "guarda", não "melhora". "Jogar treino fora" é força de expressão |
-| Panela quente | É o reflexo de retirada: o recado volta pela medula e a mão sai antes de a dor ser percebida | Reflexo não é treino nem decisão: serve só como exemplo de "corpo na frente" |
+| Ladrão | A polícia orienta não reagir, entregar e acionar o 190 ([PM, no Correio](https://www.correio24horas.com.br/salvador/desabafo-de-tatuadora-agredida-em-tentativa-de-assalto-ganha-repercussao-no-facebook-confira-dicas-de-como-agir-1012)). Mutô-dori existe: enfrentar desarmado quem está armado, da mesma escola do mestre que recebeu a carta do monge ([Yagyū](https://en.wikipedia.org/wiki/Yagy%C5%AB_Munetoshi)) | Correr tão rápido e desarmar assim é ficção. O aviso fica na voz E escrito na tela |
+| Panela quente | Reflexo de retirada: o recado vira na medula e a mão já sai antes de o cérebro registrar a dor ([livro-texto](https://iu.pressbooks.pub/humanphys/chapter/reflexes/)) | Reflexo não é treino nem decisão: serve só como exemplo de "corpo na frente" |
 | Variado, montanha, zanshin, vontade | Ver a tabela do final v5 no ROTEIRO.md | |
 
 ## Como o Instinto Superior funciona no anime (para a cena ficar fiel)
@@ -216,7 +237,7 @@
 **Ficção:** cabelo prateado, desviar com perfeição, o placar. **Respeito:** capoeira, kendo, zen e fé sem caricatura; chinelo de espuma no treino; nenhum golpe machuca; Goku só na fala.
 
 ## O que falta construir
-- **Pessoas:** Tico, Bira, Seu Nonô, Sensei Kenji, vizinhos e cachorro.
+- **Pessoas:** Ladrão (capuz, rosto comum, sem caricatura), Tico, Bira, Seu Nonô, Sensei Kenji, vizinhos e cachorro.
 - **Lugares que entram no mundo do Caíque:** largo da ladeira com plateia, jangada no mar com a serra ao longe, salão de kendo, quarto dele.
 - **Por dentro do corpo:** a linha do ritmo, a estante do sono, o olhar que abre. As 8 cenas de dentro que já existem são refeitas em 16:9.
-- **Voz:** narração inteira de novo, para a emoção ficar igual do começo ao fim; Vó Dita (Lucinda) com 3 falas; uma voz nova para a Dona Lu (1 fala).
+- **Voz:** narração inteira de novo, para a emoção ficar igual do começo ao fim; Vó Dita (Lucinda) com 3 falas; uma voz nova para a Dona Lu (1 fala) e uma para o ladrão (1 fala).
