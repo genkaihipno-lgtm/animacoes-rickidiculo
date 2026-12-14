@@ -48,6 +48,7 @@ Esta pasta guarda os projetos de vídeos animados do TikTok (perfil **@Rickidicu
     - Ações emendadas (`emTempo`), com molas e rastro (`lutador`). A pausa do golpe é câmera lenta (`tempoGolpe`), nunca quadro congelado. Os dois lutadores agem o tempo todo.
     - Golpe encosta de verdade e ninguém atravessa ninguém (`acertar`).
     - Antes de enviar: medir com `projeto/estudio/scripts/medir-fluidez.py` (menos de 5% de quadros parados na luta) e olhar quadros seguidos. Guia: `projeto/pesquisas/Fluidez e quadros.md`.
+20. Pedido de 13/12/2026: **todo problema mostrado no vídeo ganha uma solução**. Os contras (lado B) continuam no mesmo nível dos prós, mas cada um recebe uma saída concreta antes do fim (no Instinto Superior: mais treino, um treino certo para cada falha). A solução precisa ter base real e aparecer na história, com o personagem conseguindo. Ela não diz qual lado é o certo: a pergunta final para o público continua.
 
 ## Notebook
 Windows, GPU integrada Intel UHD Graphics (o render 3D é lento: prefira renderizar em blocos).

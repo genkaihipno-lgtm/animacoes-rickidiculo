@@ -76,6 +76,35 @@
 *O Caíque com a marca do chinelo na testa. O chinelo volta a girar (liga com o começo).*
 > E você? Se pudesse fazer tudo sem pensar... ia querer? Ou tem coisa que você prefere escolher?
 
+## Final novo (v4, 13/12/2026): ESPERANDO APROVAÇÃO
+Pedido do dono: o outro lado precisa ter solução (mais treino). Os blocos 1 a 12 ficam iguais. Depois da fala "E quem você acha que treinou tua mãe?" entram os blocos 13 e 14, e a pergunta muda.
+
+**13. Um treino para cada falha**
+*Quintal. Agora quem treina o Caíque é a Dona Lu, com a Vó Dita olhando. Cada problema do bloco 11 volta e é resolvido na mesma imagem em que apareceu.*
+> Então ele voltou pro treino. Agora... com a mãe!
+*As duas gavetas: a regra muda toda hora, a mão erra, erra... e acerta.*
+> O corpo só sabe um jeito? Treina misturado, mudando a regra. Quem pratica assim se adapta melhor ao que é novo.
+*Ombro falso, ombro falso, ombro de verdade. Ele aprende a esperar o chinelo sair da mão.*
+> Caiu na finta? Treina com finta. Em estudos, quem treinou assim passou a cair menos.
+*O surfista senta na areia, respira. A onda da vontade sobe, passa e vai embora.*
+> A vontade não para? Volta pro treino seis. Respira, e deixa ela passar. E se ela ficar forte demais, pede ajuda.
+*A mão que se mexia sozinha. Atrás dela aparecem todas as repetições dele, uma por uma.*
+> E quem escolheu? Ele. Lá no treino, cada vez que repetiu.
+
+**14. A volta**
+*Sala. O ombro gira: finta, ele nem pisca. Vêm os DOIS chinelos: ele desvia do primeiro e do segundo. Placar: 400 x 3. A mãe abre um sorriso e os dois se abraçam.*
+> A mãe girou o ombro. Finta... ele nem se mexeu. Aí veio o par. E ele desviou dos DOIS!
+
+**15. Pergunta (no lugar da antiga)**
+> E você? Se pudesse treinar uma coisa até fazer sem pensar... qual ia escolher?
+
+| Solução | O que se sabe | Cuidado |
+|---|---|---|
+| Treinar misturado | Prática variada ajudou a passar para situações novas, efeito médio, 34 estudos ([revisão](https://pubmed.ncbi.nlm.nih.gov/39205981/)) | Estudos de qualidade variada, efeito menor fora do laboratório |
+| Treinar com finta | Treinar a leitura melhorou a resposta a jogadas enganosas no badminton ([estudo](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.01132/full)) | Melhora menor que nas jogadas sem finta. Ninguém testou com chinelo |
+| Deixar a vontade passar | Meditação diminuiu a vontade em 17 testes ([revisão](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10583418/)) | Prova ainda fraca, não é tratamento: por isso o "pede ajuda" |
+| Quem escolheu | É uma ideia, não um resultado de estudo | Fica como visão da história |
+
 ## O que cada treino faz, e o cuidado com a fala
 | Treino | Por dentro | O que se sabe | Cuidado |
 |---|---|---|---|
