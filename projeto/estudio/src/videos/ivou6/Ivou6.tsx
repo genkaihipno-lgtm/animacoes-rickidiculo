@@ -16,7 +16,7 @@ import { Cam, Cena, FPS, G, H, QUADROS, W, assinatura, legenda, telaDe } from ".
 const CAM0: Cam = { pos: [0, 1.5, 8], look: [0, 1, 0], fov: 40 };
 export const cenaDe = (T: number): Cena => { let c = CENAS[0]; for (const x of CENAS) if (T >= x.de) c = x; return c; };
 /** tudo o que não é o mundo 3D, no segundo T */
-export const desenhar = (g: G, T: number) => { usarAnatomia(true); const c = cenaDe(T); g.clearRect(0, 0, W, H); g.save(); c.pinta?.(g, T, telaDe(c.cam ? c.cam(T) : CAM0)); g.restore(); assinatura(g); if (!c.semLegenda) legenda(g, T); };
+export const desenhar = (g: G, T: number) => { usarAnatomia(true); const c = cenaDe(T); g.clearRect(0, 0, W, H); g.save(); c.pinta?.(g, T, telaDe(c.cam ? c.cam(T) : CAM0)); g.restore(); if ((getInputProps() as { capa?: boolean }).capa) return; assinatura(g); if (!c.semLegenda) legenda(g, T); };
 
 const makeBloom = () => { const b = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.6, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 }), mip = b.mipmapBlurPass, setSize = mip.setSize.bind(mip); mip.setSize = (w: number, h: number) => setSize(Math.round((1920 * w) / Math.max(h, 1)), 1920); return b; };
 const fwd = new THREE.Vector3(), fpt = new THREE.Vector3();

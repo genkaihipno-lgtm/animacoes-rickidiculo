@@ -13,3 +13,7 @@
    - O look de quem luta passa por `look25()`; sem isso o boneco 2.5D perde tapa-olho, terno e expressão.
 3. Som: `python mix6.py` (copie antes `sfx/` da parte 5). `conf_voz.py` transcreve a mix e confere a voz com a legenda.
 4. Render: `render.ps1` (blocos de 240 quadros, pula os prontos), depois `juntar.py`. Capa: `capa.py`. Descrição: `DESCRICAO.txt`.
+   - Capa: a base é a cena de 83,2 s sem legenda (`PROPS='{"capa":true,"ts":[83.2]}'`) e os rostos vêm de 26, 28 e 31 s.
+
+## Entregue em 14/12/2026
+Release `ivou-parte6` do GitHub: vídeo 1440x2560 a 60 quadros (9.630 quadros, 160,5 s), versão leve para celular, capa e descrição. Conferência: nenhum quadro parado na abertura, na corrida e na luta; som em -15,4 LUFS com pico de -2,2 dB.

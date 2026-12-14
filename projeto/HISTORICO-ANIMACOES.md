@@ -27,6 +27,7 @@ Os roteiros, a decupagem, a ciência com fontes e o que é ficção de cada víd
 | Parte 3: a isca | https://claude.ai/artifact/7gbm2gvEZ3wXUwHp5KKUDU |
 | Parte 4: a cara de paisagem | `projeto/ivou-parte4/ROTEIRO.md` (código, som e LEIAME na mesma pasta); vídeo, capa e descrição no Release `ivou-parte4` do GitHub |
 | Parte 5: o tapa-olho | `projeto/ivou-parte5/ROTEIRO.md` (código, som, capa e LEIAME na mesma pasta); vídeo, capa e descrição no Release `ivou-parte5` do GitHub |
+| Parte 6: três mentiras | `projeto/ivou-parte6/ROTEIRO.md` (código, som, capa e LEIAME na mesma pasta); vídeo, capa e descrição no Release `ivou-parte6` do GitHub |
 
 ## Outros
 | Item | Link |

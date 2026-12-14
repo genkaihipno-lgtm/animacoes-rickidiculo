@@ -62,6 +62,12 @@ As regras do dono (`CLAUDE.md` ou `REGRAS-DO-CANAL.md`) mandam mais do que esta 
 4. Dizer o tempo estimado e esperar o "sim".
 5. Render em blocos, com `--gl=angle` no Windows, em segundo plano. `--scale` tem que dar medida inteira.
 - Referência: notebook com Intel UHD fez cerca de 5 quadros por segundo a 720p.
+- Lições do Ivou parte 6 (14/12/2026): 9.630 quadros em 1440x2560 levaram cerca de 1 h 20 min.
+  - **Placas, portas e bonecos que somem no meio do render** (nas fotos soltas não aparece): o navegador perde os canvas 2D da placa de vídeo. Use `canvasSeguro()` de `videos/ivou6/Ivou6.tsx` (`willReadFrequently`) e reaproveite os canvas auxiliares.
+  - **Boneco trocando de corpo entre blocos:** opção global como `usarAnatomia(true)` tem que ser ligada em todo quadro, não só em uma cena.
+  - Mudou o código, apague o bundle antigo. Para corrigir um trecho, apague só o bloco dele e rode o render de novo.
+  - Junte os blocos com `-c:v copy`: segundos, sem perda. Recomprimir levou 22 minutos.
+  - Prévia em vídeo inteira, com folha de um quadro por segundo, pega defeito que foto solta não pega.
 
 ## 7. Revisão antes de mostrar
 - [ ] Cada cena diz onde acontece. Nada cortado, nada atravessando, objeto na mão.
