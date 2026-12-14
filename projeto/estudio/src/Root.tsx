@@ -89,7 +89,7 @@ export const Root: React.FC = () => (
     <Composition id="LutaAnime25" component={LutaAnime25} durationInFrames={246} fps={30} width={1080} height={1920} />
     <Composition id="LutaAnimeMovimento" component={LutaAnimeMovimento} durationInFrames={1} fps={30} width={2160} height={1920} />
     <Composition id="ElencoCaique" component={ElencoCaique} durationInFrames={1} fps={30} width={2160} height={1500} />
-    <Composition id="Instinto" component={Instinto} durationInFrames={INSTINTO_DUR} fps={60} width={1080} height={1920} />
+    <Composition id="Instinto" component={Instinto} durationInFrames={INSTINTO_DUR} fps={60} width={1920} height={1080} />
     <Composition id="InstintoFolha" component={InstintoFolha} durationInFrames={1} fps={30} width={2160} height={2560} />
     <Composition id="FotosCaique" component={FotosCaique} durationInFrames={8} fps={60} width={1080} height={1920} />
     <Composition id="PorDentroCaique" component={PorDentroCaique} durationInFrames={1} fps={30} width={2160} height={1280} />

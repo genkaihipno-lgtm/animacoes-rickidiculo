@@ -5,11 +5,13 @@ import { pose } from "../../bonecos/movimento";
 import { CAIQUE } from "../caique/cast";
 import type { PaperLook } from "../microondas/paper";
 import { seta } from "./dentro";
-import { G, H, P2, W, bola, bon2, cartaz, clamp, degrade, faixa, face, hash, lerp, luz, pulo, sm, texto, trilha, u01 } from "./nucleo";
+import { G, P2, LX0, LX1, LY0, LY1, bola, bon2, cartaz, clamp, degrade, faixa, face, hash, lerp, luz, pulo, sm, texto, trilha, u01 } from "./nucleo";
+/** folha local: 1080 x 1920 no meio da tela larga */
+const W = 1080, H = 1920;
 
 const B = { skin: "#d9a577", hair: "#1c1a22", hairStyle: "coque", shirt: "#2c3f6c", pants: "#20284a", shoes: "#6b4a2c", sole: "#c9a56a" } as PaperLook;
 const SAMURAI = vestir(B, "samurai", { cor: "#3a4f86", cor2: "#b8343c", cor3: "#e9c46a" }), MESTRE = vestir({ ...B, hair: "#8f8f98" } as PaperLook, "quimono", { cor: "#2f3f5c", cor2: "#e9c46a", cor3: "#f4f1ea" }), MONGE = vestir({ ...B, hairStyle: "careca", skin: "#cf9a6c" } as unknown as PaperLook, "quimono", { cor: "#d9862c", cor2: "#7a3b1c", cor3: "#f4e8cc" });
-const morro = (g: G, y: number, a: number, s: number, cor: string, dx: number) => { g.fillStyle = cor; g.beginPath(); g.moveTo(-40, H); for (let x = -40; x <= W + 40; x += 24) g.lineTo(x, y + Math.sin((x + dx) * 0.006 * s) * a + Math.sin((x + dx) * 0.017 * s + 2) * a * 0.35); g.lineTo(W + 40, H); g.fill(); };
+const morro = (g: G, y: number, a: number, s: number, cor: string, dx: number) => { g.fillStyle = cor; g.beginPath(); g.moveTo(LX0 - 40, H); for (let x = LX0 - 40; x <= LX1 + 40; x += 24) g.lineTo(x, y + Math.sin((x + dx) * 0.006 * s) * a + Math.sin((x + dx) * 0.017 * s + 2) * a * 0.35); g.lineTo(LX1 + 40, H); g.fill(); };
 const bambu = (g: G, x: number, t: number, s: number, cor: string) => { const b = Math.sin(t * 0.9 + x) * 14; for (let i = 0; i < 9; i++) trilha(g, [[x + (b * i * i) / 60, H - i * 220], [x + (b * (i + 1) ** 2) / 60, H - (i + 1) * 220 + 12]], 26 * s, cor); };
 /** lâmina de papel: (x, y) = guarda, a = ângulo */
 const espada = (g: G, x: number, y: number, a: number, L: number, brilho = 0) => { g.save(); g.translate(x, y); g.rotate(a); g.strokeStyle = "#14142a"; g.lineWidth = 6; g.fillStyle = "#e8eef8"; g.beginPath(); g.moveTo(0, -9); g.quadraticCurveTo(L * 0.6, -18, L, -4); g.quadraticCurveTo(L * 0.6, 4, 0, 9); g.closePath(); g.fill(); g.stroke(); g.fillStyle = "#e9c46a"; g.fillRect(-8, -24, 14, 48); g.fillStyle = "#2a2030"; g.fillRect(-84, -11, 78, 22); if (brilho) { const x1 = L * brilho; g.globalCompositeOperation = "lighter"; g.strokeStyle = "#ffffff"; g.lineWidth = 12; g.globalAlpha = 0.9; g.beginPath(); g.moveTo(Math.max(0, x1 - 50), -10); g.lineTo(x1, -11); g.stroke(); } g.restore(); };
@@ -17,7 +19,7 @@ const espada = (g: G, x: number, y: number, a: number, L: number, brilho = 0) =>
 /** "Mas os samurais já falavam de um estado parecido. Mushin. A mente sem mente." */
 export const samurai = (g: G, t: number) => {
   const z = 1 + t * 0.014; g.save(); g.translate(540, 900); g.scale(z, z); g.translate(-540, -900); degrade(g, ["#0c1236", "#243068", "#5a5a9a"]); luz(g, 730, 700, 620, "rgba(200,215,255,0.55)", 1); bola(g, 730, 700, 205, "#f6efd2"); for (const [x, y, r] of [[670, 660, 34], [780, 770, 46], [770, 620, 22]]) bola(g, x, y, r, "#e6dcb4");
-  morro(g, 1080, 60, 1, "#2c3570", t * 6); morro(g, 1190, 44, 1.5, "#1e2758", t * 14); bambu(g, 70, t, 1, "#16204a"); bambu(g, 190, t + 2, 0.7, "#1a2552"); bambu(g, 1010, t + 1, 1.1, "#16204a"); g.fillStyle = "#121a40"; g.fillRect(-60, 1400, W + 120, 600);
+  morro(g, 1080, 60, 1, "#2c3570", t * 6); morro(g, 1190, 44, 1.5, "#1e2758", t * 14); bambu(g, 70, t, 1, "#16204a"); bambu(g, 190, t + 2, 0.7, "#1a2552"); bambu(g, 1010, t + 1, 1.1, "#16204a"); g.fillStyle = "#121a40"; g.fillRect(LX0 - 60, 1400, 2100, 600);
   // a pétala chega perto, ele nem se mexe... e a espada já passou
   const corta = sm(3.0, 3.18, t), P = coordenar(pose("parado", { turn: 0.55, armL: [26, -60], armR: [22, -70], handL: "fist", handR: "fist", legL: [10, 0.1], legR: [12, 0.1], blink: 0.95, face: face("serio") }), [{ f: 90, dur: 8, pose: { turn: 0.55, blink: 0, armR: [78, 8], armL: [30, -80], handR: "fist", handL: "fist", legL: [16, 0.1], legR: [20, 0.3], lean: 7, face: face("serio") }, olhar: [0.7, 0] }], t * 30), ch = 1440, x = 350, k = 0.84;
   bon2(g, SAMURAI, P, x, ch, k); if (corta < 0.5) espada(g, x + 70, ch - 372, 2.2, 330); else espada(g, x + 268, ch - 416, -0.16 + 0.02 * Math.sin(t * 2), 360, u01(3.2, 3.9, t) % 1);
@@ -29,7 +31,7 @@ export const samurai = (g: G, t: number) => {
 
 /** a carta do monge, o duelo, a luz que gruda na espada do outro e apaga o resto do corpo */
 export const monge = (g: G, t: number) => {
-  degrade(g, ["#3a1f2c", "#8c3f34", "#e08a4a"]); bola(g, 540, 820, 330, "#f2b25a"); morro(g, 1120, 40, 1.1, "#6a2f36", t * 8); g.fillStyle = "#3a1a24"; g.fillRect(0, 1370, W, 600); const duelo = sm(2.35, 2.8, t), gr = sm(2.95, 3.7, t), perde = sm(5.0, 5.3, t);
+  degrade(g, ["#3a1f2c", "#8c3f34", "#e08a4a"]); bola(g, 540, 820, 330, "#f2b25a"); morro(g, 1120, 40, 1.1, "#6a2f36", t * 8); g.fillStyle = "#3a1a24"; g.fillRect(LX0, 1370, LX1 - LX0, 600); const duelo = sm(2.35, 2.8, t), gr = sm(2.95, 3.7, t), perde = sm(5.0, 5.3, t);
   if (duelo < 1) {
     g.save(); g.globalAlpha = 1 - duelo; g.translate(-duelo * 300, 0); const P = pose("parado", { turn: 0.45, armR: [52, -70 + Math.sin(t * 9) * 5], armL: [14, -80], handR: "hold", handL: "relaxed", headPitch: -6, look: [0.7, 0.5], face: face("serio"), headTilt: Math.sin(t * 2) * 2 }); bon2(g, MONGE, P, 290, 1430, 0.86);
     g.save(); g.translate(720, 960); g.rotate(-0.04); g.fillStyle = "#fbf0d4"; g.strokeStyle = "#14142a"; g.lineWidth = 8; g.beginPath(); g.roundRect(-190, -250, 400, 520, 14); g.fill(); g.stroke(); const n = sm(0.1, 2.2, t) * 5;
@@ -42,14 +44,14 @@ export const monge = (g: G, t: number) => {
     const c = document.createElement("canvas"); c.width = W; c.height = H; const q = c.getContext("2d")!; bon2(q, MESTRE, L, ax - perde * 46, ch, k); espada(q, ax + 208 - perde * 110, ch - 330, -0.42 + ar - perde * 0.9, 320); q.globalCompositeOperation = "source-atop"; q.fillStyle = `rgba(24,14,40,${0.72 * gr})`; q.fillRect(0, 0, W, H); g.drawImage(c, 0, 0);
     bon2(g, SAMURAI, R, bx, ch, k); const ex = bx - 208 - golpe * 46, ey = ch - 330 + golpe * 10, an = Math.PI + 0.42 - ar - golpe * 0.36, px = ex + Math.cos(an) * 330, py = ey + Math.sin(an) * 330; espada(g, ex, ey, an, 330);
     const ol: P2 = [ax + 62, ch - 720], lx = lerp(ol[0], px, gr), ly = lerp(ol[1], py, gr); g.save(); g.setLineDash([22, 16]); g.lineDashOffset = -t * 90; trilha(g, [ol, [lx, ly]], 7, "rgba(255,240,176,0.9)"); g.restore(); luz(g, lx, ly, 210, "#fff0b0", 1); bola(g, lx, ly, 24 + Math.sin(t * 12) * 3, "#fff8dc"); if (gr > 0.9 && perde < 0.5) faixa(g, "GRUDOU", lx + 10, ly - 112, 50, "#ffd400", u01(3.75, 4.0, t));
-    if (perde > 0) { g.save(); g.globalAlpha = (1 - u01(5.1, 5.5, t)) * 0.9; g.fillStyle = "#ffffff"; g.fillRect(0, 0, W, H); g.restore(); faixa(g, "JÁ PERDEU", 540, 600, 84, "#ff7a6a", u01(5.1, 5.4, t)); } g.restore();
+    if (perde > 0) { g.save(); g.globalAlpha = (1 - u01(5.1, 5.5, t)) * 0.9; g.fillStyle = "#ffffff"; g.fillRect(LX0, 0, LX1 - LX0, H); g.restore(); faixa(g, "JÁ PERDEU", 540, 600, 84, "#ff7a6a", u01(5.1, 5.4, t)); } g.restore();
   }
   g.strokeStyle = "#2a1018"; g.lineWidth = 34; g.strokeRect(17, 17, W - 34, H - 34);
 };
 
 /** 4.000 treinos viram a gaveta 1. Muda a regra e, na pressa, a mão abre a gaveta antiga */
 export const gavetas = (g: G, t: number) => {
-  degrade(g, ["#243a5e", "#35527e", "#7a5a44"]); g.fillStyle = "#6b4226"; g.fillRect(0, 1290, W, 700); const muda = sm(2.85, 3.15, t), vai = sm(3.75, 4.15, t), n = Math.round(4000 * sm(0.3, 2.1, t) ** 1.4), rit = t < 2.5 ? Math.sin(Math.min(t, 2.45) * (9 + t * 6)) : 0, ab = t < 2.5 ? 0.35 + 0.3 * rit : sm(4.2, 4.45, t) * 0.9;
+  degrade(g, ["#243a5e", "#35527e", "#7a5a44"]); g.fillStyle = "#6b4226"; g.fillRect(LX0, 1290, LX1 - LX0, 700); const muda = sm(2.85, 3.15, t), vai = sm(3.75, 4.15, t), n = Math.round(4000 * sm(0.3, 2.1, t) ** 1.4), rit = t < 2.5 ? Math.sin(Math.min(t, 2.45) * (9 + t * 6)) : 0, ab = t < 2.5 ? 0.35 + 0.3 * rit : sm(4.2, 4.45, t) * 0.9;
   texto(g, muda > 0.5 ? "LUZ AZUL = GAVETA 2" : "LUZ AZUL = GAVETA 1", 540, 540, 60, muda > 0.5 ? "#7ff0a0" : "#ffffff", { alfa: sm(0, 0.3, t), esc: 1 + 0.2 * Math.exp(-Math.max(0, t - 3) * 8) * (t > 3 ? 1 : 0) }); bola(g, 540, 640, 62, "#4fb4ff", "#ffffff", 10); luz(g, 540, 640, 230, "#4fb4ff", 0.5 + 0.25 * Math.sin(t * 8));
   const gav = (x: number, r: string, cor: string, a: number, gasto: number, certa: number) => { g.save(); g.translate(x, 900); g.fillStyle = "#8a5a34"; g.strokeStyle = "#14142a"; g.lineWidth = 9; g.beginPath(); g.roundRect(-190, -150, 380, 330, 20); g.fill(); g.stroke(); g.fillStyle = "#2a1810"; g.fillRect(-160, -116, 320, 130); g.translate(0, a * 120); g.scale(1 + a * 0.12, 1 + a * 0.12); g.fillStyle = cor; g.beginPath(); g.roundRect(-166, -112, 332, 168, 14); g.fill(); g.stroke(); g.fillStyle = "#fbf6ea"; g.beginPath(); g.roundRect(-90, 4, 180, 30, 15); g.fill(); g.stroke(); texto(g, r, 0, -28, 66, "#ffffff"); if (gasto > 0) { g.globalAlpha = gasto * 0.75; for (let i = 0; i < 9; i++) trilha(g, [[-70 + i * 16, 12 + (i % 2) * 8], [-54 + i * 16, 40 + (i % 3) * 8]], 6, "#e8c48a"); } g.restore(); if (certa > 0) { g.save(); g.globalAlpha = certa; g.strokeStyle = "#7ff0a0"; g.lineWidth = 16; g.beginPath(); g.roundRect(x - 206, 734, 412, 362, 26); g.stroke(); g.restore(); } };
   gav(300, "1", "#d98a3c", ab, sm(1.2, 2.4, t), sm(0, 0.3, t) * (1 - muda)); gav(780, "2", "#4f9a8c", 0, 0, muda);

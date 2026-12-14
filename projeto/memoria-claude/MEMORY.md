@@ -10,7 +10,7 @@
 - [Boneco 2.5D](boneco-25d.md) — SÓ em cenas de luta (decisão dele, 13/12); papel recortado com esqueleto 3D; Ivou e Davi prontos em teste (13/12), agora com tudo do 2D (roupas, corpos, objetos, tiques, poderes, 60 quadros); melhoria nova no 2D vem junto para o 2.5D
 - [Demonstrações que despertam curiosidade](demonstracoes-curiosidade.md) — pedido de 13/12: receita com fontes + teste da mola (DemoMola), modelo para as próximas
 - [Demonstrações explicadas](demonstracoes-explicadas.md) — pedido de 13/12: objetiva, passo a passo, por dentro e com o porquê; exemplo DemoSoco
-- [Instinto Superior (Caíque)](instinto-superior-caique.md) — roteiro v3 aprovado 13/12; 2D em 3D, luta em 2.5D; mundo do Caíque pronto; prévia antes do render longo
+- [Instinto Superior (Caíque)](instinto-superior-caique.md) — GUARDADO em 13/12 (muito token); roteiro longo 16:9 v8 sem "sim" final; retomar por COMO-RETOMAR.md
 - [Anatomia e lutas de anime (ref6)](anatomia-lutas-anime-ref6.md) — pedido de 13/12: corpo contínuo, aura, impacto e câmera de anime no boneco 2.5D; teste de 8 s
 - [Anatomia no 2D](anatomia-2d.md) — todo vídeo novo liga usarAnatomia(true): corpo contínuo, olhos iguais, 3/4 e costas, pegada própria por objeto (pegadas.ts), mulher adulta/jovem; conferir no estúdio de poses
 - [Coordenação e figurantes](coordenacao-e-figurantes.md) — pedido de 13/12: olho→cabeça→corpo→mão, figurante com jeito, tique e reação, nada atravessa o corpo; coordenar() e figurante()

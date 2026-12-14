@@ -1,4 +1,4 @@
-// "COMO DESPERTAR O INSTINTO SUPERIOR NA VIDA REAL?" (Caíque, 1080 x 1920, 60 quadros por segundo, 173,7 s)
+// "COMO DESPERTAR O INSTINTO SUPERIOR NA VIDA REAL?" (Caíque, 1920 x 1080 (16:9, YouTube), 60 quadros por segundo, 173,7 s)
 // Mundo 3D do Caíque embaixo e os bonecos de papel (2D no dia a dia, 2.5D na luta) desenhados por cima, na mesma câmera.
 import React, { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { AbsoluteFill, continueRender, delayRender, getInputProps, useCurrentFrame } from "remotion";
@@ -20,7 +20,7 @@ export const InstintoFolha: React.FC = () => {
   const ref = useRef<HTMLCanvasElement>(null), h = useMemo(() => delayRender("folha", { timeoutInMilliseconds: 170000 }), []);
   useEffect(() => {
     const p = getInputProps() as { ts?: number[]; de?: number; n?: number; passo?: number; cena?: string; cenas?: string[]; cols?: number }, n = p.n ?? 12, lista = p.cenas ? p.cenas.flatMap((x) => { const c = CENAS.find((k) => k.n === x)!, m = p.n ?? 6; return Array.from({ length: m }, (_, i) => c.de + ((i + 0.5) / m) * (c.ate - c.de)); }) : p.ts ?? Array.from({ length: n }, (_, i) => (p.de ?? 0) + i * (p.passo ?? 0.1));
-    const g = ref.current!.getContext("2d")!, c = document.createElement("canvas"); c.width = W; c.height = H; const q = c.getContext("2d")!, cols = p.cols ?? 6, w = 2160 / cols, al = (w * 16) / 9;
+    const g = ref.current!.getContext("2d")!, c = document.createElement("canvas"); c.width = W; c.height = H; const q = c.getContext("2d")!, cols = p.cols ?? 6, w = 2160 / cols, al = (w * 9) / 16;
     lista.forEach((T, i) => { desenhar(q, T); const x = (i % cols) * w, y = Math.floor(i / cols) * al; g.fillStyle = i % 2 ? "#7f93b8" : "#8da2c6"; g.fillRect(x, y, w, al); g.drawImage(c, x, y, w, al); g.fillStyle = "#fff"; g.font = "700 22px sans-serif"; g.fillText(T.toFixed(2), x + 6, y + 24); });
     continueRender(h);
   }, [h]);

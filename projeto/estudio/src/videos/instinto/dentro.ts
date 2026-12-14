@@ -2,18 +2,20 @@
 import { pose } from "../../bonecos/movimento";
 import { M, POSE0, Pose25, boneco25, esqueleto, naTela } from "../../bonecos/papel25";
 import { CAIQUE, CAIQUE_DESPERTO, DONA_LU } from "../caique/cast";
-import { G, H, P2, TAU, W, bola, bon2, cartaz, clamp, degrade, faixa, face, hash, lerp, luz, pulo, sm, telaDe, texto, trilha, u01 } from "./nucleo";
+import { G, P2, TAU, LX0, LX1, LY0, LY1, bola, bon2, cartaz, clamp, degrade, faixa, face, hash, lerp, luz, pulo, sm, telaDe, texto, trilha, u01 } from "./nucleo";
+/** folha local: 1080 x 1920 no meio da tela larga */
+const W = 1080, H = 1920;
 
 const OSSO = "#f6efdd", OSSO_B = "#b7a98c", PELE = "#8f5635";
 /** pontinhos que sobem no fundo, para parecer vivo por dentro */
-const celulas = (g: G, t: number, cor: string, n = 26) => { g.save(); for (let i = 0; i < n; i++) { const v = 14 + hash(i * 3) * 30, y = H - ((hash(i * 7) * H + t * v) % H), x = hash(i * 5) * W + Math.sin(t * 0.8 + i) * 24; g.globalAlpha = 0.1 + hash(i) * 0.16; bola(g, x, y, 12 + hash(i * 9) * 42, cor); } g.restore(); };
+const celulas = (g: G, t: number, cor: string, n = 46) => { g.save(); for (let i = 0; i < n; i++) { const v = 14 + hash(i * 3) * 30, y = H - ((hash(i * 7) * H + t * v) % H), x = LX0 + hash(i * 5) * (LX1 - LX0) + Math.sin(t * 0.8 + i) * 24; g.globalAlpha = 0.1 + hash(i) * 0.16; bola(g, x, y, 12 + hash(i * 9) * 42, cor); } g.restore(); };
 export const seta = (g: G, a: P2, b: P2, cor: string, w = 16, e = 1) => { if (e <= 0) return; const x = lerp(a[0], b[0], e), y = lerp(a[1], b[1], e), an = Math.atan2(b[1] - a[1], b[0] - a[0]); for (const [c, l] of [["#14142a", w + 12], [cor, w]] as [string, number][]) { trilha(g, [a, [x, y]], l, c); trilha(g, [[x - Math.cos(an - 0.6) * w * 2.6, y - Math.sin(an - 0.6) * w * 2.6], [x, y], [x - Math.cos(an + 0.6) * w * 2.6, y - Math.sin(an + 0.6) * w * 2.6]], l, c); } };
 
 /** 1. TENDÃO: o pé bate no chão, o cabo estica e devolve. Com treino a mola fica mais grossa e estica menos */
 export const tendao = (g: G, t: number) => {
   degrade(g, ["#12304a", "#1d4a66", "#2a3358"]); celulas(g, t, "#5fa9c9");
   const forte = sm(2.7, 4.1, t), ciclo = 1.02, fase = (t % ciclo) / ciclo, aperta = fase < 0.45 ? Math.sin((fase / 0.45) * Math.PI) : 0, voa = fase >= 0.45 ? Math.sin(((fase - 0.45) / 0.55) * Math.PI) : 0, est = aperta * lerp(0.36, 0.13, forte), alto = voa * lerp(46, 120, forte);
-  const ch = 1268, K = 2.05, dob = aperta * 24; g.fillStyle = "#c98f52"; g.fillRect(0, ch, W, H - ch); g.fillStyle = "#e2b074"; g.fillRect(0, ch, W, 20); g.save(); g.translate(500, ch - 205 * K - alto); g.scale(K, K);
+  const ch = 1268, K = 2.05, dob = aperta * 24; g.fillStyle = "#c98f52"; g.fillRect(LX0, ch, LX1 - LX0, H - ch); g.fillStyle = "#e2b074"; g.fillRect(LX0, ch, LX1 - LX0, 20); g.save(); g.translate(500, ch - 205 * K - alto); g.scale(K, K);
   g.fillStyle = "rgba(143,86,53,0.62)"; g.strokeStyle = "rgba(255,220,180,0.5)"; g.lineWidth = 3; g.beginPath(); g.moveTo(-92, -420); g.bezierCurveTo(-190, -160 + dob, -112, 40, -106, 112); g.bezierCurveTo(-132, 170, -112, 205, -40, 205); g.lineTo(236, 205); g.bezierCurveTo(262, 150, 130, 120, 76, 66); g.lineTo(102, -420); g.fill(); g.stroke();
   trilha(g, [[44, -420], [36, 66 + dob * 0.4]], 46, OSSO_B); trilha(g, [[44, -420], [36, 66 + dob * 0.4]], 37, OSSO);
   for (const [x, y, a, b] of [[38, 94, 48, 28], [-36, 146, 70, 40], [88, 130, 58, 24], [170, 166, 50, 17], [226, 188, 22, 12]]) { g.fillStyle = OSSO; g.strokeStyle = OSSO_B; g.lineWidth = 4; g.beginPath(); g.ellipse(x, y, a, b, 0.22, 0, 7); g.fill(); g.stroke(); }
@@ -22,7 +24,7 @@ export const tendao = (g: G, t: number) => {
   g.save(); g.shadowColor = "#ffce3c"; g.shadowBlur = 12 + 30 * forte; trilha(g, mola, lerp(8, 17, forte) + 5, "#7a4a14"); trilha(g, mola, lerp(8, 17, forte), forte > 0.5 ? "#ffd84a" : "#e8c48a"); g.restore(); g.restore();
   if (aperta > 0.2) for (const s of [-1, 1]) { g.globalAlpha = aperta * 0.7; trilha(g, [[500 + s * 240, ch - 8], [500 + s * (300 + aperta * 40), ch - 26]], 9, "#fff"); g.globalAlpha = 1; }
   faixa(g, "TENDÃO", 880, 815, 54, "#ffd84a", u01(1.7, 2.1, t)); if (t > 1.8) seta(g, [790, 860], [420, 940], "#ffffff", 11, sm(1.8, 2.2, t)); faixa(g, forte > 0.5 ? "FIRME!" : "MOLENGA", 880, 1010, 46, forte > 0.5 ? "#7ff0a0" : "#e6dccb", u01(2.4, 2.7, t));
-  const tampa = g.createLinearGradient(0, 430, 0, 590); tampa.addColorStop(0, "#143650"); tampa.addColorStop(1, "rgba(20,54,80,0)"); g.fillStyle = tampa; g.fillRect(0, 0, W, 590);
+  const tampa = g.createLinearGradient(0, 430, 0, 590); tampa.addColorStop(0, "#143650"); tampa.addColorStop(1, "rgba(20,54,80,0)"); g.fillStyle = tampa; g.fillRect(LX0, 0, LX1 - LX0, 590);
 };
 
 /** 2. OUVIDO: o líquido nos canais balança e avisa. O bonequinho no tronco balança junto; com treino, menos */
@@ -42,10 +44,10 @@ export const ouvido = (g: G, t: number) => {
 /** 3. OLHO: o meio enxerga detalhe; a beirada é borrada, mas sente movimento */
 export const olho = (g: G, t: number) => {
   const beira = sm(1.75, 2.2, t), cx = 540, cy = 860, r = 235;
-  const cenario = () => { degrade(g, ["#9adccb", "#8fd2c2"], 0, 1180); g.fillStyle = "#e0a878"; g.fillRect(0, 1180, W, H - 1180); g.fillStyle = "#e2604c"; g.beginPath(); g.roundRect(640, 960, 420, 260, 40); g.fill(); g.fillStyle = "#8a5a2c"; g.fillRect(90, 560, 230, 180); g.fillStyle = "#8fd0ea"; g.fillRect(106, 576, 198, 148); bon2(g, DONA_LU, pose("maosNaCintura", { face: face("irritado"), headTilt: Math.sin(t * 2) * 2 }), cx, 1440, 1.02); };
-  g.save(); g.filter = "blur(17px)"; cenario(); g.filter = "none"; g.restore(); g.fillStyle = `rgba(16,20,50,${0.32 + 0.08 * Math.sin(t * 3)})`; g.fillRect(0, 0, W, H);
+  const cenario = () => { degrade(g, ["#9adccb", "#8fd2c2"], 0, 1180); g.fillStyle = "#e0a878"; g.fillRect(LX0, 1180, LX1 - LX0, H - 1180); g.fillStyle = "#e2604c"; g.beginPath(); g.roundRect(640, 960, 420, 260, 40); g.fill(); g.fillStyle = "#8a5a2c"; g.fillRect(90, 560, 230, 180); g.fillStyle = "#8fd0ea"; g.fillRect(106, 576, 198, 148); bon2(g, DONA_LU, pose("maosNaCintura", { face: face("irritado"), headTilt: Math.sin(t * 2) * 2 }), cx, 1440, 1.02); };
+  g.save(); g.filter = "blur(17px)"; cenario(); g.filter = "none"; g.restore(); g.fillStyle = `rgba(16,20,50,${0.32 + 0.08 * Math.sin(t * 3)})`; g.fillRect(LX0, 0, LX1 - LX0, H);
   g.save(); g.beginPath(); g.arc(cx, cy - 100, r, 0, 7); g.clip(); cenario(); g.restore(); g.strokeStyle = "#ffffff"; g.lineWidth = 12 - 5 * beira; g.beginPath(); g.arc(cx, cy - 100, r, 0, 7); g.stroke();
-  if (beira > 0) { const u = ((t - 1.9) * 0.62) % 1, lado = Math.floor((t - 1.9) * 0.62) % 2 ? -1 : 1, x = cx + lado * (400 + Math.sin(u * 6) * 40), y = 560 + u * 720; g.save(); g.filter = "blur(7px)"; g.translate(x, y); g.rotate(t * 9); g.fillStyle = "#2f7fd6"; g.beginPath(); g.ellipse(0, 0, 40, 92, 0, 0, 7); g.fill(); g.restore(); for (let i = 0; i < 3; i++) { const e = (t * 1.8 + i / 3) % 1; g.globalAlpha = (1 - e) * beira; g.strokeStyle = "#ffd400"; g.lineWidth = 12; g.beginPath(); g.arc(x, y, 70 + e * 120, 0, 7); g.stroke(); } g.globalAlpha = 1; const gr = g.createRadialGradient(cx, cy - 100, 330, cx, cy - 100, 760); gr.addColorStop(0, "rgba(255,212,0,0)"); gr.addColorStop(1, `rgba(255,212,0,${0.34 * beira})`); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+  if (beira > 0) { const u = ((t - 1.9) * 0.62) % 1, lado = Math.floor((t - 1.9) * 0.62) % 2 ? -1 : 1, x = cx + lado * (400 + Math.sin(u * 6) * 40), y = 560 + u * 720; g.save(); g.filter = "blur(7px)"; g.translate(x, y); g.rotate(t * 9); g.fillStyle = "#2f7fd6"; g.beginPath(); g.ellipse(0, 0, 40, 92, 0, 0, 7); g.fill(); g.restore(); for (let i = 0; i < 3; i++) { const e = (t * 1.8 + i / 3) % 1; g.globalAlpha = (1 - e) * beira; g.strokeStyle = "#ffd400"; g.lineWidth = 12; g.beginPath(); g.arc(x, y, 70 + e * 120, 0, 7); g.stroke(); } g.globalAlpha = 1; const gr = g.createRadialGradient(cx, cy - 100, 330, cx, cy - 100, 760); gr.addColorStop(0, "rgba(255,212,0,0)"); gr.addColorStop(1, `rgba(255,212,0,${0.34 * beira})`); g.fillStyle = gr; g.fillRect(LX0, 0, LX1 - LX0, H); }
   faixa(g, "O MEIO: DETALHE", cx, cy + 210, 54, "#ffffff", u01(0.5, 0.8, t)); faixa(g, "A BEIRADA: MOVIMENTO", cx, 1300, 56, "#ffd400", u01(2.2, 2.5, t));
 };
 
@@ -80,7 +82,7 @@ export const musculos = (g: G, t: number) => {
 };
 
 /** boneco 2.5D desenhado direto na tela (cenas de dentro) */
-const b25 = (g: G, L: typeof CAIQUE, P0: Partial<Pose25>, alvo: number, dist: number, fov: number, f?: ReturnType<typeof face>) => { const P = { ...POSE0, ...P0 }, t = telaDe({ pos: [0, alvo + 0.06, dist], look: [0, alvo, 0], fov }), C = esqueleto(P, [0, 0, 0], L.anat); boneco25(g, L, P, C, t, f ? { face: f } : {}); return { t, C }; };
+const b25 = (g: G, L: typeof CAIQUE, P0: Partial<Pose25>, alvo: number, dist: number, fov: number, f?: ReturnType<typeof face>) => { const P = { ...POSE0, ...P0 }, t = telaDe({ pos: [0, alvo + 0.06, dist], look: [0, alvo, 0], fov }, 1080, 1920), C = esqueleto(P, [0, 0, 0], L.anat); boneco25(g, L, P, C, t, f ? { face: f } : {}); return { t, C }; };
 /** 6. PEITO: o ar sai devagar e o coração acalma na saída do ar */
 export const peito = (g: G, t: number) => {
   degrade(g, ["#f7b27e", "#e98f74", "#3f6f9c"]); luz(g, 540, 600, 900, "rgba(255,220,150,0.8)", 0.8); const T = 3.5, u = ((t + 1.2) % T) / T, enche = u < 0.4 ? sm(0, 0.4, u) : 1 - sm(0.4, 1, u), sai = u >= 0.4;
