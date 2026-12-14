@@ -76,32 +76,44 @@
 *O Caíque com a marca do chinelo na testa. O chinelo volta a girar (liga com o começo).*
 > E você? Se pudesse fazer tudo sem pensar... ia querer? Ou tem coisa que você prefere escolher?
 
-## Final novo (v4, 13/12/2026): ESPERANDO APROVAÇÃO
-Pedido do dono: o outro lado precisa ter solução (mais treino). Os blocos 1 a 12 ficam iguais. Depois da fala "E quem você acha que treinou tua mãe?" entram os blocos 13 e 14, e a pergunta muda.
+## Final novo (v5, 13/12/2026): ESPERANDO APROVAÇÃO
+Pedidos do dono: o outro lado precisa ter solução (v4) e faltavam o treino da **montanha distante** (enzan no metsuke) e o **zanshin** (v5). Os blocos 1 a 12 ficam iguais. Depois da fala "E quem você acha que treinou tua mãe?" entram os blocos 13 e 14, e a pergunta muda.
+
+| O que derrubou o Caíque | A solução |
+|---|---|
+| A mão faz o jeito antigo | Treino variado |
+| Caiu na finta | Montanha distante (enzan no metsuke) + treinar com finta |
+| Veio o segundo chinelo | Zanshin |
+| A vontade que não para | Treino seis: respirar e deixar passar; pedir ajuda |
+| "Foi você que escolheu?" | Escolheu no treino |
 
 **13. Um treino para cada falha**
-*Quintal. Agora quem treina o Caíque é a Dona Lu, com a Vó Dita olhando. Cada problema do bloco 11 volta e é resolvido na mesma imagem em que apareceu.*
+*Quintal. Agora quem treina o Caíque é a Dona Lu, com a Vó Dita olhando. Cada problema volta e é resolvido na mesma imagem em que apareceu.*
 > Então ele voltou pro treino. Agora... com a mãe!
 *As duas gavetas: a regra muda toda hora, a mão erra, erra... e acerta.*
-> O corpo só sabe um jeito? Treina misturado, mudando a regra. Quem pratica assim se adapta melhor ao que é novo.
-*Ombro falso, ombro falso, ombro de verdade. Ele aprende a esperar o chinelo sair da mão.*
-> Caiu na finta? Treina com finta. Em estudos, quem treinou assim passou a cair menos.
+> O corpo só sabe um jeito? Treina variado, mudando a regra. Assim ele se adapta melhor ao que é novo.
+*MERGULHO no olho: a atenção é um círculo preso no ombro da mãe. A Vó aponta a montanha lá longe, do outro lado do mar. O círculo abre, abre... e cabe a mãe inteira: pé, quadril, ombro e os DOIS chinelos. O ombro falso gira sozinho, sem o quadril: finta descoberta.*
+> Caiu na finta? Treino da montanha distante. Olha a pessoa como quem olha uma montanha lá longe. Sem grudar no ombro, você vê o corpo inteiro. E a mentira aparece.
+*Ele desvia e já comemora, de costas. POF, espuma. De novo: ele desvia e continua ali, atento, respirando. A luz do mushin não apaga depois do golpe. O segundo passa no vazio.*
+> E o segundo chinelo? Zanshin. A mente que fica. O golpe acabou... a atenção, não.
 *O surfista senta na areia, respira. A onda da vontade sobe, passa e vai embora.*
-> A vontade não para? Volta pro treino seis. Respira, e deixa ela passar. E se ela ficar forte demais, pede ajuda.
+> A vontade não para? Volta pro treino seis. Respira, e deixa ela passar. E se ficar forte demais, pede ajuda.
 *A mão que se mexia sozinha. Atrás dela aparecem todas as repetições dele, uma por uma.*
 > E quem escolheu? Ele. Lá no treino, cada vez que repetiu.
 
 **14. A volta**
-*Sala. O ombro gira: finta, ele nem pisca. Vêm os DOIS chinelos: ele desvia do primeiro e do segundo. Placar: 400 x 3. A mãe abre um sorriso e os dois se abraçam.*
-> A mãe girou o ombro. Finta... ele nem se mexeu. Aí veio o par. E ele desviou dos DOIS!
+*Sala. O olhar dele abre, a mãe inteira cabe nele. Ombro: finta, ele nem pisca. Chinelo um, chinelo dois: desvia dos dois. Placar: 400 x 3. A mãe sorri e abre os braços... e ele não relaxa. Da porta vem um TERCEIRO, o da Vó Dita. Ele pega no ar, sem olhar. Placar: 400 x 4. A Vó aprova com a cabeça. Abraço dos três.*
+> A mãe girou o ombro. Finta... ele nem se mexeu. Aí veio o par. Ele desviou dos DOIS! E não comemorou. Porque ainda tinha... o da avó.
 
 **15. Pergunta (no lugar da antiga)**
 > E você? Se pudesse treinar uma coisa até fazer sem pensar... qual ia escolher?
 
 | Solução | O que se sabe | Cuidado |
 |---|---|---|
-| Treinar misturado | Prática variada ajudou a passar para situações novas, efeito médio, 34 estudos ([revisão](https://pubmed.ncbi.nlm.nih.gov/39205981/)) | Estudos de qualidade variada, efeito menor fora do laboratório |
-| Treinar com finta | Treinar a leitura melhorou a resposta a jogadas enganosas no badminton ([estudo](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.01132/full)) | Melhora menor que nas jogadas sem finta. Ninguém testou com chinelo |
+| Treino variado | Ajudou a passar para situações novas, efeito médio, 34 estudos ([revisão](https://pubmed.ncbi.nlm.nih.gov/39205981/)) | Estudos de qualidade variada, efeito menor fora do laboratório |
+| Montanha distante | Ensinamento do kendo: ver o todo, sem fixar num ponto. Lutadores experientes deixaram o olhar quieto no rosto e usaram a visão da beirada; novatos seguiram a espada ([Kato 2020](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7739574/)) | Estudo pequeno (21 pessoas). Mostra como olham, não prova que isso desmascara finta: essa ligação é nossa |
+| Treinar com finta (imagem) | Treinar a leitura melhorou a resposta a jogadas enganosas no badminton ([estudo](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.01132/full)) | Não testado com chinelo |
+| Zanshin | "Mente que permanece": atenção que continua depois do golpe ([Zanshin](https://en.wikipedia.org/wiki/Zanshin)). No kendo, quem relaxa ou comemora pode perder o ponto ([kendo](https://kenshi247.net/blog/2018/02/16/zanshin-confusion-sutemi-and-hikiage/)) | É ensinamento de arte marcial, não resultado de laboratório |
 | Deixar a vontade passar | Meditação diminuiu a vontade em 17 testes ([revisão](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10583418/)) | Prova ainda fraca, não é tratamento: por isso o "pede ajuda" |
 | Quem escolheu | É uma ideia, não um resultado de estudo | Fica como visão da história |
 
