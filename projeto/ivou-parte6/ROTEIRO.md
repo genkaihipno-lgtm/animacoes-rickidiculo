@@ -1,4 +1,4 @@
-# Ivou parte 6: "três mentiras" (roteiro v4, ESPERANDO APROVAÇÃO)
+# Ivou parte 6: "três mentiras" (roteiro v4, APROVADO em 14/12/2026, voz com emoções)
 
 - **Formato:** 9:16 (vídeo curto, no máximo 3 min).
 - **Duração estimada:** uns 2 min 48 s (405 palavras faladas, mais uns 19 s de ação sem narração).
@@ -81,7 +81,7 @@ Mas o espião... tava filmando tudo.
 
 **9. As saídas**
 *Manhã. Senha nova, tampinha na lente. Cinco chaves de papel: Nara, Dona Cida, padeiro, costureira, barbeiro. Três encaixam, o cofre abre. Texto no alto por 3 s: "A chave reserva da internet também é dividida: 7 pessoas".*
-Senha nova, tampa na lente. E a chave virou cinco pedaços, pra cinco vizinhos. Três juntos abrem. Sozinho, nem o Ivou.
+Depois, ele trocou a senha e tampou a lente. E a chave virou cinco pedaços, pra cinco vizinhos. Três juntos abrem. Sozinho, nem o Ivou.
 *Porta da Nara. Ele sem o tapa-olho. Entrega o primeiro pedaço.*
 O primeiro foi pra Nara. Com um pedido de desculpa.
 
