@@ -3,6 +3,7 @@
 // Modelos Kenney (CC0) e texturas ambientCG (CC0) de public/davi9; o resto é feito em código, em metros reais.
 // Os personagens são cartões de papel (videos/microondas/paper.ts) virados para a câmera.
 // Uso: const m = new MundoIvou(kit); a cada quadro m.update(camera, { pos, look, fov }, t, elenco, efeitos, estado).
+import { Parte6, type EstadoMoto } from "./parte6";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { staticFile } from "remotion";
@@ -266,11 +267,17 @@ export type Estado = {
   janelaIvou?: number;
   /** alçapão do quarto do Ivou: 0 fechado (tapete por cima) .. 1 aberto (o tapete foi puxado pro lado) */
   alcapao?: number;
+  /** número da parte da série: cada uma acrescenta coisas ao mundo (veja LEIAME) */
+  parte?: number; /** parte 6, depois que a história muda as coisas (manhã seguinte) */ depois6?: boolean;
+  /** a moto da Nara */ moto?: EstadoMoto;
+  /** robozinho: tampinha na lente, cartão da chave nas costas e cor da lente */ tampa?: boolean; cartao?: boolean; corLente?: string;
+  /** giro do carro preto */ carroRy?: number;
   /** foco do desfoque (se não vier, o primeiro do elenco, ou o ponto que a câmera olha) */
   foco?: V3;
 };
 
 export class MundoIvou {
+  private p6!: Parte6;
   root = new THREE.Group();
   private pool = new Pool();
   private actors: Actor[] = []; private fxs: Fx[] = [];
@@ -299,6 +306,7 @@ export class MundoIvou {
     this.buildCentro(R);
     this.buildEscritorio(R);
     this.buildPalco(R);
+    this.p6 = new Parte6(R, kit, this.robot);
   }
 
   /** coloca um modelo Kenney com a base no chão e o centro em (x, z) */
@@ -578,7 +586,8 @@ export class MundoIvou {
     const al = Math.max(0, Math.min(1, est.alcapao ?? 0));
     this.bairro.tapete.position.x = 111.9 + Math.min(1, al * 2) * 0.95;
     this.bairro.alcapao.rotation.x = Math.max(0, al * 2 - 1) * 1.95;
-    if (this.car) { this.car.visible = !!est.carro; if (est.carro) this.car.position.set(...est.carro); }
+    if (this.car) { this.car.visible = !!est.carro; if (est.carro) { this.car.position.set(...est.carro); this.car.rotation.y = est.carroRy ?? Math.PI / 2; } }
+    this.p6.atualiza(est, t); this.camLed.color.set(est.corLente ?? "#5ff0e0").multiplyScalar(2.2);
     const user = est.login ?? "IVOU";
     if (user !== this.loginU) { this.login.map?.dispose(); this.login.map = loginTex(6, user); this.login.needsUpdate = true; this.loginU = user; }
     const ap = est.app ?? { mode: "curva", k: Math.floor(t / 2) };

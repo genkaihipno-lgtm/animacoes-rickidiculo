@@ -42,6 +42,7 @@ import { FolhaScifi, SCIFI_W, SCIFI_H } from "./bonecos/FolhaScifi";
 import { Dupla25, Folha25, Giro25, Giro25Movimento } from "./bonecos/Giro25";
 import { Luta25, LutaScifi, LutaScifiRevisao, LutaScifiMovimento, SCR_W, SCR_H } from "./bonecos/LutaScifi";
 import { SC_FRAMES } from "./bonecos/lutaScifiCena";
+import { IVOU6_DUR, Ivou6, Ivou6Folha } from "./videos/ivou6/Ivou6";
 // Cada desenho novo: copie templates/pisa/ (2D) ou templates/dumont3d/ (3D) para src/videos/<nome>/, renomeie e registre aqui.
 export const Root: React.FC = () => (
   <>
@@ -104,5 +105,7 @@ export const Root: React.FC = () => (
     <Composition id="Giro25" component={Giro25} durationInFrames={225} fps={30} width={1080} height={1920} />
     <Composition id="Dupla25" component={Dupla25} durationInFrames={240} fps={30} width={1080} height={1920} />
     <Composition id="Giro25Movimento" component={Giro25Movimento} durationInFrames={1} fps={30} width={2160} height={1600} />
+    <Composition id="Ivou6" component={Ivou6} durationInFrames={IVOU6_DUR} fps={60} width={1080} height={1920} />
+    <Composition id="Ivou6Folha" component={Ivou6Folha} durationInFrames={1} fps={30} width={2160} height={2560} />
   </>
 );

@@ -112,6 +112,8 @@ export const roupa25 = (x: Ctx, L: Look25, _P: Pose25, C: Corpo25, _t: Tela, sil
       g.save(); g.scale(x.K, x.K); const p = new PenColada(g, noTronco(x, L, C, costas)); p.bruto = { marca, pts: silhueta.map(([a, c]) => [a / x.K, c / x.K]) };
       if (L.estampa) p.clip(marca, () => estampa25(p, L.estampa!, L.shirt2 ?? "#f8f4ea"));
       if (L.jacket && !costas && !L.estilo!.roupa) p.clip(marca, () => { // jaqueta aberta: a camiseta aparece no meio
+        const dentro = (L as { camisa?: string }).camisa; // terno fechado: o tronco é da cor do paletó e a camisa só aparece num V
+        if (dentro) { p.poly([[-26, NECK + 4], [26, NECK + 4], [15, CINT - 6], [-15, CINT - 6]], dentro, 0); for (const s of [-1, 1]) piece(p, [[s * 26, NECK + 4], [s * 42, NECK + 20], [s * 30, NECK + 46], [s * 13, CINT - 4]], L.jacket!, x.luz, { rim: 2 }); return; }
         p.poly([[-32, NECK + 8], [32, NECK + 8], [34, 10], [-34, 10]], L.shirt, 0);
         for (const s of [-1, 1]) { line(p, [[s * 33, NECK + 8], [s * 35, 10]], 5, contorno(L.jacket!)); line(p, [[s * 44, NECK + 12], [s * 47, 8]], 3, sombraAnime(L.jacket!)); }
       });
@@ -281,7 +283,7 @@ export const cabeca25Estilo = (p: Pen, L: Look25, P: Pose25, B: Base, c: Pt, lig
     depois: () => {
       naBola((u) => {
         rostoEstilo(u, lk, 0, 0, R, 0, 0, light, 0, ex.face?.mouthOpen ?? P.boca); bigode(u, L.barba, L.barbaCor ?? L.hair, 0, 0, 0, light);
-        if (L.patch) { const s = L.patch; u.poly(oval(s * 27, -4, 20, 18), "#1c1820", 0); line(u, [[s * 12, -16], [-s * 60, -34]], 5, "#1c1820"); line(u, [[s * 44, -12], [s * 68, -20]], 5, "#1c1820"); }
+        if (L.patch) { const s = L.patch; u.poly(oval(s * 27, -4, 20, 18), "#1c1820", 0); if ((L as { patchLuz?: boolean }).patchLuz) { line(u, [...oval(s * 27, -4, 14, 12.5, 20), [s * 27 + 14, -4]], 3, "#5ff0e0"); line(u, [[s * 27 - 7, 0], [s * 27, -8], [s * 27 + 7, 0]], 3.4, "#ffd84a"); } line(u, [[s * 12, -16], [-s * 60, -34]], 5, "#1c1820"); line(u, [[s * 44, -12], [s * 68, -20]], 5, "#1c1820"); }
       });
       const oc = L.oculos ?? (L.glasses ? "redondo" : undefined), oc2 = L.oculosCor ?? "#2b2733";
       if (oc) {

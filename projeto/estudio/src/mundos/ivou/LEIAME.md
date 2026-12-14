@@ -90,3 +90,10 @@ que seguir reto até outro bairro", com lógica da vida real. Entrou (`arredores
   ```
   npx remotion render src/index.ts IvouMundo out/mundo/passeio_mundo_ivou.mp4 --scale 0.75 --gl=angle --concurrency=1
   ```
+
+## O que entrou na parte 6 (`parte6.ts`, ligado com `parte: 6` ou mais)
+- **Galpão velho do posto** (parede empoeirada onde o Ivou corre), com as placas OFICINA DO SERRA e PNEU USADO.
+- **Casa da Nara**, na rua da lan: porta de madeira e a placa com o nome dela.
+- **Moto da Nara** (`moto: { pos, ry, roll, gira, farol }`).
+- **Tampinha vermelha** na câmera do robozinho e o **cartão amarelo** em cima dele (`tampa`, `cartao`); `corLente` muda a cor da luz da câmera.
+- Depois da luta (`depois6: true`, e sempre na parte 7 em diante): o **servidor novo** com laço, o **quadro das cinco chaves** no esconderijo e as **invenções na parede** (tênis, lanterna e capa).

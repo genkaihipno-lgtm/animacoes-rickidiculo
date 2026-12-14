@@ -146,6 +146,8 @@ export const LUGARES = {
   "rua.poste": lg([110.95, 0.12, -2.55], [110.95, 1.5, 4], "encostado no poste"),
   "rua.meioDaRua": lg([109.5, 0.02, 1.0], [109.5, 1.5, 6], "no meio da rua"),
   "rua.portaPredio": lg([110.75, 0.12, 5.45], [110.75, 1.5, -4], "calçada da frente, na porta do prédio da sala"),
+  "posto.galpao": lg([12.6, 0.02, -12.6], [12.6, 1.6, -9], "na frente da parede empoeirada do galpão do posto (parte 6 em diante)"),
+  "nara.porta": lg([107.2, 0.12, -20.9], [107.0, 1.5, -24], "na porta da casa da Nara (parte 6 em diante)"),
   "rua.padaria": lg([95.2, 0.12, -3.05], [95.2, 1.5, 4], "balcão da padaria"),
   "rua.acai": lg([97.6, 0.12, -3.05], [97.6, 1.5, 4], "balcão do açaí"),
   "rua.barbearia": lg([100.2, 0.12, -3.05], [100.2, 1.5, 4], "porta da barbearia"),
