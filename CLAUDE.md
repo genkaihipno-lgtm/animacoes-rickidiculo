@@ -51,6 +51,7 @@ Esta pasta guarda os projetos de vídeos animados do TikTok (perfil **@Rickidicu
     - Antes de enviar: medir com `projeto/estudio/scripts/medir-fluidez.py` (menos de 5% de quadros parados na luta) e olhar quadros seguidos. Guia: `projeto/pesquisas/Fluidez e quadros.md`.
 20. Pedido de 13/12/2026: **todo problema mostrado no vídeo ganha uma solução**. Os contras (lado B) continuam no mesmo nível dos prós, mas cada um recebe uma saída concreta antes do fim (no Instinto Superior: mais treino, um treino certo para cada falha). A solução precisa ter base real e aparecer na história, com o personagem conseguindo. Ela não diz qual lado é o certo: a pergunta final para o público continua.
 21. Pedido de 14/12/2026: **perguntar sempre, antes do roteiro, se o vídeo é 9:16 ou 16:9**. 9:16 é vídeo curto, de no máximo 3 minutos (mire uns 2 min 45 s); 16:9 é vídeo longo.
+22. Pedido de 14/12/2026: **em vídeo de série, a pergunta final faz o público comentar a teoria dele sobre o próximo episódio**. Ela é objetiva, sai da história (ex.: dois personagens com palpites opostos, "quem chegou mais perto?") e nunca diz "o que você espera do próximo episódio?". Variar a fórmula a cada parte.
 
 ## Notebook
 Windows, GPU integrada Intel UHD Graphics (o render 3D é lento: prefira renderizar em blocos).

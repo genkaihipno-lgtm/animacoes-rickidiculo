@@ -1,7 +1,8 @@
-# Ivou parte 6: "três mentiras" (roteiro v3, ESPERANDO APROVAÇÃO)
+# Ivou parte 6: "três mentiras" (roteiro v4, ESPERANDO APROVAÇÃO)
 
 - **Formato:** 9:16 (vídeo curto, no máximo 3 min).
-- **Duração estimada:** uns 2 min 42 s (388 palavras faladas, mais uns 19 s de ação sem narração).
+- **Duração estimada:** uns 2 min 48 s (405 palavras faladas, mais uns 19 s de ação sem narração).
+- **v4 (pedido do dono, 14/12/2026):** a pergunta final agora pede a teoria do público sobre o próximo episódio, sem perguntar "o que você espera". O vídeo termina nela.
 - **v3 (pedido do dono, 14/12/2026):** mais curto. As datas e os números saíram da fala: alguns viraram texto curto no alto da tela, o resto fica na lista "Real".
 - **v2 (pedido do dono, 14/12/2026):** mais ação, partes em 2D para testar, e o Ivou inventando para ficar um passo à frente. Ele vê o problema e cria algo com o conhecimento infinito dele, até o que ninguém descobriu ainda ou de que todo mundo duvida.
 - **Começa de onde a parte 5 parou:** alguém entrou no servidor da Curva como administrador, de um celular, no centro. Só o Ivou tinha a senha. E a Nara guardou o celular.
@@ -84,15 +85,22 @@ Senha nova, tampa na lente. E a chave virou cinco pedaços, pra cinco vizinhos. 
 *Porta da Nara. Ele sem o tapa-olho. Entrega o primeiro pedaço.*
 O primeiro foi pra Nara. Com um pedido de desculpa.
 
-**10. Pergunta pro público**
-*Os dois olhando pra câmera. Texto no alto: "E você?"*
-E você? Testaria quem você ama... pra ter certeza?
-
-**11. Gancho da parte 7**
-*Esconderijo. Ele aponta a lanterna pra lente da webcam. A luz se solta e forma um rosto, devagar. A câmera para na borda: um tapa-olho igual ao dele.*
+**10. O rosto (gancho da parte 7)**
+*Esconderijo, noite. Ele e a Nara. Ele aponta a lanterna pra lente da webcam. A luz se solta e forma um rosto, devagar. A câmera para na borda: um tapa-olho igual ao dele.*
 Faltava ler um vidro: a lente da câmera. Apareceu o rosto de outra pessoa. Com um tapa-olho... igual ao dele.
-*Corta seco.*
-Segue aí, na parte sete.
+
+**11. A pergunta (última coisa do vídeo)**
+*A Nara aponta pro rosto embaçado. A cabeça da Dona Cida aparece de ponta-cabeça no alçapão, de café na mão. As duas se encaram, cada uma com a sua certeza. No alto, dois textos curtos: "NARA: é da família" e "DONA CIDA: é o Ivou mais velho".*
+A Nara jura que é alguém da família dele. A Dona Cida jura que é o próprio Ivou... mais velho.
+*O rosto começa a tirar o tapa-olho. Corta seco antes de mostrar.*
+Na parte sete, o tapa-olho cai. Quem chegou mais perto?
+
+### Por que essa pergunta faz comentar
+- Dá pra responder com uma palavra ("Nara" ou "Cida"), e quem tem outra ideia entra com a própria teoria.
+- As duas personagens já estão brigando por isso: o público entra na briga, não responde a uma pesquisa.
+- "Chegou mais perto" deixa aberto que as duas errem, então a parte 7 fica livre.
+- A resposta tem dia pra chegar: quem comenta volta pra ver se acertou.
+- Ideia pro comentário fixado: "Time Nara ou Time Dona Cida?"
 
 ## Sem furos (conferido com as partes 1 a 5)
 - **Como a lanterna mostra quem olhava a câmera?** Regra da ficção: o vidro guardou a luz de quem mexeu nela de perto antes de ir pro lixo. A parte 7 explica quem é.
@@ -127,6 +135,8 @@ Segue aí, na parte sete.
 - A descrição do vídeo avisa o que é real e o que é invenção do Ivou.
 
 ## Fontes
+- [Universidade de Buffalo (2023): final em aberto aumenta a vontade de ver o próximo](https://www.buffalo.edu/news/releases/2023/06/hahn-cliffhangers.html)
+- [Shopify: perguntas que geram comentários (dica de mercado, não estudo)](https://www.shopify.com/blog/tiktok-comments)
 - [Bond e DePaulo (2006)](https://pubmed.ncbi.nlm.nih.gov/16859438/)
 - [Stanford: escalada com placa de lagartixa](https://pmc.ncbi.nlm.nih.gov/articles/PMC4277072)
 - [Darmstadt: luz guardada por um minuto](https://www.sciencedaily.com/releases/2013/08/130806111151.htm)
