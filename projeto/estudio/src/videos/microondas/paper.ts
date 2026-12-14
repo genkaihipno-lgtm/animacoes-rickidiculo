@@ -148,6 +148,8 @@ export type PaperPose = {
   luzTela?: number;
   /** sentado (0 em pé .. 1 sentado): de frente as coxas encurtam; de lado ficam na horizontal. O assento é da cena. */
   sentado?: number;
+  /** com sentado: pernas cruzadas (meditação), de frente. Baixe o boneco com `lift` negativo até as pernas tocarem o chão */
+  cruzado?: number;
   /** anatomia (src/bonecos/anatomia.ts): braço em 3D projetado pelo giro, camadas por profundidade, joelho para a frente no perfil */
   anat?: boolean;
   /** inclinação para a frente (graus) de [braço, antebraço]; sem ela a biblioteca inclina sozinha o braço que cruzaria o tronco */
@@ -377,6 +379,7 @@ const drawBody = (p: Pen, L: PaperLook, o: PaperPose) => {
     const A: P2 = [K[0] + Math.sin(spread * 0.4) * SHIN * (1 - 0.22 * fl) - s * 6 * fl, sole - ANK];
     if (sent > 0) { // sentado: coxa para a frente (horizontal no perfil, curta de frente) e canela em pé
       const Ks: P2 = [H0[0] + frente * THIGH * 0.95 * at + s * 16 * (1 - at), H0[1] + coxaY], As: P2 = [Ks[0] + frente * 8 * at + s * 4 * (1 - at), sole - ANK];
+      const cz = (o.cruzado ?? 0) * (1 - at); if (cz) { Ks[0] = lerp(Ks[0], H0[0] + s * 92, cz); Ks[1] = lerp(Ks[1], H0[1] + 44, cz); As[0] = lerp(As[0], H0[0] - s * 74, cz); A[1] = lerp(A[1], H0[1] + 74, cz * sent); }
       K[0] = lerp(K[0], Ks[0], sent); K[1] = lerp(K[1], Ks[1], sent); A[0] = lerp(A[0], As[0], sent);
     }
     if (anat && fl > 0 && sent < 1) { // de lado o joelho dobra para a frente (nunca para trás) e o tornozelo fica embaixo do quadril
