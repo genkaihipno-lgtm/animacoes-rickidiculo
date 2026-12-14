@@ -1,8 +1,9 @@
-# Como despertar o Instinto Superior na vida real (versão longa, YouTube 16:9): v6, 13/12/2026, ESPERANDO APROVAÇÃO
+# Como despertar o Instinto Superior na vida real (versão longa, YouTube 16:9): v7, 13/12/2026, ESPERANDO APROVAÇÃO
 
 - **Pedidos do dono:** tela 16:9 para o YouTube, cenas mais abertas, vídeo mais longo, mais história, mais treinos, mais pessoas. Todo problema com solução (regra 20). Treino da montanha distante e zanshin.
 - **Frase da história:** o Caíque quer desviar do chinelo da mãe, MAS reagir é lento demais e ele passa vergonha na frente da rua inteira, PORTANTO aprende a adivinhar, a soltar e a continuar atento, e descobre que cada pessoa da ladeira sabia um pedaço do caminho.
 - **O placar conta a história:** 214 x 0 → 300 x 0 → 399 x 1 → 400 x 1 → 400 x 4.
+- **As duas fases do instinto (como no anime):** no meio do vídeo ele desperta só o **presságio**: aura e olho prateado, mas cabelo ainda ESCURO; o corpo desvia sozinho, só que incompleto. No fim vem o **completo**: o cabelo fica branco. O público que conhece percebe; quem não conhece entende pela narração.
 - **Estilo:** dia a dia em 2D no mundo 3D; luta e chinelo em 2.5D.
 
 ## Quem aparece
@@ -106,16 +107,19 @@
 > Agora junta tudo. Um monge escreveu isso pra um mestre da espada: se a mente gruda na espada do outro, você já perdeu.
 > Mushin não é cabeça vazia. É atenção que não gruda em nada. E por isso enche o corpo inteiro.
 
-**17. O instinto desperta**
-*Sala, fim de tarde. A rua inteira espia pela janela. O ombro gira. Cabelo prateado, câmera lenta, meia volta. Placar 399 x 1. A ladeira explode em festa.*
+**17. O presságio**
+*Flash rápido: a mão encosta numa panela quente e já saiu, e só depois o "AI!" aparece.*
+> Já encostou numa panela quente? A mão sai antes de você sentir a dor. O corpo sabe ir na frente.
+*Sala, fim de tarde. A rua inteira espia pela janela. O ombro gira. Aura azulada, olho prateado, cabelo ainda escuro. Câmera lenta, meia volta. Placar 399 x 1. A ladeira explode em festa.*
 > E chegou o dia. O ombro girou. O Caíque... nem pensou.
-*Silêncio. Depois, o grito da rua.*
 > Um! Trezentos e noventa e nove... a UM!
+*O Tico olha de perto o cabelo dele.*
+> Só uma coisa estranha. O cabelo continuou preto. Ainda faltava alguma coisa.
 
 ### PARTE 6: O PREÇO
 
 **18. O automático**
-*Ele anda prateado pela casa: desvia do abraço da mãe, da bola das crianças, do aperto de mão do Tico. As duas gavetas.*
+*Ele anda com a aura ligada pela casa: desvia do abraço da mãe, da bola das crianças, do aperto de mão do Tico. As duas gavetas.*
 > Mas... agora ele desviava de tudo. Até do abraço. O automático só sabe o que treinou. Num estudo, gente treinou quatro mil vezes. Mudaram a regra, e na pressa a mão fez o jeito antigo.
 
 **19. A mentira e a vontade**
@@ -128,7 +132,7 @@
 > E se você nem pensou... foi você que escolheu?
 
 **21. A finta**
-*Sala. O ombro gira, ele desvia lindo... de nada. O segundo chinelo já vem. PLAC! 400 x 1. O cabelo apaga.*
+*Sala. O ombro gira, ele desvia lindo... de nada. O segundo chinelo já vem. PLAC! 400 x 1. A aura apaga.*
 > A mãe girou o ombro de novo. Ele desviou... de nada! Era finta. E chinelo vem em par.
 > **VÓ DITA:** E quem você acha que treinou tua mãe?
 *A câmera vai até a foto: a menina de branco é a Dona Lu.*
@@ -156,17 +160,30 @@
 ### PARTE 8: O ÚLTIMO CHINELO
 
 **26. A volta**
-*Domingo, a ladeira inteira de novo. O mesmo lugar do tombo. Ele não congela: respira. O olhar abre. Finta: nem pisca. Chinelo um, chinelo dois. 400 x 3. A rua grita, o Tico pula... e ele continua atento. Da janela vem o TERCEIRO, o da Vó Dita. Ele pega no ar, sem olhar. 400 x 4. Desta vez o cabelo não ficou prateado.*
-> Domingo. A mesma rua. A mesma porta. A mãe girou o ombro. Finta... ele nem se mexeu. Aí veio o par. Ele desviou dos DOIS! A rua gritou. Ele, não. Porque ainda tinha... o da avó.
+*Domingo, a ladeira inteira de novo. O mesmo lugar do tombo. Ele não congela: respira. O olhar abre. Finta: nem pisca. Chinelo um, chinelo dois: desvia dos dois, sem aura nenhuma, só com o treino. Placar 400 x 3. A rua grita, o Tico pula, a mãe sorri.*
+> Domingo. A mesma rua. A mesma porta. A mãe girou o ombro. Finta... ele nem se mexeu. Aí veio o par. Ele desviou dos DOIS! A rua gritou. Ele, não.
+*Na janela de cima, uma mão enrugada tira um chinelo do pé.*
+> Porque ainda tinha... o da avó.
 
-**27. O abraço**
-*Ele devolve o chinelo. A mãe abre os braços, e ele não desvia.*
-> E repara no cabelo. Não ficou prateado. Nem precisou.
+**27. O terceiro chinelo: o instinto completo**
+*Tempos da cena (uns 14 segundos, quase sem fala):*
+1. *O chinelo da Vó vem pelas COSTAS dele. Ninguém avisa. O Tico arregala o olho.*
+2. ***TUDO PARA.*** *O som some de uma vez. Chinelo parado no ar, gente parada no meio do grito, acarajé parado no meio da mordida, pássaro parado no céu.*
+3. *Só a câmera anda: sai do chinelo, passa rente ao chão e SOBE devagar pelo Caíque, do pé até o rosto. Uma batida de coração. Outra.*
+> Ele não viu. Não ouviu. Não pensou.
+4. *O olho abre: prateado. A aura acende de baixo para cima e o cabelo tinge de BRANCO na hora, da raiz até a ponta. O chão treme, a poeira sobe flutuando.*
+5. *O tempo volta em câmera lenta. O corpo dele já saiu do lugar, mas a "consciência" ficou para trás: um Caíque transparente, parado, ainda de olho fechado. O corpo vai na frente e deixa ilusões, uma atrás da outra (cinco ou seis corpos no ar, cada um numa fase do desvio). O chinelo atravessa todas elas e não encontra ninguém.*
+> O corpo foi na frente. A consciência... chegou depois.
+6. *As ilusões voltam e se juntam nele, uma por uma. A consciência encaixa por último: ele pisca, surpreso, com o chinelo da Vó na mão. Sem olhar.*
+7. *Silêncio de um segundo. Aí o som volta inteiro, com a ladeira explodindo. Placar 400 x 4.*
+
+**28. O abraço**
+*O cabelo volta a ser preto, aos poucos. A Vó aprova com a cabeça, da janela. A mãe abre os braços, e dessa vez ele NÃO desvia.*
 > **DONA LU:** Muito bem. Agora vai lavar a louça!
 
-**28. Pergunta**
-*Todo mundo na escadaria comendo acarajé. O chinelo volta a girar e liga com o começo.*
-> E você? Se pudesse treinar uma coisa até fazer sem pensar... qual ia escolher?
+**29. Pergunta**
+*Todo mundo na escadaria. Ele olha para o público. No olho dele, um brilho prateado. O chinelo volta a girar e liga com o começo.*
+> E você? Pretende despertar o seu instinto superior?
 
 ## Problema → solução
 | Problema | Solução na história |
@@ -187,7 +204,14 @@
 | Ritmo | Quem acompanha batida regular costuma bater um pouco antes dela ([revisão](https://pmc.ncbi.nlm.nih.gov/articles/PMC3677131)) | Não vale para todo povo nem toda pessoa ([estudo](https://arxiv.org/pdf/2107.03971)): por isso "quase sempre". Ligar isso a desviar é ideia nossa |
 | Plateia | Treinar com pressão ajudou na hora da pressão, efeito médio, 14 estudos ([análise](https://shura.shu.ac.uk/25578)) | 394 pessoas, esporte e polícia |
 | Dormir | Vantagem pequena do sono para guardar movimento, 48 estudos ([análise](https://boris.unibe.ch/146534)) | Discute-se se melhora ou só conserva ([estudo](https://pmc.ncbi.nlm.nih.gov/articles/PMC4412892)): falar "guarda", não "melhora". "Jogar treino fora" é força de expressão |
+| Panela quente | É o reflexo de retirada: o recado volta pela medula e a mão sai antes de a dor ser percebida | Reflexo não é treino nem decisão: serve só como exemplo de "corpo na frente" |
 | Variado, montanha, zanshin, vontade | Ver a tabela do final v5 no ROTEIRO.md | |
+
+## Como o Instinto Superior funciona no anime (para a cena ficar fiel)
+- **Ideia:** o corpo se move sozinho, sem esperar o pensamento.
+- **Presságio:** cabelo escuro, olho prateado, aura. Já desvia sem pensar, mas para atacar ainda precisa pensar ([comparação](https://comicbook.com/anime/news/dragon-ball-super-ultra-instinct-sign-vs-mastered-autonomous-powers-differences-explained/)).
+- **Completo:** cabelo e olho prateados; desviar e agir saem juntos; a mente fica calma ([explicação](https://www.looper.com/639414/gokus-ultra-instinct-technique-from-dragon-ball-super-explained)).
+- As fontes são sites de fãs e notícias. As ilusões do corpo e a consciência atrasada são a nossa versão visual da ideia. Desenho, música e logo do anime não entram: tudo é feito por nós.
 
 **Ficção:** cabelo prateado, desviar com perfeição, o placar. **Respeito:** capoeira, kendo, zen e fé sem caricatura; chinelo de espuma no treino; nenhum golpe machuca; Goku só na fala.
 
