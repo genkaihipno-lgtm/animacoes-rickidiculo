@@ -16,3 +16,4 @@
 - [Coordenação e figurantes](coordenacao-e-figurantes.md) — pedido de 13/12: olho→cabeça→corpo→mão, figurante com jeito, tique e reação, nada atravessa o corpo; coordenar() e figurante()
 - [Estilos, culturas e poderes](estilos-culturas-poderes.md) — pedido de 13/12: corpos, rostos, desleixo, 33 roupas e poderes de outros animes; vestir()/estilo e poderesMundo.ts
 - [Todo problema tem solução](todo-problema-tem-solucao.md) — regra 20 (13/12): cada contra do roteiro ganha uma saída concreta antes do fim
+- [Ivou inventor](ivou-inventor.md) — pedido de 14/12: mais ação e uma invenção para cada problema (base real + salto + ponto fraco) em todo roteiro do Ivou
