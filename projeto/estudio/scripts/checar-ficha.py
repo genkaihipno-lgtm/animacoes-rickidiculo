@@ -1,16 +1,18 @@
 # CHECAGEM DA FICHA POR QUADRO (mini curso de 15/12/2026, módulo 10): erros de animação medidos nos dados da cena, sem render.
-#   python checar-ficha.py <ficha.json> [--saida checagem_ficha.txt]
+#   python checar-ficha.py <ficha.json> [--saida checagem_ficha.txt] [--reels]  (--reels: topo seguro de 290 px, para Reels/Shorts)
 # A ficha sai de: node scripts/ficha.mjs <src/.../ficha.ts> <ficha.json>  (formato em src/qc/ficha.ts)
 # Códigos: ANIM-PE-DESLIZA, ANIM-PE-AR, ANIM-PE-AFUNDA, ANIM-POP, ANIM-TELEPORTE, ANIM-OBJ-PULA, ANIM-OBJ-LONGE (mão não chega),
 #          ANIM-INTERSEC (atravessa móvel ou parede), ANIM-ATRAVESSA (atravessa outra pessoa), ANIM-POSE-CURTA (pose não lida),
 #          ANIM-SEM-EASE (começa ou para de repente), ANIM-TWIN (braços iguais), ANIM-OLHAR-MORTO, AUD-SINC (boca x voz),
 #          ANIM-OBJ-TELA (objeto pula na tela) e ANIM-CAMADA (mão atrás do corpo pintada por cima, ou o contrário): estas duas
 #          só quando a ficha roda o próprio desenho (campos desenho e naTela; modelo em src/videos/teste25tudo/ficha.ts).
+#          Câmera/montagem/texto (16/12): CAM-JUDDER, CAM-TRANCO, CAM-ROBO, CAM-SEMPRE, CAM-HORIZONTE, CAM-RANDOM, MONT-FLASH,
+#          MONT-RITMO, MONT-JUMP, MONT-180, TXT-ZONA, TXT-TEMPO, TXT-COLISAO (textos com x, y, w, h). Teste: scripts/testar-checar-ficha.py
 # Limiares iniciais: os do mini curso, marcados (a calibrar) lá. Ajuste-os nos vídeos já aprovados antes de reprovar um novo.
 import json, math, sys
 import numpy as np
 
-a = sys.argv[1:]
+a = a_ = sys.argv[1:]
 if not a: sys.exit("uso: checar-ficha.py ficha.json [--saida arquivo.txt]")
 F = json.load(open(a[0], encoding="utf8"))
 SAI = a[a.index("--saida") + 1] if "--saida" in a else a[0].rsplit(".", 1)[0] + "_checagem.txt"
@@ -186,6 +188,113 @@ for k in tem:
         for i, j in corridas(frente, 2): acha("ANIM-CAMADA", i, "CORRIGIR", f"{n}: mão {lado} na frente do tronco mas escondida por ele por {j-i+1} q", "trazer o braço para a frente na fila de desenho")
     vazias = sorted({p["nome"] for q in Q for p in q["atores"][k]["desenho"]["pecas"] if not p["caixa"] and p["nome"] != "cabeloAtras"})
     if vazias: print(f"aviso: {n}: peças sem pontos registrados (o contexto falso não viu o desenho): {', '.join(vazias)}")
+
+# ---- câmera, montagem e texto (curso de edição, cor e design, 16/12/2026; limiares "a calibrar": quase tudo é AVISO) ----
+ESC = F["W"] / 1080  # os limiares em px valem para 1080 de largura
+planos, ini = [], 0
+for c in sorted({min(N, max(1, round(c * FPS))) for c in F.get("cortes", [])}) + [N]:
+    if c > ini: planos.append((ini, c - 1)); ini = c
+# movimento da tela: onde o ponto que a câmera olhava no quadro anterior aparece agora (px/q); no corte não conta
+mov = np.zeros(N)
+for i in range(1, N):
+    if any(a == i for a, _ in planos): continue
+    x, y, z = tela(i, Q[i - 1]["cam"]["look"])
+    mov[i] = math.hypot(x - F["W"] / 2, y - F["H"] / 2) if z > 0 else 0
+for a, b in planos:
+    m = mov[a + 1:b + 1]
+    if not len(m): continue
+    # CAM-JUDDER: pico da velocidade na tela (regra da RED convertida: <= 4-5 px/q a 60 q/s sem motion blur)
+    lim = 5 * ESC * 60 / FPS
+    for i, j in corridas(m > lim, 2):
+        k = a + 1 + i + int(np.argmax(m[i:j + 1]))
+        acha("CAM-JUDDER", k, "AVISO", f"câmera passa de {lim:.0f} px/q por {j-i+1} q (pico {mov[k]:.1f} px/q): engasga no celular", "mover mais devagar no pico (o easing tem pico ~1,5x a média), alongar o movimento ou marcar como whip pan com motion blur")
+    # CAM-TRANCO: aceleração da tela com pico isolado (o easing quebrou)
+    ac = np.abs(np.diff(m))
+    if len(ac) > 10:
+        md = float(np.median(ac))  # mediana de todos (com os zeros): um tranco só não puxa a própria régua
+        for i in np.where((ac > max(1.0 * ESC, 5 * md)))[0]:
+            viz = np.r_[ac[max(0, i - 4):max(0, i - 1)], ac[i + 2:i + 5]]
+            if len(viz) and ac[i] > 4 * max(viz.max(), 1e-6):
+                acha("CAM-TRANCO", a + 2 + int(i), "AVISO", f"câmera dá um tranco ({ac[i]:.1f} px/q² isolado)", "conferir a emenda das chaves da câmera (ease na chegada e na saída de cada trecho)")
+    # CAM-ROBO: câmera andando com velocidade exatamente constante por mais de 2 s
+    p = np.array([Q[k]["cam"]["pos"] for k in range(a, b + 1)], float); v = np.linalg.norm(np.diff(p, axis=0), axis=1) * FPS
+    if len(v) > 2:
+        const = (v > 0.05) & np.r_[[False], np.abs(np.diff(v)) < 0.003 * np.maximum(v[1:], 1e-6)]
+        for i, j in corridas(const, 2 * FPS): acha("CAM-ROBO", a + i, "AVISO", f"câmera em velocidade constante por {(j-i+1)/FPS:.1f} s (movimento de robô)", "ease in/out ou velocidade que respira (mola, curva)")
+# CAM-SEMPRE: a câmera não para nunca (o movimento perde o valor)
+if N > 10 * FPS:
+    frac = float(np.mean(mov > 0.5 * ESC))
+    if frac > 0.8: acha("CAM-SEMPRE", 0, "AVISO", f"câmera em movimento em {frac*100:.0f}% do tempo", "deixar planos parados entre os movimentos: dinâmico é contraste")
+# CAM-HORIZONTE: giro da câmera fora de tremor ou holandês marcado
+rol = np.array([abs(q["cam"].get("roll", 0)) for q in Q])
+for i, j in corridas(rol > math.radians(0.5), FPS // 2): acha("CAM-HORIZONTE", i, "AVISO", f"horizonte torto ({math.degrees(rol[i:j+1].max()):.1f}°) por {j-i+1} q", "zerar o roll ou marcar como holandês de propósito")
+# CAM-RANDOM: tremor/câmera com Math.random (o render em blocos sai diferente em cada bloco)
+if F.get("fonte"):
+    import glob, os
+    for arq in glob.glob(os.path.join(F["fonte"], "**", "*.ts*"), recursive=True):
+        for k, lin in enumerate(open(arq, encoding="utf8", errors="ignore"), 1):
+            if "Math.random" in lin and not lin.strip().startswith("//"):
+                acha("CAM-RANDOM", 0, "CORRIGIR", f"{os.path.basename(arq)}:{k} usa Math.random", "usar ruído com semente (random() do remotion ou noise) para o quadro sair igual em todo bloco")
+# MONT-FLASH e MONT-RITMO
+dur = [b - a + 1 for a, b in planos]
+for (a, b), d in zip(planos, dur):
+    if d < 6 * FPS / 60 and len(planos) > 1: acha("MONT-FLASH", a, "CORRIGIR", f"plano de só {d} q (vira um piscar)", "juntar ao vizinho ou alongar; flash de propósito precisa de marca")
+if len(dur) >= 4:
+    cv = float(np.std(dur) / np.mean(dur))
+    if cv < 0.3: acha("MONT-RITMO", planos[0][0], "AVISO", f"planos quase do mesmo tamanho (variação {cv:.2f}; média {np.mean(dur)/FPS:.1f} s)", "ritmo é variação: alternar planos curtos e longos (rampa de tensão e um plano longo de alívio)")
+for (a, b), d in zip(planos, dur):
+    if d > 8 * FPS and mov[a:b + 1].max(initial=0) < 0.5 * ESC: acha("MONT-RITMO", a, "AVISO", f"plano parado de {d/FPS:.1f} s sem corte nem câmera", "algo novo a cada ~8 s (ação, ângulo, texto, som)")
+# MONT-JUMP e MONT-180 em cada corte
+def visivel(i, n):
+    x, y, z = tela(i, S[n]["peito"][i]); return z > 0 and 0 <= x <= F["W"] and 0 <= y <= F["H"]
+def altura(i, n):
+    _, y0, _ = tela(i, S[n]["cabeca"][i]); _, y1, _ = tela(i, (S[n]["tornL"][i] + S[n]["tornR"][i]) / 2); return abs(y1 - y0)
+for a, _ in planos[1:]:
+    i0, i1 = a - 1, a
+    for n in nomes:
+        if not (visivel(i0, n) and visivel(i1, n)): continue
+        d0 = S[n]["peito"][i0] - np.array(Q[i0]["cam"]["pos"]); d1 = S[n]["peito"][i1] - np.array(Q[i1]["cam"]["pos"])
+        h0, h1 = d0[[0, 2]], d1[[0, 2]]
+        ang = math.degrees(math.acos(np.clip(h0 @ h1 / (np.linalg.norm(h0) * np.linalg.norm(h1) + 1e-9), -1, 1)))
+        tam = abs(altura(i1, n) / max(altura(i0, n), 1e-6) - 1)
+        if ang < 30 and tam < 0.2: acha("MONT-JUMP", a, "CORRIGIR", f"corte em {n} quase igual: ângulo muda {ang:.0f}° e tamanho {tam*100:.0f}% (pulo de imagem)", "mudar >= 30° de ângulo ou >= 20% de tamanho, ou não cortar")
+    vis = [n for n in nomes if visivel(i0, n) and visivel(i1, n)]
+    if len(vis) >= 2:
+        A0, B0 = S[vis[0]]["peito"], S[vis[1]]["peito"]
+        def lado(i):  # de que lado da linha A->B (no chão) a câmera está
+            u, w = (B0[i] - A0[i])[[0, 2]], (np.array(Q[i]["cam"]["pos"]) - A0[i])[[0, 2]]; return np.sign(u[0] * w[1] - u[1] * w[0])
+        if lado(i0) * lado(i1) < 0: acha("MONT-180", a, "CORRIGIR", f"o corte cruza a linha entre {vis[0]} e {vis[1]} (eles trocam de lado na tela)", "manter a câmera do mesmo lado da linha, ou mostrar a câmera passando por ela")
+# TXT-ZONA, TXT-TEMPO e TXT-COLISAO (textos com caixa: {texto, x, y, w, h} em px)
+if any(q.get("textos") for q in Q):
+    topo = (290 if "--reels" in a_ else 192) * F["H"] / 1920
+    Z = (65 * ESC, topo, F["W"] - 192 * ESC, 0.62 * F["H"])
+    vistos = {}
+    for i, q in enumerate(Q):
+        for t in q.get("textos") or []:
+            if "w" not in t: continue
+            vistos.setdefault(t["texto"], []).append(i)
+            x0, y0, x1, y1 = t["x"], t["y"], t["x"] + t["w"], t["y"] + t["h"]
+            if x0 < Z[0] or y0 < Z[1] or x1 > Z[2] or y1 > Z[3]:
+                if i == 0 or not any(u["texto"] == t["texto"] for u in Q[i - 1].get("textos") or []):
+                    acha("TXT-ZONA", i, "CORRIGIR", f"texto '{t['texto'][:30]}' fora da área segura ({x0:.0f},{y0:.0f})-({x1:.0f},{y1:.0f}); área x {Z[0]:.0f}-{Z[2]:.0f}, y {Z[1]:.0f}-{Z[3]:.0f}", "regra 8 do dono (10% a 62% da altura); com --reels o topo é 290 px")
+            for n in nomes:
+                for osso, r in (("cabeca", 0.13), ("maoL", 0.08), ("maoR", 0.08)):
+                    cx, cy, cz = tela(i, S[n][osso][i])
+                    if cz <= 0: continue
+                    rp = r / cz * (F["H"] / 2) / math.tan(math.radians(q["cam"]["fov"]) / 2)
+                    if cx + rp > x0 and cx - rp < x1 and cy + rp > y0 and cy - rp < y1:
+                        if i == 0 or not any(u["texto"] == t["texto"] for u in Q[i - 1].get("textos") or []) or i % FPS == 0:
+                            acha("TXT-COLISAO", i, "CORRIGIR", f"texto '{t['texto'][:30]}' em cima de {osso} de {n}", "mover o texto (regra 9: legenda nunca por cima da ação)")
+    tr = []
+    for txt, qs in vistos.items():
+        for i, j in corridas(np.isin(np.arange(N), qs), 1):
+            tr.append((i, j, txt)); d = j - i + 1; minimo = max(50 * FPS / 60, math.ceil(len(txt) / 17 * FPS))
+            if d < minimo and j < N - 1: acha("TXT-TEMPO", i, "CORRIGIR", f"texto '{txt[:30]}' fica {d} q; precisa de {minimo:.0f} q ({len(txt)} caracteres a 17 car/s)", "segurar mais o texto ou encurtar")
+            if d > 7 * FPS: acha("TXT-TEMPO", i, "AVISO", f"texto '{txt[:30]}' parado {d/FPS:.1f} s", "texto parado vira papel de parede: tirar ou animar")
+    tr.sort()
+    for (_, j, t1), (i2, _, t2) in zip(tr, tr[1:]):
+        # Netflix: 0, 5 ou >= 30 q a 60 q/s; nunca 1 a 4
+        if 1 <= i2 - j - 1 <= 4 * FPS / 60 and t1 != t2: acha("TXT-TEMPO", i2, "AVISO", f"intervalo de {i2-j-1} q entre dois textos (pisca)", "emendar direto (0 q) ou deixar >= 30 q")
 
 # ---- boca x voz (se a ficha tiver o wav) ----
 if F.get("voz"):

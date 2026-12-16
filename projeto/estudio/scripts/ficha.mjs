@@ -17,6 +17,7 @@ await build({ entryPoints: [entrada], bundle: true, platform: "node", format: "e
 const t0 = Date.now();
 const { gerar } = await import(pathToFileURL(tmp).href + "?" + t0);
 const f = gerar();
+f.fonte ??= dirname(resolve(entrada)); // pasta do vídeo: a checagem procura Math.random ali
 mkdirSync(dirname(resolve(saida)), { recursive: true });
 writeFileSync(saida, JSON.stringify(f));
 rmSync(tmp, { force: true });

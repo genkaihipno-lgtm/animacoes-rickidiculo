@@ -71,3 +71,8 @@ O `checar-video.py` já tem TEC-VFR, TEC-COR, TEC-PRETO, TEC-CONGELA, TEC-DUPLIC
 | AUD-DUCK | stems | música sob a voz | menos de ~12 dB abaixo da voz durante a fala |
 | AUD-SFX-SINC | ficha (eventos de contato) + lista de efeitos | transiente contra quadro de contato | fora de -1 a +2 q |
 | AUD-BURACO | MP4 (`silencedetect=noise=-50dB:d=0.3`) | silêncio inesperado | fora dos silêncios marcados no roteiro |
+
+## Já em código (16/12/2026)
+No `checar-ficha.py`: **CAM-JUDDER, CAM-TRANCO, CAM-ROBO, CAM-SEMPRE, CAM-HORIZONTE, CAM-RANDOM, MONT-FLASH, MONT-RITMO, MONT-JUMP, MONT-180, TXT-ZONA, TXT-TEMPO, TXT-COLISAO** (`--reels` troca o topo seguro de 192 para 290 px). Prova: `python scripts/testar-checar-ficha.py out/t25/ficha.json` monta uma ficha limpa e outras com um erro plantado de cada tipo e confere que cada código aparece no tempo certo (e nenhum na limpa). Para as de texto, a ficha grava `textos: [{texto, x, y, w, h}]` (px, canto de cima à esquerda); para as de montagem, `cortes` (s); `cam.roll` (rad) se houver; o `ficha.mjs` põe `fonte` (pasta do vídeo, onde se procura `Math.random`).
+- O movimento da tela é medido pelo ponto que a câmera olhava no quadro anterior: quanto ele andou na tela (px/q). No teste da lan, a câmera dá meia-volta aos 4 s a 90 px/q (limite 5): vira AVISO, porque sem motion blur engasga.
+- Ainda NÃO em código: MONT-DIRECAO, MONT-ENFASE, CAM-DENTRO, TXT-CONTRASTE/OCR/POLUICAO, COR-* e AUD-* novas (precisam do MP4 ou de listas de efeitos e ênfases na ficha).
