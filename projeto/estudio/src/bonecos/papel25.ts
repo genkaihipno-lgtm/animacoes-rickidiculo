@@ -118,8 +118,15 @@ const euler = (g: number, fr: number, la: number) => {
 };
 const em = (b: Base, x: number, y: number, z: number) => b.o.clone().addScaledVector(b.X, x * M).addScaledVector(b.Y, y * M).addScaledVector(b.Z, z * M);
 /** dois ossos: ponta T, cotovelo/joelho puxado para `polo` */
+/** IK MACIO (16/12/2026, a ficha por quadro achou o joelho estalando com a perna a 99,8% esticada): perto de esticar,
+ *  a distância encolhe numa curva suave e a junta nunca trava reta. `folga` = fração do membro onde a curva começa (0,03 = 3%).
+ *  Desligado por padrão para os vídeos antigos renderizarem igual; vídeo novo chama usarIKMacio(). */
+let IK_MACIO = 0;
+export const usarIKMacio = (folga = 0.03) => { IK_MACIO = folga; };
 const ik = (S: V, T: V, a: number, b: number, polo: V): { E: V; W: V } => {
-  const n = T.clone().sub(S), d = clamp(n.length(), Math.abs(a - b) + 1e-4, (a + b) * 0.998); n.normalize();
+  const n = T.clone().sub(S); let d0 = n.length();
+  if (IK_MACIO > 0) { const L = a + b, sf = IK_MACIO * L, ds = L - sf; if (d0 > ds) d0 = ds + sf * (1 - Math.exp(-(d0 - ds) / sf)); }
+  const d = clamp(d0, Math.abs(a - b) + 1e-4, (a + b) * 0.998); n.normalize();
   const x = (a * a - b * b + d * d) / (2 * d), h = Math.sqrt(Math.max(0, a * a - x * x));
   const m = polo.clone().addScaledVector(n, -polo.dot(n)); if (m.lengthSq() < 1e-8) m.set(0, 0, 1); m.normalize();
   return { E: S.clone().addScaledVector(n, x).addScaledVector(m, h), W: S.clone().addScaledVector(n, d) };

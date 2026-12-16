@@ -94,3 +94,4 @@ Guia: `references/render-montagem-e-qc.md` (curso com fontes em `projeto/pesquis
 - **Clarões:** no máximo 3 grandes por segundo, espaçados ≥ 10 quadros, nunca vermelho piscando.
 - Checar medindo: JSON por quadro para pé, pose, mão e boca; ffmpeg para quadro preto, parado, duplicado, corte a mais e emenda de bloco; tiras de 12 quadros **seguidos** em cada impacto e emenda.
 - **Ferramentas:** render com `--color-space=bt709 --muted`; juntar com `estudio/scripts/montar-master.py`; checar com `estudio/scripts/checar-video.py` (e `tiras.py` nos pontos suspeitos) antes de toda entrega.
+- **Ficha por quadro:** toda animação nova tem `ficha.ts`; rodar `scripts/ficha.mjs` + `scripts/checar-ficha.py` a cada mudança, antes de renderizar (seção 6 do guia de render).
