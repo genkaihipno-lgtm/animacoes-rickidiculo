@@ -1,9 +1,10 @@
 # Monta os zips para outras IAs, a partir do que está salvo no Git (HEAD). python montar_kit.py [pasta dos vídeos de exemplo]
 import io, os, re, subprocess, sys, zipfile
 from pathlib import Path
-R = Path(__file__).resolve().parents[3]; OUT = R / "projeto/kit-para-compartilhar"; NOVAS = ["bonecos-lutas-e-poderes", "demonstracoes-animadas", "producao-video-animado"]
+R = Path(__file__).resolve().parents[3]; OUT = R / "projeto/kit-para-compartilhar"
 LEVA = ["CLAUDE.md", ".gitignore", ".claude/skills", "projeto/estudio", "projeto/skills", "projeto/pesquisas", "projeto/instinto-superior", "projeto/scripts", "projeto/MEMORIA-PROJETOS.md",
-        "projeto/teste-demo-mola", "projeto/teste-demo-soco", "projeto/teste-luta-scifi", "projeto/teste-luta-anime", "projeto/teste-boneco-25d", "projeto/kit-para-compartilhar/INSTRUCOES-PARA-A-IA.txt"]
+        "projeto/teste-demo-mola", "projeto/teste-demo-soco", "projeto/teste-luta-scifi", "projeto/teste-luta-anime", "projeto/teste-boneco-25d", "projeto/kit-para-compartilhar/INSTRUCOES-PARA-A-IA.txt",
+        "projeto/sons", "projeto/APRENDIZADOS-BONECOS-E-ACOES.md", "projeto/memoria-claude/mini-curso-animacao.md", "projeto/memoria-claude/curso-edicao-cor-design.md"]  # sons CC0 e os resumos dos dois cursos (16/12)
 FORA = re.compile(r"(^|/)\.env|\.wav$|amostra-por-dentro|/out/|node_modules")
 SEGREDO = re.compile(rb"C:[\\/]+Users[\\/]+\w+|genkaihipno|AIza[\w-]{30}|ghp_\w{20}|\bsk[-_]\w{24}|xi-api-key['\"]?\s*[:=]\s*['\"]\w{16}", re.I)
 tem = [p for p in LEVA if subprocess.run(["git", "cat-file", "-e", "HEAD:" + p], cwd=R, capture_output=True).returncode == 0]; print("sem no Git:", set(LEVA) - set(tem))
@@ -17,7 +18,8 @@ with Z("kit-animacao-completo.zip") as z:
     for i in src.infolist():
         if i.is_dir(): continue
         if FORA.search(i.filename) and not ("instinto-superior/sfx/" in i.filename): continue
-        poe("LEIA-PRIMEIRO.txt" if i.filename.endswith("INSTRUCOES-PARA-A-IA.txt") else i.filename, src.read(i))
+        n = i.filename.replace("projeto/memoria-claude/", "projeto/pesquisas/RESUMO-")  # resumos dos cursos junto das pesquisas (sem a memória pessoal)
+        poe("LEIA-PRIMEIRO.txt" if n.endswith("INSTRUCOES-PARA-A-IA.txt") else n, src.read(i))
     # quatro pesquisas antigas só existem no kit de 08/12
     velho = OUT / "kit-animacoes-rickidiculo.zip"
     if velho.exists():
@@ -26,7 +28,7 @@ with Z("kit-animacao-completo.zip") as z:
                 m = re.match(r"[^/]+/(pesquisas/[^/]+\.md)$", i.filename)
                 if m and "projeto/" + m[1] not in nomes: poe("projeto/" + m[1], v.read(i))
 with Z("skills-para-instalar.zip") as z:
-    for s in NOVAS:
+    for s in sorted({i.filename.split("/")[2] for i in src.infolist() if i.filename.startswith("projeto/skills/") and i.filename.count("/") > 2}):  # todas as skills
         b = io.BytesIO()
         with zipfile.ZipFile(b, "w", zipfile.ZIP_DEFLATED) as q:
             for i in src.infolist():

@@ -1,13 +1,14 @@
 INSTRUÇÕES PARA A IA (cole este texto na conversa e mande os zips junto)
 =======================================================================
-Atualizado em 13/12/2026.
+Atualizado em 16/12/2026.
 
 Oi! Você vai me ajudar a criar vídeos animados para o meu canal, o @Rickidiculo.
 Eu falo português do Brasil, de jeito informal. Responda sempre em português, com palavras simples.
 
 O kit ensina você a fazer: bonecos de papel 2D num mundo 3D, lutas em 2.5D a 60 quadros
 por segundo, poderes, demonstrações de ciência por dentro do corpo, mundos próprios para cada
-personagem, roteiro, som e revisão. Tudo é feito por código (TypeScript, three.js, Remotion).
+personagem, roteiro, som, edição (legenda, tremor, zoom de impacto, transição, som no quadro certo)
+e revisão automática quadro a quadro. Tudo é feito por código (TypeScript, three.js, Remotion).
 
 
 0) ANTES DE TUDO: O QUE VOCÊ CONSEGUE FAZER?
@@ -22,10 +23,10 @@ Nunca finja que renderizou, testou ou assistiu a um vídeo.
 
 1) OS ARQUIVOS
 --------------
-- kit-animacao-completo.zip   o estúdio inteiro, as 11 skills, as regras, as pesquisas e um projeto
-                              de exemplo. É o principal. Substitui os kits antigos.
+- kit-animacao-completo.zip   o estúdio inteiro, as 11 skills, as regras, as pesquisas e os mini cursos,
+                              240 sons de luta (CC0) e um projeto de exemplo. É o principal. Substitui os kits antigos.
 - exemplos-videos.zip         vídeos curtos para você ver o nível de qualidade que eu quero.
-- skills-para-instalar.zip    só as 3 skills novas, uma em cada zip, para instalar numa IA
+- skills-para-instalar.zip    as 11 skills, uma em cada zip, para instalar numa IA
                               que aceita skills (no Claude: Configurações, parte de Skills, enviar o zip).
 
 
@@ -55,6 +56,10 @@ Nunca finja que renderizou, testou ou assistiu a um vídeo.
    outros estilos     video-animado-tiktok, video-mapas-3d
 4. projeto/estudio/src/bonecos/LEIAME.md            tudo o que o código dos bonecos já faz.
 5. projeto/instinto-superior/                       exemplo de projeto: roteiro, sons, voz e COMO-RETOMAR.md.
+6. projeto/pesquisas/                               os cursos completos (animação, lutas, anatomia, demonstrações,
+                                                    "Mini curso de animação 2D, 2.5D e 3D", "Edição de vídeo cor e design")
+                                                    e os RESUMO-*.md com o que cada curso virou de regra.
+7. projeto/skills/producao-video-animado/references/edicao-cor-design.md   as regras de edição com números.
 Se a sua ferramenta carrega skills de uma pasta, copie projeto/skills/ para ela
 (no Claude Code é .claude/skills/, e as 3 novas já estão lá).
 
@@ -69,6 +74,16 @@ Se a sua ferramenta carrega skills de uma pasta, copie projeto/skills/ para ela
 6. Todo problema que o vídeo mostra precisa ganhar uma solução na história.
 7. Luta: 60 quadros por segundo, os dois se mexendo o tempo todo, golpe que encosta, nada atravessando nada.
 8. Revise antes de me mandar, conte a revisão em frases e diga o que você NÃO conferiu.
+9. Todo vídeo novo é 60 quadros por segundo e usa as peças prontas:
+   - projeto/estudio/src/edicao/  design.ts (cores, fontes, zona segura), legenda.ts, camera.ts (tremor,
+     punch-in, whip pan) e som.ts (o som do golpe no quadro do contato). Modelo: src/videos/teste_edicao/.
+   - Revisão automática ANTES do render: faça uma ficha.ts do vídeo (modelo: src/videos/teste_edicao/ficha.ts), rode
+       node scripts/ficha.mjs src/videos/<video>/ficha.ts out/<video>/ficha.json
+       python scripts/checar-ficha.py out/<video>/ficha.json
+     e corrija tudo que sair como CORRIGIR (pé atravessando o chão, objeto pulando, legenda em cima da ação, câmera
+     tremida demais, corte que pula...).
+   - Depois do render: python scripts/checar-video.py video.mp4 (cor, volume, estalos, clarões) e
+     python scripts/tiras.py video.mp4 <segundos> para olhar quadros seguidos.
 
 
 5) NUNCA
@@ -81,7 +96,8 @@ Se a sua ferramenta carrega skills de uma pasta, copie projeto/skills/ para ela
 
 6) PRIMEIRA TAREFA (para eu ver se você entendeu)
 -------------------------------------------------
-Faça uma luta de 5 segundos entre dois personagens já prontos, usando emTempo, acertar25, tempoGolpe e lutador25.
+Primeiro renderize a composição TesteEdicao (9 s, leve) e confira com checar-video.py.
+Depois faça uma luta de 5 segundos entre dois personagens já prontos, usando emTempo, acertar25, tempoGolpe e lutador25.
 O modelo é projeto/estudio/src/bonecos/luta25FluidaCena.ts. Copie para um arquivo novo, registre a composição em
 src/Root.tsx, meça com scripts/medir-fluidez.py (menos de 5% de quadros parados) e me mostre uma folha de quadros seguidos.
 Se você não roda código, escreva a partitura da luta: tempo, quem age, golpe, reação e câmera.
