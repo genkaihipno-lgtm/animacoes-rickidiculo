@@ -47,3 +47,4 @@ Código de exemplo em `projeto/estudio/src/demos/`: `DemoMola` (curiosidade), `D
 
 ## Guias com fontes (references/)
 `curiosidade.md` · `explicadas.md`
+- **Sinalização e cor (16/12/2026):** rótulo de 2–3 palavras com seta, colado ao objeto, em vez de legenda corrida (destacar ajuda muito mais que repetir a narração); valor antes de matiz, saturação máxima só no foco; nunca vermelho × verde como único código (daltonismo, ~8% dos homens). Detalhes: `producao-video-animado/references/edicao-cor-design.md`.

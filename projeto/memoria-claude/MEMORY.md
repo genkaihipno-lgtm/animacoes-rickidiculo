@@ -21,3 +21,4 @@
 - [Pergunta final que gera comentário](pergunta-final-comentarios.md) — objetiva, pede a teoria do próximo episódio sem dizer "o que você espera"
 - [Sons de luta e sci-fi](sons-de-luta.md) — 240 sons CC0 em projeto/sons (LISTA.json com o tempo da batida), pedido de 14/12
 - [Mini curso de animação](mini-curso-animacao.md) — 15/12: curso para mim (não mandar ao dono) sobre ofício, composição 2D+3D, montagem, render e QC; regras nas skills
+- [Curso de edição, cor e design](curso-edicao-cor-design.md) — 16/12: dinâmico é contraste; regras e checagens propostas em edicao-cor-design.md (checagens ainda não viraram código)
