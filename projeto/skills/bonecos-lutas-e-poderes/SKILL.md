@@ -93,3 +93,12 @@ Para as ilusões, desenhe o mesmo boneco em tempos anteriores (`q - n`), cada um
 
 ## Guias (references/)
 `fluidez-e-quadros.md` · `boneco-25d.md` · `segurar-objetos.md` · `coordenacao-e-figurantes.md` · `anatomia-e-lutas.md` · `esteticas-culturas-poderes.md`
+
+## 11. Ofício de animador e boneco dentro do mundo (mini curso de 15/12/2026)
+Guia: `references/oficio-e-integracao.md` (curso com fontes em `projeto/pesquisas/Mini curso de animação 2D, 2.5D e 3D.md`).
+- **A 60 fps com molas o risco é deslizar sempre:** pose-chave lida por 15 a 30 quadros em moving hold; nada linear; antecipação antes de todo pico; sucessão de 2 a 5 q por junta.
+- Passada natural = 30 quadros por passo a 60 fps (corrida 15, cartoon 20, passeio 40).
+- Piscada pelo olhar, nunca por relógio. Boca com as formas A–F, só nas tônicas, 3 a 5 q **antes** do som.
+- Rig 2.5D: feições deslocadas pela profundidade de cada uma; cabeça até ±30°, tronco até ±10°, além disso troca de vista; junta = meio círculo no pivô; ordem de desenho pela profundidade 3D a cada quadro.
+- Não parecer colado: **sombra de contato no pé** + sombra achatada na cor do chão; mesma gradação, mesma linha em px, mesma luz e um grão só para boneco e mundo; bloom uma vez, na imagem pronta.
+- **O boneco por cima do 3D nunca fica atrás do móvel:** encenar sem móvel entre câmera e boneco, ou mascarar pela profundidade do 3D.

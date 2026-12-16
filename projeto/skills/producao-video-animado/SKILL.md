@@ -84,3 +84,12 @@ As regras do dono (`CLAUDE.md` ou `REGRAS-DO-CANAL.md`) mandam mais do que esta 
 
 ## 9. Falar com o dono
 Português simples, direto e curto. Mande o arquivo, não só o caminho. Termine com uma pergunta só. Se ele cobrar algo, transforme em regra escrita para não repetir o erro.
+
+## 10. Montagem, render e checagem (mini curso de 15/12/2026)
+Guia: `references/render-montagem-e-qc.md` (curso com fontes em `projeto/pesquisas/Mini curso de animação 2D, 2.5D e 3D.md`).
+- Antes de animar: color script (8 a 12 miniaturas, primeiro em cinza), animatic e a linha de 180° de cada cena.
+- Corte só com giro ≥ 30° e outro tamanho de plano; corte na ação; som do lugar novo 10 a 15 q antes do corte.
+- **Blocos sem áudio + uma trilha mixada no fim** (−14 LUFS, −1,5 dBTP); cor convertida de verdade para BT.709; GOP 30; faststart; 1080x1920 para TikTok e Reels.
+- Grão leve contra faixas em céu e aura. Som do impacto nunca antes do contato.
+- **Clarões:** no máximo 3 grandes por segundo, espaçados ≥ 10 quadros, nunca vermelho piscando.
+- Checar medindo: JSON por quadro para pé, pose, mão e boca; ffmpeg para quadro preto, parado, duplicado, corte a mais e emenda de bloco; tiras de 12 quadros **seguidos** em cada impacto e emenda.
