@@ -16,6 +16,7 @@ import { P2, clamp, escureceQuente, lerp, line, piece, rad } from "./papel";
 import { PonteCabeca, bracoForaPoncho, cabeca25Estilo, capa25, mangaLarga25, naMao25, poncho25, roupa25, saia25 } from "./estilos25";
 import type { Objeto } from "./objetos";
 import type { Rosto } from "./rosto";
+import { REG } from "../qc/registro";
 import { Corpo, bracoAnat, contorno, fatiasAnat, mangaAnat, pernaAnat, pescocoAnat, sombraAnime, troncoAnat } from "./corpo25";
 
 /** peças que só o 2.5D tem: faixa na testa, corda de capoeira na cintura, argola na orelha, rugas e pé sem chinelo
@@ -121,6 +122,8 @@ const em = (b: Base, x: number, y: number, z: number) => b.o.clone().addScaledVe
 /** IK MACIO (16/12/2026, a ficha por quadro achou o joelho estalando com a perna a 99,8% esticada): perto de esticar,
  *  a distância encolhe numa curva suave e a junta nunca trava reta. `folga` = fração do membro onde a curva começa (0,03 = 3%).
  *  Desligado por padrão para os vídeos antigos renderizarem igual; vídeo novo chama usarIKMacio(). */
+/** liga para vídeo novo: braço com a mão atrás do peito vai para trás do tronco na fila de desenho (16/12/2026) */
+let CAMADA_MAO = false; export const usarCamadaPelaMao = (sim = true) => { CAMADA_MAO = sim; };
 let IK_MACIO = 0;
 export const usarIKMacio = (folga = 0.03) => { IK_MACIO = folga; };
 const ik = (S: V, T: V, a: number, b: number, polo: V): { E: V; W: V } => {
@@ -175,7 +178,7 @@ export type Extra25 = { /** ângulo (canvas) de onde vem a luz */ luz?: number; 
   // ---- só com `estilo` no look (estilos25.ts) ----
   /** rosto inteiro da biblioteca 2D (rosto.ts), colado na bola da cabeça. Sem ele, valem os canais olho/boca/sobr da pose */ face?: Rosto;
   /** tempo em segundos (suor, estrelas, moscas) */ fase?: number; /** -1..1: cabelo comprido, saia e capa balançando */ balanco?: number; pisca?: number;
-  /** objeto em cada mão: pegada própria de cada um (pegadas.ts) */ segura?: { l?: Objeto; r?: Objeto; corL?: string; corR?: string } };
+  /** objeto em cada mão: pegada própria de cada um (pegadas.ts) */ segura?: { l?: Objeto; r?: Objeto; corL?: string; corR?: string; /** altura do objeto na mão (unidades), no lugar da do NA_MAO: baixa ao pegar e soltar na mesa */ sobeL?: number; sobeR?: number } };
 
 export const boneco25 = (g: CanvasRenderingContext2D, L: Look25, P: Pose25, C: Corpo25, tela: Tela, ex: Extra25 = {}) => {
   const p = new Pen(g), pj = projetor(tela), light = ex.luz ?? rad(-125), olho = tela.cam.position;
@@ -183,12 +186,12 @@ export const boneco25 = (g: CanvasRenderingContext2D, L: Look25, P: Pose25, C: C
   const filete = { rim: 4.5 * K };
   /** peça mais longe que o corpo escurece aos poucos (no boneco antigo era liga/desliga) */
   const cor = (c: string, d: number, pele = false) => { const u = clamp((d - meio.d - 0.04) / 0.22, 0, 1); return u < 0.02 ? c : mix(c, pele ? escureceQuente(c) : mul(c, [0.8, 0.82, 0.9]), u); };
-  const fila: { d: number; f: () => void }[] = [], poe = (d: number, f: () => void) => fila.push({ d, f });
+  const fila: { d: number; f: () => void; nome?: string; dReal?: number }[] = [], poe = (d: number, f: () => void, nome?: string, dReal?: number) => fila.push({ d, f, nome, dReal });
   const viradoPara = (o: V, n: V) => n.dot(olho.clone().sub(o).normalize()); // 1 = de frente para a câmera, -1 = de costas
 
   // pernas e pés (um pouco para trás na fila: a camisa cobre o começo da coxa)
   const ES = L.estilo && L.anat ? L.estilo : undefined, ATRAS = 0.16, an = L.anat, cx = { g, p, pj, K, luz: light, olho, cor };
-  if (an) for (const i of [0, 1] as const) { const q = pernaAnat(cx, L, P, C, i); poe(q.d + ATRAS * (1 - 1.4 * q.frente), q.pinta); } // chute: a perna passa para a frente da camisa
+  if (an) for (const i of [0, 1] as const) { const q = pernaAnat(cx, L, P, C, i); poe(q.d + ATRAS * (1 - 1.4 * q.frente), q.pinta, i ? "pernaR" : "pernaL", q.d); } // chute: a perna passa para a frente da camisa
   else for (const i of [0, 1]) {
     const T = C.torn[i], H = pj(C.quadril[i]), Kn = pj(C.joelho[i]), A = pj(T), gi = rad(i ? P.peR : P.peL);
     const fz = V3(Math.sin(gi), 0, Math.cos(gi)), fx = V3(Math.cos(gi), 0, -Math.sin(gi));
@@ -236,6 +239,7 @@ export const boneco25 = (g: CanvasRenderingContext2D, L: Look25, P: Pose25, C: C
     return [...E, ...D.reverse()];
   };
   poe(meio.d, () => {
+    if (REG?.atual) REG.atual.nome = "tronco";
     const t = contornoTronco(), bp = C.espinha(150), vz = viradoPara(bp.o, bp.Z), dobra = mul(L.shirt, [0.76, 0.76, 0.86]);
     if (an) { troncoAnat(cx, L, P, C, t, (h, a, z) => em(C.espinha(h), a, 0, z), vz, !!L.tank); if (ES) roupa25(cx, L, P, C, tela, t, ex); } else piece(p, t, L.shirt, light, { ...filete, flat: 0.45 });
     const l3 = (pts: [number, number, number][], w: number) => line(p, pts.map(([h, x, z]) => { const q = pj(em(C.espinha(h), x, 0, z)); return [q.x, q.y] as P2; }), w * K, dobra);
@@ -293,18 +297,19 @@ export const boneco25 = (g: CanvasRenderingContext2D, L: Look25, P: Pose25, C: C
     if (viradoPara(b.o, b.Z.clone().addScaledVector(b.X, 0.6)) > 0.1) for (const [dx, h] of [[-5, 92], [9, 74]]) { const a = pj(em(b, 40, 0, 50)), e = pj(em(b, 40 + dx, 0, 56).add(V3(0, -h * M, 0))); line(p, [[a.x, a.y], [e.x, e.y]], 11 * K, mul(L.corda!, [0.6, 0.58, 0.6])); line(p, [[a.x, a.y], [e.x, e.y]], 7 * K, L.corda!); }
   });
 
-  // braços e mãos
+  // braços e mãos (com usarCamadaPelaMao, a mão atrás do peito manda o braço para trás do tronco)
+  const filaBraco = (d: number, i: 0 | 1) => CAMADA_MAO && pj(C.mao[i]).d > meio.d + 0.04 ? Math.max(d - 0.15, meio.d + 0.005) : d - 0.15;
   if (an) for (const i of [0, 1] as const) {
     if (ex.semBraco === i) continue;
     const metal = L.bionic === (i ? 1 : -1), prop = ES ? (i ? ex.segura?.r : ex.segura?.l) : undefined, longa = ES && !metal ? ES.manga ?? L.jacket : undefined, peg = prop ? naMao25(prop) : undefined;
     if (ES) { // manga comprida ou larga, regata, objeto na mão
       const Lm = longa ? { ...L, shirt: longa } : L, nu = !!L.tank && !longa, b = bracoAnat(cx, L, P, C, i, metal ? METAL : L.skin, metal, metal || longa || nu ? undefined : () => mangaAnat(cx, L, C, i), { manga: longa, solto: nu || !!longa, dedos: peg?.dedos, polegar: peg?.polegar });
       if (peg) peg.poe(cx, L, C, i, b, ex); if (ES.mangaLarga && !metal) b.ms.push(mangaLarga25(cx, L, C, i));
-      const largo = ES.roupa === "poncho"; poe(b.d - 0.15, () => { if (longa) mangaAnat(cx, Lm, C, i, true); if (largo) b.pinta(1); else b.pinta(); }); if (largo) poe(b.d - 0.36, () => { if (bracoForaPoncho(C, i)) b.pinta(2); });
+      const largo = ES.roupa === "poncho"; poe(filaBraco(b.d, i), () => { if (longa) mangaAnat(cx, Lm, C, i, true); if (largo) b.pinta(1); else b.pinta(); }, i ? "bracoR" : "bracoL", b.d); if (largo) poe(b.d - 0.36, () => { if (bracoForaPoncho(C, i)) b.pinta(2); });
       continue;
     }
     const b = bracoAnat(cx, L, P, C, i, metal ? METAL : L.skin, metal, metal ? undefined : () => mangaAnat(cx, L, C, i));
-    poe(b.d - 0.15, b.pinta);
+    poe(filaBraco(b.d, i), b.pinta, i ? "bracoR" : "bracoL", b.d);
   } else for (const i of [0, 1]) {
     const s = i ? 1 : -1, S = pj(C.ombro[i]), E = pj(C.cotovelo[i]), W = pj(C.punho[i]), MA = pj(C.mao[i]), PERTO = -0.15; // o braço solto ao lado do corpo fica na frente da camisa
     const dU = (S.d + E.d) / 2 + PERTO, dF = (E.d + W.d) / 2 + PERTO;
@@ -345,10 +350,13 @@ export const boneco25 = (g: CanvasRenderingContext2D, L: Look25, P: Pose25, C: C
   }
   if (ES?.roupa === "poncho") poe(meio.d - 0.3, () => poncho25(cx, L, P, C, tela, ex));
   const cab0 = pj(C.cabeca.o), cab = an ? { ...cab0, k: cab0.k * (an.cabeca ?? 0.9) } : cab0;
-  poe(Math.min(cab.d, meio.d) - 0.03, () => cabeca25(p, L, P, C.cabeca, cab, light, tela, ex));
-  const E0 = ES ? cabeca25Estilo(p, L, P, C.cabeca, cab, light, tela, ex) : null; if (E0) poe(meio.d + 0.05, E0.cabeloAtras);
+  poe(Math.min(cab.d, meio.d) - 0.03, () => cabeca25(p, L, P, C.cabeca, cab, light, tela, ex), "cabeca", cab.d);
+  const E0 = ES ? cabeca25Estilo(p, L, P, C.cabeca, cab, light, tela, ex) : null; if (E0) poe(meio.d + 0.05, E0.cabeloAtras, "cabeloAtras", meio.d + 0.05);
   if (ex.soBracos && an) { for (const i of [0, 1] as const) { const b = bracoAnat(cx, L, P, C, i, L.skin, false, () => mangaAnat(cx, L, C, i)); b.pinta(); } return; }
-  fila.sort((a, b) => b.d - a.d).forEach((i) => i.f());
+  fila.sort((a, b) => b.d - a.d).forEach((i, ordem) => {
+    if (REG) { REG.atual = { nome: i.nome ?? "?", ordem, d: i.d, dReal: i.dReal ?? i.d, caixa: null }; REG.pecas.push(REG.atual); }
+    i.f(); if (REG) REG.atual = null;
+  });
 };
 
 /** linha do cabelo: até que latitude (graus) o cabelo desce em cada lado da cabeça (lon 0 = de frente, 180 = nuca) */

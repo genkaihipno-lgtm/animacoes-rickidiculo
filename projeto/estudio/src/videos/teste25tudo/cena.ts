@@ -11,8 +11,9 @@ import { alcanca25, mistura25, passos25, reta25, virar25 } from "../../bonecos/a
 import { coordenar } from "../../bonecos/coordenacao";
 import { Pose, andar, pose } from "../../bonecos/movimento";
 import { pegarColocar } from "../../bonecos/pegar";
-import { POSE0, Pose25, Tela, Trecho, animar25, boneco25, esqueleto, naTela, sombra25, usarIKMacio } from "../../bonecos/papel25";
+import { Extra25, POSE0, Pose25, Tela, Trecho, animar25, boneco25, esqueleto, naTela, sombra25, usarCamadaPelaMao, usarIKMacio } from "../../bonecos/papel25";
 usarIKMacio(); // vídeo novo: joelho e cotovelo nunca travam retos
+usarCamadaPelaMao(); // vídeo novo: mão atrás do corpo fica atrás do tronco
 import type { Rosto } from "../../bonecos/rosto";
 import type { Estado } from "../../mundos/ivou/mundo";
 import { IVOU_P, NARA } from "../ivou5/cast";
@@ -43,8 +44,9 @@ const INCLINA: Partial<Pose25> = { ...vira(180), frente: 30, y: -46, cabFrente: 
 const MOSTRA: Partial<Pose25> = { ...vira(90), frente: 8, cabFrente: 6 }, PSIU: Partial<Pose25> = { ...vira(360), cabFrente: 4, cabLado: 6 };
 const braco = (base: Partial<Pose25>, alvo: V3, lado: "l" | "r" = "r", quem = IV, onde = PARA) => alcanca25({ ...POSE0, ...base }, onde, quem.anat, lado, v3(alvo));
 const em = (o: V3, d: V3): V3 => [o[0] + d[0], o[1] + d[1], o[2] + d[2]];
-const PEGA = braco(INCLINA, em(CEL1, [-0.025, 0.02, 0.06])), LEVANTA = braco(OLHA, em(PARA, [0.05, 1.12, -0.3])), ESTICA = braco(MOSTRA, em(PARA, [0.44, 1.18, 0.02])), PEITO = braco(MOSTRA, em(PARA, [0.24, 1.08, -0.06]));
-const POE = braco(INCLINA, em(CEL2, [-0.012, 0.035, 0.06]));
+const PEGA = braco({ ...INCLINA, rPalma: 1 }, em(CEL1, [-0.054, 0.029, 0.056])), LEVANTA = braco(OLHA, em(PARA, [0.05, 1.12, -0.3])), ESTICA = braco(MOSTRA, em(PARA, [0.44, 1.18, 0.02])), PEITO = braco(MOSTRA, em(PARA, [0.24, 1.08, -0.06]));
+// alvos medidos na ficha: a PEGADA desenhada (não o osso da mão) cai em cima do celular na mesa
+const POE = braco({ ...INCLINA, rPalma: 1 }, em(CEL2, [-0.030, 0.035, 0.068]));
 const bocaDe = (base: Partial<Pose25>, quem = IV, onde = PARA) => { const C = esqueleto({ ...POSE0, ...base }, onde, quem.anat); return C.cabeca.o.clone().addScaledVector(C.cabeca.Z, 0.11).addScaledVector(C.cabeca.Y, -0.07).toArray() as V3; };
 const DEDO = braco(PSIU, bocaDe(PSIU));
 const NARA_BASE: Partial<Pose25> = { ...vira(-90) }, NARA_PERTO: Partial<Pose25> = { ...vira(-90), frente: 14, cabFrente: 14, x: -18 };
@@ -75,7 +77,14 @@ const fonteI = animar25(IVOU_T, q(DUR) + 2), fonteN = animar25(NARA_T, q(DUR) + 
 const lerPose = (f: (i: number) => Pose25, t: number): Pose25 => { const x = q(t), i = Math.floor(x), A = f(i), B = f(i + 1), P = { ...POSE0 }; for (const k of Object.keys(POSE0) as (keyof Pose25)[]) P[k] = lerp(A[k], B[k], x - i); return P; };
 // y da respiração fica sempre <= o da pose: y > 0 liga o "no ar" do esqueleto e os pés pulam junto com o corpo (tranco nos pés da Nara)
 const respira = (P: Pose25, t: number, fase = 0): Pose25 => { const r = Math.sin(t * 1.6 + fase); return { ...P, frente: P.frente + r * 0.8, y: P.y + (r - 1) * 1.4, ly: P.ly + r * 3, ry: P.ry + r * 3 }; };
-const SEGURA = (T: number) => T >= 6.02 && T < 13.15;
+export const T_PEGA = 6.02, T_SOLTA = 13.15;
+const SEGURA = (T: number) => T >= T_PEGA && T < T_SOLTA;
+/** o celular na mão: baixo (entre os dedos, palma para baixo) quando pega e solta na mesa, e sobe para a altura de olhar em 0,35 s */
+export const seguraIvou = (T: number): Extra25["segura"] => {
+  if (!SEGURA(T)) return undefined;
+  const u = Math.min(1, (T - T_PEGA) / 0.35, (T_SOLTA - T) / 0.35), e = u * u * (3 - 2 * u);
+  return { r: "celular", sobeR: 2 + 20 * e };
+};
 
 export type Ator = { P: Pose25; onde: V3; rosto: Rosto; celular: boolean };
 export const ivou = (T: number): Ator => {
@@ -107,9 +116,9 @@ export const celularNaMesa = (g: G, tela: Tela, c: V3) => {
 
 // ---- modo 2.5D: desenho por cima do mundo ----
 export const pinta25 = (g: G, T: number, tela: Tela) => {
-  if (!SEGURA(T)) celularNaMesa(g, tela, T < 6 ? CEL1 : CEL2);
+  if (!SEGURA(T)) celularNaMesa(g, tela, T < T_PEGA ? CEL1 : CEL2); // antes da pega ele está em CEL1 (com "T < 6" pulava para CEL2 por 2 quadros)
   const gente = [{ a: ivou(T), L: IV }, { a: nara(T), L: NA }].map((x) => ({ ...x, C: esqueleto(x.a.P, x.a.onde, x.L.anat) })).sort((x, y) => naTela(tela, y.C.peito.o).d - naTela(tela, x.C.peito.o).d);
-  for (const x of gente) camada(g, undefined, (c) => { sombra25(c, x.C, tela, 0, { cor: "#2e3240", luz: [0.35, 1] }); boneco25(c, comRosto(x.L), x.a.P, x.C, tela, { face: semSuor(x.a.rosto), fase: T, segura: x.a.celular ? { r: "celular" } : undefined }); });
+  for (const x of gente) camada(g, undefined, (c) => { sombra25(c, x.C, tela, 0, { cor: "#2e3240", luz: [0.35, 1] }); boneco25(c, comRosto(x.L), x.a.P, x.C, tela, { face: semSuor(x.a.rosto), fase: T, segura: x.L === IV ? seguraIvou(T) : undefined }); });
 };
 
 // ---- modo 2D: cartões de papel no mundo (o mesmo jeito das partes 1 a 6) ----

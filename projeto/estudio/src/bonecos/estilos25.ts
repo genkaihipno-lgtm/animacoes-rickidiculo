@@ -17,6 +17,7 @@ import { PEGADAS, desenhaObjeto } from "./pegadas";
 import { P2, clamp, lerp, line, piece, rad, usarMaterial } from "./papel";
 import { Corpo25, Extra25, Look25, M, Pose25, Pt, RAIO as R, Tela, casca, oval } from "./papel25";
 import { desenhaRosto } from "./rosto";
+import { REG } from "../qc/registro";
 
 type V = THREE.Vector3; type Base = Corpo25["peito"]; type G = CanvasRenderingContext2D;
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -219,8 +220,9 @@ export const naMao25 = (t: Objeto) => {
   return {
     dedos: g?.dedos ? [...g.dedos] : [0.9, 0.92, 0.95, 0.97], polegar: g?.polegar ?? 0.85,
     poe: (x: Ctx, L: Look25, C: Corpo25, i: 0 | 1, b: Braco, ex: Extra25) => {
-      const c3 = b.at(n.a ?? 24, 0, n.n ?? 13); c3.y += (n.sobe ?? 0) * M;
-      const q = x.pj(c3), at = Math.abs(x.olho.clone().sub(C.bacia.o).normalize().dot(C.bacia.X)), W = x.pj(C.punho[i]), l = q.x >= W.x ? 1 : -1, eixo = V3(0, 1).addScaledVector(b.frente, n.tomba ?? 0.12).normalize(), top = x.pj(c3.clone().addScaledVector(eixo, 60 * M)), ang = Math.atan2(-(top.x - q.x), -(top.y - q.y));
+      const c3 = b.at(n.a ?? 24, 0, n.n ?? 13); c3.y += ((i ? ex.segura?.sobeR : ex.segura?.sobeL) ?? n.sobe ?? 0) * M;
+      const q = x.pj(c3); if (REG) REG.objetos.push({ nome: t, mao: i, x: q.x, y: q.y, d: q.d, p3: [c3.x, c3.y, c3.z] });
+      const at = Math.abs(x.olho.clone().sub(C.bacia.o).normalize().dot(C.bacia.X)), W = x.pj(C.punho[i]), l = q.x >= W.x ? 1 : -1, eixo = V3(0, 1).addScaledVector(b.frente, n.tomba ?? 0.12).normalize(), top = x.pj(c3.clone().addScaledVector(eixo, 60 * M)), ang = Math.atan2(-(top.x - q.x), -(top.y - q.y));
       const ch = x.pj(V3(c3.x, Math.min(C.torn[0].y, C.torn[1].y) - 30 * M, c3.z)), cor = i ? ex.segura?.corR : ex.segura?.corL;
       b.ms.push({ d: Math.min(x.pj(b.at(20, 0, 9)).d, W.d + 0.05), cor: L.skin, pol: [], claro: [], brilho: [], depois: () => { const g2 = x.g, k = q.k; g2.save(); g2.scale(k, k); anime(() => desenhaObjeto(new Pen(g2), t, [q.x / k, q.y / k], ang, l, x.luz, { cor, fase: ex.fase ?? 0, at, chao: ch.y / k } as never)); g2.restore(); } });
     },

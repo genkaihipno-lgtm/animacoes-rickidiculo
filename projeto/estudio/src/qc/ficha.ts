@@ -4,6 +4,7 @@
 // Uso: cada vídeo tem um `ficha.ts` que exporta `gerar(): Ficha`; `node scripts/ficha.mjs <ficha.ts> <saida.json>` grava o JSON;
 // `python scripts/checar-ficha.py <saida.json>` lista os achados. Tudo em metros (mundo do three.js) e segundos.
 import type { Corpo25 } from "../bonecos/papel25";
+import type { Registro } from "./registro";
 
 export type XYZ = [number, number, number];
 export type FichaAtor = {
@@ -14,8 +15,15 @@ export type FichaAtor = {
   boca: number; // abertura da boca 0..1
   segura?: Partial<Record<"l" | "r", string>>; // nome do objeto em cada mão
   noAr?: boolean; // pulo ou voo de propósito (não conta como pé no ar)
+  /** o que o próprio desenho fez (registro ligado + contexto falso): peças na ordem pintada e objetos desenhados na mão */
+  desenho?: { pecas: { nome: string; ordem: number; d: number; dReal: number; caixa: [number, number, number, number] | null }[]; objetos: { nome: string; mao: 0 | 1; x: number; y: number; d: number; p3: [number, number, number] }[] };
 };
-export type FichaQuadro = { q: number; t: number; cam: { pos: XYZ; look: XYZ; fov: number }; atores: FichaAtor[]; objetos: Record<string, XYZ>; textos?: { texto: string; y: number }[] };
+/** só o que interessa do registro, com números curtos */
+export const desenhoDe = (r: Registro | null): FichaAtor["desenho"] => r ? {
+  pecas: r.pecas.filter((p) => p.nome !== "?").map((p) => ({ ...p, d: +p.d.toFixed(4), dReal: +p.dReal.toFixed(4), caixa: p.caixa ? (p.caixa.map((v) => Math.round(v)) as [number, number, number, number]) : null })),
+  objetos: r.objetos.map((o) => ({ ...o, x: Math.round(o.x * 10) / 10, y: Math.round(o.y * 10) / 10, d: +o.d.toFixed(4), p3: o.p3.map((v) => +v.toFixed(4)) as [number, number, number] })),
+} : undefined;
+export type FichaQuadro = { q: number; t: number; cam: { pos: XYZ; look: XYZ; fov: number }; atores: FichaAtor[]; objetos: Record<string, XYZ>; /** onde cada objeto aparece na tela (px), solto ou na mão */ naTela?: Record<string, [number, number]>; textos?: { texto: string; y: number }[] };
 export type Caixa = { nome: string; min: XYZ; max: XYZ; tipo?: "solido" | "parede" };
 export type Evento = { t: number; tipo: "pega" | "solta" | "toca"; ator: string; mao: "l" | "r"; objeto: string };
 export type Ficha = {

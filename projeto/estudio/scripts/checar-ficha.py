@@ -3,7 +3,9 @@
 # A ficha sai de: node scripts/ficha.mjs <src/.../ficha.ts> <ficha.json>  (formato em src/qc/ficha.ts)
 # Códigos: ANIM-PE-DESLIZA, ANIM-PE-AR, ANIM-PE-AFUNDA, ANIM-POP, ANIM-TELEPORTE, ANIM-OBJ-PULA, ANIM-OBJ-LONGE (mão não chega),
 #          ANIM-INTERSEC (atravessa móvel ou parede), ANIM-ATRAVESSA (atravessa outra pessoa), ANIM-POSE-CURTA (pose não lida),
-#          ANIM-SEM-EASE (começa ou para de repente), ANIM-TWIN (braços iguais), ANIM-OLHAR-MORTO, AUD-SINC (boca x voz).
+#          ANIM-SEM-EASE (começa ou para de repente), ANIM-TWIN (braços iguais), ANIM-OLHAR-MORTO, AUD-SINC (boca x voz),
+#          ANIM-OBJ-TELA (objeto pula na tela) e ANIM-CAMADA (mão atrás do corpo pintada por cima, ou o contrário): estas duas
+#          só quando a ficha roda o próprio desenho (campos desenho e naTela; modelo em src/videos/teste25tudo/ficha.ts).
 # Limiares iniciais: os do mini curso, marcados (a calibrar) lá. Ajuste-os nos vídeos já aprovados antes de reprovar um novo.
 import json, math, sys
 import numpy as np
@@ -111,6 +113,8 @@ for e in F["eventos"]:
     dist = np.linalg.norm(mao[k] - alvo)
     if dist > 0.06: acha("ANIM-OBJ-LONGE", i, "CORRIGIR", f"{n}: no '{e['tipo']}' do {e['objeto']} a mão {e['mao'].upper()} está a {dist*100:.0f} cm dele", "a mão chega no objeto antes de pegar ou soltar (IK no alvo, alcanca25)")
     else: print(f"ok: {e['tipo']} do {e['objeto']} com a mão a {dist*100:.1f} cm")
+    salto = max(np.linalg.norm(p[k2] - p[k2 - 1]) for k2 in range(max(1, i - 1), min(N, i + 2)))  # com a ficha do desenho, o objeto na mão é o ponto da pegada desenhada
+    if salto > 0.02: acha("ANIM-OBJ-LONGE", i, "CORRIGIR", f"no '{e['tipo']}' o {e['objeto']} troca de lugar {salto*100:.1f} cm (mesa -> pegada desenhada)", "mirar a mão para que a PEGADA (naMao25: b.at(a, 0, n)) caia no objeto, não o osso da mão")
 
 # ---- atravessar móvel, parede e gente ----
 RAIO = {"bacia": 0.13, "peito": 0.15, "cabeca": 0.11}
@@ -142,6 +146,46 @@ for x in range(len(nomes)):
             if np.linalg.norm(S[nomes[x]]["bacia"][i] - S[nomes[y]]["bacia"][i]) > 1.6: continue
             mau[i] = any(np.linalg.norm(pa - pb) < ra + rb - 0.03 for _, pa, ra in A for _, pb, rb in B)
         for i, j in corridas(mau, 2): acha("ANIM-ATRAVESSA", i, "CORRIGIR", f"{nomes[x]} e {nomes[y]} se atravessam por {j-i+1} q", "afastar ou desviar; golpe só encosta (acertar25)")
+
+# ---- o próprio desenho (ficha com "desenho": registro ligado + contexto falso) ----
+def camera(i):  # base da câmera do quadro i: posição, direita, cima, frente e escala (px por unidade a 1 m)
+    c = Q[i]["cam"]; o = np.array(c["pos"], float); f = np.array(c["look"], float) - o; f /= np.linalg.norm(f)
+    r = np.cross(f, [0, 1, 0]); r /= np.linalg.norm(r); u = np.cross(r, f)
+    return o, r, u, f, (F["H"] / 2) / math.tan(math.radians(c["fov"]) / 2)
+def tela(i, pt):  # ponto do mundo -> (x, y, profundidade); sem o roll da câmera (tolerância nas checagens)
+    o, r, u, f, k = camera(i); v = np.asarray(pt, float) - o; z = v @ f
+    return F["W"] / 2 + (v @ r) / z * k, F["H"] / 2 - (v @ u) / z * k, z
+cortesQ = [round(c * FPS) for c in F.get("cortes", [])]
+perto_corte = lambda i: any(abs(i - c) <= 1 for c in cortesQ)
+if "naTela" in Q[0]:
+    for ob in Q[0]["naTela"]:
+        xy = np.array([q["naTela"].get(ob, [np.nan, np.nan]) for q in Q], float)
+        xy[(np.abs(xy[:, 0] - F["W"] / 2) > F["W"]) | (np.abs(xy[:, 1] - F["H"] / 2) > F["H"])] = np.nan  # fora da tela ou atrás da câmera
+        d = np.r_[[0.0], np.linalg.norm(np.diff(xy, axis=0), axis=1)]
+        for i in range(1, N):
+            if not np.isfinite(d[i]) or perto_corte(i): continue
+            viz = np.nanmedian(np.r_[d[max(1, i - 8):i - 1], d[i + 2:i + 9]])
+            if d[i] > max(20, 5 * (viz if np.isfinite(viz) else 0)):
+                acha("ANIM-OBJ-TELA", i, "CORRIGIR", f"{ob} pulou {d[i]:.0f} px na tela de um quadro para o outro (vizinhos: {viz:.0f} px)",
+                     "o lugar desenhado antes de pegar/depois de soltar tem de ser o mesmo da mão; conferir a condição de tempo de cada desenho")
+tem = [k for k, x in enumerate(Q[0]["atores"]) if x.get("desenho")]
+for k in tem:
+    n = nomes[k]
+    for lado in "LR":
+        atras, frente = np.zeros(N, bool), np.zeros(N, bool)
+        for i in range(N):
+            A = Q[i]["atores"][k]; pc = {p["nome"]: p for p in A["desenho"]["pecas"]}
+            t, b = pc.get("tronco"), pc.get("braco" + lado)
+            if not t or not b or not t["caixa"]: continue
+            hx, hy, hz = tela(i, A["ossos"]["mao" + lado]); _, _, pz = tela(i, A["ossos"]["peito"])
+            x0, y0, x1, y1 = t["caixa"]; m = 0.12 * (x1 - x0)
+            if not (x0 + m < hx < x1 - m and y0 < hy < y1): continue  # a mão não está na frente/atrás do tronco na tela
+            if b["ordem"] > t["ordem"] and hz > pz + 0.04: atras[i] = True   # mão atrás do corpo, pintada por cima
+            if b["ordem"] < t["ordem"] and hz < pz - 0.2: frente[i] = True   # mão bem na frente, escondida pelo tronco
+        for i, j in corridas(atras, 2): acha("ANIM-CAMADA", i, "CORRIGIR", f"{n}: mão {lado} atrás do tronco mas pintada por cima dele por {j-i+1} q", "a fila de desenho do braço (b.d - 0.15 em papel25) não serve quando a mão passa atrás do corpo: usar a profundidade da mão")
+        for i, j in corridas(frente, 2): acha("ANIM-CAMADA", i, "CORRIGIR", f"{n}: mão {lado} na frente do tronco mas escondida por ele por {j-i+1} q", "trazer o braço para a frente na fila de desenho")
+    vazias = sorted({p["nome"] for q in Q for p in q["atores"][k]["desenho"]["pecas"] if not p["caixa"] and p["nome"] != "cabeloAtras"})
+    if vazias: print(f"aviso: {n}: peças sem pontos registrados (o contexto falso não viu o desenho): {', '.join(vazias)}")
 
 # ---- boca x voz (se a ficha tiver o wav) ----
 if F.get("voz"):
