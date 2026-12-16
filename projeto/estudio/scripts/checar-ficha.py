@@ -285,6 +285,10 @@ if any(q.get("textos") for q in Q):
                     if cx + rp > x0 and cx - rp < x1 and cy + rp > y0 and cy - rp < y1:
                         if i == 0 or not any(u["texto"] == t["texto"] for u in Q[i - 1].get("textos") or []) or i % FPS == 0:
                             acha("TXT-COLISAO", i, "CORRIGIR", f"texto '{t['texto'][:30]}' em cima de {osso} de {n}", "mover o texto (regra 9: legenda nunca por cima da ação)")
+            colide = [z["nome"] for z in q.get("zonas") or [] if z["x"] + z["w"] > x0 and z["x"] < x1 and z["y"] + z["h"] > y0 and z["y"] < y1]
+            antes = {z["nome"] for z in (Q[i - 1].get("zonas") or []) for u in (Q[i - 1].get("textos") or []) if u["texto"] == t["texto"] and "w" in u and z["x"] + z["w"] > u["x"] and z["x"] < u["x"] + u["w"] and z["y"] + z["h"] > u["y"] and z["y"] < u["y"] + u["h"]} if i else set()
+            for nz in colide:
+                if nz not in antes: acha("TXT-COLISAO", i, "CORRIGIR", f"texto '{t['texto'][:30]}' em cima de {nz}", "mover o texto ou mudar o tempo (regra 9: legenda nunca por cima da demonstração)")
     tr = []
     for txt, qs in vistos.items():
         for i, j in corridas(np.isin(np.arange(N), qs), 1):
