@@ -15,7 +15,7 @@ import { piscar } from "./movimento";
 import type { Objeto } from "./objetos";
 import { clamp, lerp } from "./papel";
 import { telaEscala } from "./estilos25";
-import { Canal, Corpo25, Extra25, Look25, M, MOLA, POSE0, Pose25, RAIO, Tela, Trecho, boneco25, esqueleto, naTela, sombra25 } from "./papel25";
+import { Canal, Corpo25, Extra25, Look25, M, MOLA, POSE0, Pose25, RAIO, Tela, Trecho, boneco25, esqueleto, naTela, sombra25, type SombraOp } from "./papel25";
 import { infoDe, traduz } from "./ponte25";
 import { NomeExpressao, Rosto, misturaRosto, resolveRosto } from "./rosto";
 
@@ -117,10 +117,10 @@ export const fita = (g: G, pts: P2[], larg: (u: number) => number) => { const A:
 
 export type Info25 = InfoDesenho & { C: Corpo25; P: Pose25; tela: Tela; /** px por metro */ pm: number; /** escala do boneco 2D equivalente (para efeitos da biblioteca) */ k: number; lamina?: InfoArma; camada?: HTMLCanvasElement };
 /** desenha o lutador vivo: sombra, rastro dos membros rápidos, corpo com roupa, objeto ou arma, e a luz do cenário e dos golpes */
-export const lutador25 = (g: G, o: Op25, tela0: Tela, ex: Extra25 & { amb?: RGB; luzes?: Luz2[]; soCamada?: boolean; semSombra?: boolean } = {}): Info25 => {
+export const lutador25 = (g: G, o: Op25, tela0: Tela, ex: Extra25 & { amb?: RGB; luzes?: Luz2[]; soCamada?: boolean; semSombra?: boolean; sombra?: SombraOp } = {}): Info25 => {
   const { P, C, onde, punho, rot } = estado25(o), tela = telaEscala(tela0, [onde[0], o.chao, onde[2]], o.look.anat?.escala ?? 1), c = naTela(tela, C.bacia.o), pm = c.k / M, k = pm / METRO, lado = V3().setFromMatrixColumn(tela.cam.matrixWorld, 0).x >= 0 ? 1 : -1, chao = naTela(tela, V3(onde[0], o.chao, onde[2]));
   const i0 = infoDe(C, tela, o.d, [chao.x, chao.y]), info: Info25 = { ...i0, d: (o.d * lado) as 1 | -1, fx: { punho }, q: o.q, C, P, tela, pm, k } as Info25;
-  if (!ex.semSombra) sombra25(g, C, tela, o.chao);
+  if (!ex.semSombra) sombra25(g, C, tela, o.chao, ex.sombra);
   if ((o.rastro ?? 1) > 0 && !ex.soCamada) for (const [n, cor, larg] of [["mao0", o.look.skin, 62], ["mao1", o.look.skin, 62], ["pe0", o.look.shoes, 66], ["pe1", o.look.shoes, 66]] as [Qual, string, number][]) { // rastro no espaço: some sozinho quando o membro anda devagar
     if (o.arma && n.startsWith("mao")) continue; const v = caminho25(o, o.q, 3, n, 0.25), L = v.reduce((s, p, j) => (j ? s + p.distanceTo(v[j - 1]) : 0), 0), f = clamp((L - 0.28) / 0.55, 0, 1) * (o.rastro ?? 1); if (f <= 0 || v.length < 4) continue;
     const pts = v.map((p): P2 => { const q = naTela(tela, p); return [q.x, q.y]; }); g.save(); for (const [w, co, al] of [[1, o.corRastro ?? mistura(cor, "#ffffff", 0.35), 0.5], [0.45, "#ffffff", 0.55]] as [number, string, number][]) { g.globalAlpha = al * f; g.fillStyle = co; fita(g, pts, (u) => larg * c.k * w * u ** 0.7); } g.restore();

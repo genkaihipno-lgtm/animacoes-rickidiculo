@@ -34,3 +34,12 @@ Curso inteiro, com fontes: `projeto/pesquisas/Mini curso de animação 2D, 2.5D 
 
 ## 4. O que ainda é palpite
 Não há métrica padronizada de "flutuando" ou twinning; não há zona segura nem volume oficial do TikTok; o detector caseiro de clarões não substitui um analisador profissional (Harding/PEAT).
+
+## 5. As ferramentas prontas (16/12/2026)
+- **Render:** sempre `--color-space=bt709` (testado: sai yuv420p, faixa de TV, BT.709) e `--muted` nos blocos.
+- `python estudio/scripts/montar-master.py <blocos> <mix.wav> <saida.mp4> --quadros N [--celular saida_1080.mp4]`: confere os blocos (formato igual, 60/1, sem áudio, soma de quadros), normaliza o áudio em duas passagens (−14 LUFS, −1,5 dBTP, AAC 320k 48 kHz), junta sem recomprimir quando o bloco já é BT.709 (senão converte a cor de verdade, uma vez), GOP 30, faststart, e confere o resultado (cor, quadros, duração do áudio = do vídeo).
+- `python estudio/scripts/checar-video.py <video.mp4> --bloco 240 [--cortes t1,t2]`: lista com código, tempo, gravidade e correção (cor, taxa variável, quadro preto, repetido, salto fora dos cortes, 15+ quadros parados, emenda de bloco, clarões BT.1702, vermelho piscando, volume, pico, estalo, salto de volume) e tira de 12 quadros seguidos de cada ponto. Os limiares são de partida.
+- `python estudio/scripts/tiras.py <video.mp4> t1 t2 ... [--modo normal|fantasma|diferenca|cinza|espelho]`: tiras de 12 quadros seguidos a 360 px.
+- **No boneco 2.5D:** `sombra25(g, C, tela, chao, { cor: "<cor escura do chão>", luz: [x, z] })` acrescenta a sombra projetada achatada (sem o 4º argumento fica igual aos vídeos antigos); no `lutador25`, `ex.sombra`. **Grão:** `<Grao />` (`bonecos/Grao.tsx`) como último filho da composição, por cima do mundo e do boneco.
+- Recomprimir bloco antigo (sem `--color-space=bt709`) é lento: ~1,7 min por segundo de vídeo em 1440p no notebook (testado em 16/12). Por isso, renderizar já em BT.709 e juntar sem recomprimir.
+- Primeira rodada na parte 6 do Ivou (4 min): achou a cor em BT.601 de faixa cheia e **o teto da padaria piscando** (faixa escura do alto trocando de quadro em quadro, perto de 28 s e 32 s), que ninguém tinha visto.

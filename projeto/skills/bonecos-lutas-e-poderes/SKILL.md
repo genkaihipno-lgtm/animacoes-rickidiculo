@@ -102,3 +102,4 @@ Guia: `references/oficio-e-integracao.md` (curso com fontes em `projeto/pesquisa
 - Rig 2.5D: feições deslocadas pela profundidade de cada uma; cabeça até ±30°, tronco até ±10°, além disso troca de vista; junta = meio círculo no pivô; ordem de desenho pela profundidade 3D a cada quadro.
 - Não parecer colado: **sombra de contato no pé** + sombra achatada na cor do chão; mesma gradação, mesma linha em px, mesma luz e um grão só para boneco e mundo; bloom uma vez, na imagem pronta.
 - **O boneco por cima do 3D nunca fica atrás do móvel:** encenar sem móvel entre câmera e boneco, ou mascarar pela profundidade do 3D.
+- **Ferramentas:** `sombra25(..., { cor: cor escura do chão, luz: [x, z] })` (ou `ex.sombra` no `lutador25`) e `<Grao />` por cima de tudo em todo vídeo novo.

@@ -482,13 +482,29 @@ const cabeca25 = (p: Pen, L: Look25, P: Pose25, B: Base, c: Pt, light: number, t
 };
 
 /** sombra no chão (mancha macia embaixo do corpo e de cada pé) */
-export const sombra25 = (g: CanvasRenderingContext2D, C: Corpo25, tela: Tela, chaoY: number) => {
-  const pj = projetor(tela), mancha = (x: number, z: number, r: number, al: number) => {
-    g.save(); g.globalAlpha = al; g.filter = `blur(${(10 * pj(V3(x, chaoY, z)).k).toFixed(1)}px)`; g.fillStyle = "#1b1430"; g.beginPath();
-    for (let i = 0; i < 40; i++) { const a = (i / 40) * Math.PI * 2, q = pj(V3(x + Math.cos(a) * r, chaoY, z + Math.sin(a) * r)); if (i) g.lineTo(q.x, q.y); else g.moveTo(q.x, q.y); }
+/** Sombra no chão. Sem `op`, igual aos vídeos antigos (só a mancha de contato roxa-escura).
+ *  Com `op` (mini curso de 15/12/2026, a pista mais forte de "está no chão"): `cor` = cor escura do chão (nunca preto),
+ *  `luz` = direção [x, z] para onde a luz empurra a sombra, e a sombra projetada achatada sai do pé nesse sentido. */
+export type SombraOp = { cor?: string; luz?: [number, number]; comprimento?: number; forca?: number };
+export const sombra25 = (g: CanvasRenderingContext2D, C: Corpo25, tela: Tela, chaoY: number, op?: SombraOp) => {
+  const cor = op?.cor ?? "#1b1430", f = op?.forca ?? 1;
+  const pj = projetor(tela), mancha = (x: number, z: number, r: number, al: number, rz = r, ang = 0, borra = 10) => {
+    g.save(); g.globalAlpha = clamp(al * f, 0, 1); g.filter = `blur(${(borra * pj(V3(x, chaoY, z)).k).toFixed(1)}px)`; g.fillStyle = cor; g.beginPath();
+    const ca = Math.cos(ang), sa = Math.sin(ang);
+    for (let i = 0; i < 40; i++) { const a = (i / 40) * Math.PI * 2, u = Math.cos(a) * r, v = Math.sin(a) * rz, q = pj(V3(x + u * ca - v * sa, chaoY, z + u * sa + v * ca)); if (i) g.lineTo(q.x, q.y); else g.moveTo(q.x, q.y); }
     g.fill(); g.restore();
   };
   const alto = clamp((Math.min(C.torn[0].y, C.torn[1].y) - chaoY - TORN * M) / 0.5, 0, 1);
+  if (op?.luz) { // sombra projetada: elipse comprida saindo dos pés para longe da luz, mais fraca e mais borrada quanto mais alto o corpo
+    const [lx, lz] = op.luz, n = Math.hypot(lx, lz) || 1, dx = lx / n, dz = lz / n, L = (op.comprimento ?? 0.55) * (C.bacia.o.y - chaoY + 0.2) / 1.1;
+    const px = (C.torn[0].x + C.torn[1].x) / 2, pz = (C.torn[0].z + C.torn[1].z) / 2;
+    mancha(px + dx * L, pz + dz * L, L, 0.38 * (1 - 0.7 * alto), 0.15, Math.atan2(dz, dx), 5 + 10 * alto);
+  }
+  if (op) { // contato firme: mancha pequena e escura sob cada pé (some quando o pé sobe), mais um véu leve sob o corpo
+    mancha(C.bacia.o.x, C.bacia.o.z, 0.26, 0.28 * (1 - 0.6 * alto), 0.2, 0, 8);
+    for (const t of C.torn) { const h = clamp((t.y - chaoY - TORN * M) / 0.25, 0, 1); mancha(t.x, t.z, 0.11 * (1 + 0.5 * h), 0.75 * (1 - 0.85 * h), 0.07 * (1 + 0.5 * h), 0, 3 + 6 * h); }
+    return;
+  }
   mancha(C.bacia.o.x, C.bacia.o.z, 0.3, 0.32 * (1 - 0.6 * alto));
   for (const t of C.torn) mancha(t.x, t.z, 0.13, 0.42 * (1 - clamp((t.y - chaoY - TORN * M) / 0.3, 0, 0.9)));
 };
